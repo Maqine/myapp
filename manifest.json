@@ -1,6 +1,6 @@
 {
-  "name": "แอพของฉัน",
-  "short_name": "แอพของฉัน",
+  "name": "Maqine",
+  "short_name": "Maqine",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
