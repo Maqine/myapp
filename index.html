@@ -2,12 +2,11 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>สมุดโน้ต</title>
-<meta name="claude:search" content="Personal notebook app in Thai that syncs notes across phone and computer when opened signed in. Folders and notes with color labels, tags, pinning, sorting, search, trash, templates, checklists with due dates, export to Markdown or text, JSON backup and import. Resembles Apple Notes mixed with Microsoft Word.">
+<title>Maqine</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Thai:wght@400;700&family=Pridi:wght@400;600&family=Prompt:wght@400;600&family=Kanit:wght@400;600&family=Mali:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Thai:wght@400;700&family=Pridi:wght@400;600&family=Prompt:wght@400;600&family=Kanit:wght@400;600&family=Mali:wght@400;700&display=swap" rel="stylesheet" crossorigin="anonymous">
 <style>
 :root{--bg:#E8ECEF;--page:#FFFFFF;--ink:#1B2530;--mute:#667383;--line:#D2D9DF;--acc:#2F5D8A;--accbg:#DCE8F3;--side:#F4F6F8;--danger:#B3382C;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -117,14 +116,26 @@ div.row button{padding:4px 8px;border:1px solid var(--line);border-radius:6px}
 .late{color:var(--danger)}
 #sv{font-size:13px;white-space:nowrap}
 @media (max-width:520px){#fsv{display:none}}
+#login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
+#login form{width:min(100%,340px);display:grid;gap:10px;background:var(--page);border:1px solid var(--line);border-radius:12px;padding:24px;text-align:center}
+#login img{width:110px;height:110px;justify-self:center}
+#login input,#login button{padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--page);width:100%}
+#login button{background:var(--acc);color:var(--page);font-weight:600}
+#lerr{color:var(--danger);font-size:14px;margin:0}
 @media print{.side,.top,.tools,#pop,.scrim,#wc,#toast{display:none!important}html,body{height:auto;overflow:visible}.app,.main{display:block;height:auto}.scroll{overflow:visible;padding:0}.page{border:0;box-shadow:none;padding:0}}
 </style>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="Maqine">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
+<div id="login" hidden><form id="lf">
+ <img src="icon-192.png" alt=""><strong>Maqine</strong>
+ <input id="em" type="email" placeholder="อีเมล" autocomplete="username" required>
+ <input id="pw" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" required>
+ <button>เข้าสู่ระบบ</button><p id="lerr" role="alert"></p>
+</form></div>
 <div class="app">
 <aside class="side" id="side">
  <div class="sh"><button id="addF">+ แฟ้ม</button><button id="addN">+ โน้ต</button><button id="addT">แม่แบบ</button></div>
@@ -143,6 +154,7 @@ div.row button{padding:4px 8px;border:1px solid var(--line);border-radius:6px}
   </div>
  </div>
  <div class="panel"><div class="acts2"><button id="tr">🗑 ถังขยะ</button><button id="du">🔔 ครบกำหนด</button><button id="bk">⬇ สำรอง</button><button id="im">⬆ นำเข้า</button></div><input type="file" id="imf" accept=".json,application/json" hidden></div>
+ <div class="panel"><button id="lo" class="manb">ออกจากระบบ</button></div>
  <div class="panel"><label class="tgl"><input type="checkbox" id="num"> แสดงเลขตอน (1, 1.1, 2 …)</label></div>
 </aside>
 <div class="scrim" id="scrim"></div><div id="toast" hidden></div>
@@ -162,7 +174,7 @@ div.row button{padding:4px 8px;border:1px solid var(--line);border-radius:6px}
  <div id="pop" hidden>
   <div id="pH" hidden><button data-b="h1">หัวข้อใหญ่ (H1)</button><button data-b="h2">หัวข้อรอง (H2)</button><button data-b="p">เนื้อหา</button><button data-b="wh">กระซิบ</button></div>
   <div id="pD" class="pr" hidden><input type="date" id="dd" aria-label="วันที่"><button id="ddb">ใส่วันครบกำหนด</button></div>
-  <div id="pX" class="pr" hidden><button data-x="md">Markdown (.md)</button><button data-x="txt">ข้อความ (.txt)</button><small class="mu">PDF: ใช้เมนู ส่งออก → PDF ของหน้านี้</small></div>
+  <div id="pX" class="pr" hidden><button data-x="md">Markdown (.md)</button><button data-x="txt">ข้อความ (.txt)</button><button data-x="pdf">พิมพ์ / PDF</button></div>
   <div id="pA" hidden><div class="pr"><select id="font" aria-label="ฟอนต์">
    <option value="Noto Serif Thai">Noto Serif Thai</option><option value="Sarabun">Sarabun</option><option value="Pridi">Pridi</option><option value="Prompt">Prompt</option><option value="Kanit">Kanit</option><option value="Mali">Mali</option>
   </select><select id="size" aria-label="ขนาดตัวอักษร"><option value="" selected disabled>ขนาด</option><option value="0.8em">เล็ก</option><option value="1em">ปกติ</option><option value="1.25em">ใหญ่</option><option value="1.6em">ใหญ่มาก</option><option value="2.2em">ใหญ่สุด</option></select></div><div id="pal"></div></div>
@@ -174,6 +186,7 @@ div.row button{padding:4px 8px;border:1px solid var(--line);border-radius:6px}
  </div></div>
 </section>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 const $=s=>document.querySelector(s),ed=$('#ed'),tree=$('#tree');
 let S={nodes:[],sel:null,open:{},fs:19,num:true},armed=null,man=false,t0,range=null;
@@ -184,25 +197,18 @@ if(!S.nodes.length){
  {id:'b',t:'n',seed:1,name:'ตอนที่ 1 เริ่มเขียน',p:'a',html:'<h1>ยินดีต้อนรับ</h1><p>ทุกครั้งที่กด Enter จะขึ้นย่อหน้าใหม่ และข้อความจะจัดชิดสองข้างเสมอ</p><h2>วิธีใช้</h2><p>กด ☰ เพื่อเปิดรายการแฟ้ม ใช้ปุ่มลูกศรเพื่อเรียงลำดับตอน หรือย้ายเข้า–ออกระหว่างแฟ้มได้หลายชั้น และใช้ A− A+ เพื่อปรับขนาดตัวอักษรบนหน้าจอ</p>'}];
  S.open={a:1};S.sel='b';
 }
-const SIG=new Map(),dirty=new Set(),gone=new Set();let DB=null,P='',ft,lastCfg='',view='';
-const sg=n=>JSON.stringify(n,(k,v)=>k==='v'?undefined:v);
-const stat=m=>{$('#sv').textContent={cloud:'☁ บันทึกแล้ว',busy:'⏳ กำลังบันทึก',local:'💾 บันทึก',err:'⚠ ซิงค์ไม่ได้'}[m]};
+const SIG=new Map();let ft,lastCfg='',lastOrd='',view='';
+const sg=n=>JSON.stringify(n,(k,v)=>k==='v'||k==='o'?undefined:v);
+const stat=m=>{$('#sv').textContent={cloud:'☁ บันทึกแล้ว',off:'📴 ออฟไลน์',busy:'⏳ กำลังบันทึก',local:'💾 บันทึก',err:'⚠ ซิงค์ไม่ได้'}[m]};
 function save(){
- try{localStorage.setItem('nb1',JSON.stringify(S))}catch(e){}
- S.nodes.forEach((n,i)=>{n.o=i;const g=sg(n);if(SIG.get(n.id)!==g){n.v=Date.now();dirty.add(n.id);SIG.set(n.id,sg(n))}});
- [...SIG.keys()].forEach(id=>{if(!node(id)){SIG.delete(id);gone.add(id);dirty.delete(id)}});
- if(dirty.size||gone.size||JSON.stringify({fs:S.fs,num:S.num})!==lastCfg)flush();
+ S.nodes.forEach(n=>{const g=sg(n);if(SIG.get(n.id)!==g){n.v=Date.now();SIG.set(n.id,sg(n))}});
+ [...SIG.keys()].forEach(id=>{if(!node(id)){SIG.delete(id);S.tomb[id]=Date.now()}});
+ const o=S.nodes.map(n=>n.id).join();if(o!==lastOrd){lastOrd=o;S.oAt=Date.now()}
+ const c=S.fs+'|'+S.num;if(c!==lastCfg){lastCfg=c;S.cAt=Date.now()}
+ store();flush();
 }
-function flush(now){clearTimeout(ft);ft=setTimeout(async()=>{
- if(!DB){stat('local');return}
- stat('busy');
- try{
-  for(const id of [...dirty]){const n=node(id);if(n)await DB.doc(P+id).set(JSON.parse(JSON.stringify(n)));dirty.delete(id)}
-  for(const id of [...gone]){await DB.doc(P+id).delete();gone.delete(id)}
-  const c=JSON.stringify({fs:S.fs,num:S.num});if(c!==lastCfg){await DB.doc(P+'cfg').set({fs:S.fs,num:S.num,v:Date.now()});lastCfg=c}
-  stat(dirty.size?'busy':'cloud');
- }catch(e){stat('err')}
-},now?0:900)}
+function store(){try{localStorage.setItem('nb1',JSON.stringify(S))}catch(e){toast('พื้นที่ในเครื่องเต็ม')}}
+function flush(now){clearTimeout(ft);ft=setTimeout(sync,now?0:900)}
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2400)}
 const OK=/^(P|H1|H2|UL|OL|LI|B|I|U|STRONG|EM|SPAN|BR|DIV|FONT)$/;
 function sani(h){const d=new DOMParser().parseFromString('<body>'+h,'text/html').body;
@@ -282,11 +288,13 @@ function load(){
  else $('#empty').textContent=n?'แฟ้มนี้ยังไม่ได้เลือกโน้ต กด “+ โน้ต” เพื่อเพิ่มโน้ตในแฟ้ม':'เลือกโน้ตจากรายการ หรือกด “+ โน้ต” เพื่อเริ่มเขียน';
 }
 function pick(id){
+ commit();
  const n=node(id);armed=null;man=false;S.sel=id;
  if(n.t==='f')S.open[id]=!S.open[id];else document.body.classList.remove('open');
  save();render();load();
 }
 function add(t,sub){
+ commit();
  const s=node(S.sel);let p=null;if(s)p=(s.t==='f'||sub)?s.id:s.p;
  const n={id:uid(),t,name:t==='f'?'แฟ้มใหม่':'โน้ตใหม่',p,html:'',ts:Date.now()};
  S.nodes.push(n);if(p)S.open[p]=1;S.sel=n.id;armed=null;man=false;save();render();load();
@@ -364,8 +372,10 @@ function cleanLists(){
 function changed(){fixSize();cleanLists();markDue();wc();
  if(ed.firstChild&&ed.firstChild.nodeType===3)document.execCommand('formatBlock',false,'<p>');
  if(!ed.innerHTML.trim()||ed.innerHTML==='<br>')ed.innerHTML='<p><br></p>';
- const n=node(S.sel);if(!n)return;clearTimeout(t0);t0=setTimeout(()=>{n.ts=Date.now();n.html=ed.innerHTML;save()},350);
+ const n=node(S.sel);if(!n)return;clearTimeout(t0);t0=setTimeout(commit,350);pendId=n.id;
 }
+let pendId=null;
+function commit(){clearTimeout(t0);const n=pendId&&node(pendId);pendId=null;if(n&&!ed.hidden&&n.id===S.sel){n.ts=Date.now();n.html=ed.innerHTML;save()}}
 let pend='1em';
 function fixSize(){ed.querySelectorAll('span').forEach(x=>{if(x.style.fontSize==='xxx-large')x.style.fontSize=pend})}
 $('#size').onchange=e=>{if(ed.hidden)return;pend=e.target.value;restore();document.execCommand('fontSize',false,'7');changed();e.target.value=''};
@@ -412,10 +422,12 @@ function toMd(){const o=[];ed.childNodes.forEach(c=>{if(c.nodeType!==1)return;co
  else if(T==='UL'||T==='OL')o.push([...c.children].map((li,i)=>(T==='OL'?(i+1)+'. ':c.classList.contains('cl')?(li.classList.contains('done')?'- [x] ':'- [ ] '):'- ')+inl(li)).join('\n'));
  else o.push(c.classList.contains('wh')?'<small>'+inl(c)+'</small>':inl(c))});
  return o.join('\n\n')+'\n'}
-async function dl(name,data){try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:name.replace(/[\\/:*?"<>|]/g,'_'),data});toast('บันทึกไฟล์แล้ว')}catch(e){toast('ดาวน์โหลดไม่ได้ในโหมดนี้ — เปิดในบัญชี Claude')}}
-$('#pX').addEventListener('click',e=>{const b=e.target.closest('[data-x]'),n=node(S.sel);if(!b||!n||ed.hidden)return;
+function dl(name,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
+ a.download=name.replace(/[\\/:*?"<>|]/g,'_');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);toast('บันทึกไฟล์แล้ว')}
+$('#pX').addEventListener('click',e=>{const b=e.target.closest('[data-x]'),n=node(S.sel);if(!b||!n||ed.hidden)return;commit();
+ if(b.dataset.x==='pdf'){pp='';popv();print();return}
  const md=b.dataset.x==='md';dl((n.name||'note')+(md?'.md':'.txt'),md?toMd():ed.innerText);pp='';popv()});
-$('#bk').onclick=()=>dl('สมุดโน้ต-สำรอง-'+today()+'.json',JSON.stringify({app:'notebook',v:1,fs:S.fs,num:S.num,nodes:S.nodes.filter(n=>!n.del)}));
+$('#bk').onclick=()=>dl('Maqine-backup-'+today()+'.json',JSON.stringify({app:'notebook',v:1,fs:S.fs,num:S.num,nodes:S.nodes.filter(n=>!n.del)}));
 $('#im').onclick=()=>$('#imf').click();
 $('#imf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const j=JSON.parse(await f.text());let c=0;(j.nodes||[]).forEach(x=>{
@@ -429,32 +441,100 @@ const TPL=[['ว่าง',''],['บันทึกประจำวัน','<h
  ['รายการซื้อของ','<h1>รายการซื้อของ</h1>'+CL],['แผนสัปดาห์','<h1>แผนสัปดาห์</h1>'+WK.map(d=>'<h2>'+d+'</h2>'+CL).join('')]];
 TPL.forEach(([nm,h])=>{const b=document.createElement('button');b.textContent=nm;b.onclick=()=>{add('n');const n=node(S.sel);if(nm!=='ว่าง')n.name=nm;n.html=h;$('#tpls').hidden=true;save();render();load()};$('#tpls').append(b)});
 $('#addT').onclick=()=>{$('#tpls').hidden=!$('#tpls').hidden};
-$('#sv').onclick=()=>{clearTimeout(t0);const n=node(S.sel);if(n&&!ed.hidden){n.html=ed.innerHTML;n.ts=Date.now()}save();flush(1);toast(DB?'กำลังซิงค์ขึ้นคลาวด์':'บันทึกในเครื่องแล้ว (ซิงค์ได้เมื่อเปิดในบัญชี Claude)')};
-async function cloud(){
- try{
-  if(!window.claude)return;
-  const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;
-  const id=await u.id();if(!id)return;P='data/users/'+id+'/';let first=0;stat('busy');
-  db.collection(P.slice(0,-1)).onSnapshot(snap=>{
-   const ids=new Set(snap.docs.map(d=>d.id));
-   if(!first&&!snap.fromCache){first=1;DB=db;
-    if(snap.docs.some(d=>d.id!=='cfg'))S.nodes=S.nodes.filter(n=>!(n.seed&&!n.v&&!ids.has(n.id)));
-    S.nodes.forEach(n=>{if(!ids.has(n.id))dirty.add(n.id)})}
-   let ch=0,selCh=0;
-   snap.docChanges().forEach(c=>{const d=c.doc.data(),k=c.doc.id;if(c.doc.hasPendingWrites)return;
-    if(k==='cfg'){if(c.type!=='removed'&&d){S.fs=+d.fs||S.fs;S.num=d.num!==false;lastCfg=JSON.stringify({fs:S.fs,num:S.num});document.documentElement.style.setProperty('--fs',S.fs+'px');$('#fsv').textContent=S.fs;ch=1}return}
-    const l=node(k);
-    if(c.type==='removed'){if(l&&!dirty.has(k)){S.nodes.splice(S.nodes.indexOf(l),1);SIG.delete(k);ch=1;if(k===S.sel){S.sel=null;selCh=1}}return}
-    if(!d||typeof d.id!=='string'||!/^[fn]$/.test(d.t))return;d.html=sani(String(d.html||''));
-    if(!l){S.nodes.push(d);SIG.set(k,sg(d));ch=1}
-    else if((d.v||0)>(l.v||0)){S.nodes[S.nodes.indexOf(l)]=d;SIG.set(k,sg(d));ch=1;if(k===S.sel)selCh=1}});
-   if(ch){S.nodes.sort((a,b)=>(a.o||0)-(b.o||0));try{localStorage.setItem('nb1',JSON.stringify(S))}catch(e){}render();if(selCh&&document.activeElement!==ed)load()}
-   if(first){stat(dirty.size?'busy':'cloud');if(dirty.size)flush()}
-  },()=>stat('err'));
- }catch(e){stat('err')}
+$('#sv').onclick=()=>{commit();save();flush(1);toast(navigator.onLine?'กำลังซิงค์ขึ้นคลาวด์':'บันทึกในเครื่องแล้ว จะซิงค์เมื่อมีเน็ต')};
+
+/* ---------- ซิงค์ผ่าน Supabase (คีย์ publishable ใส่ในเว็บได้ ข้อมูลป้องกันด้วย RLS) ---------- */
+const SB_URL='https://wzukxveqcecrgwjwirwd.supabase.co',SB_KEY='sb_publishable_Hl07n5U9C9A8iSlIk4lGhw_74pq42Qo';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+let user=null,busy=null,again=false,seen=null,seenSig='';
+const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(x=>[x,v[x]])):v);
+const snapshot=()=>JSON.parse(JSON.stringify({nodes:S.nodes,tomb:S.tomb,fs:S.fs,num:S.num,oAt:S.oAt||0,cAt:S.cAt||0}));
+/* รวมข้อมูลสองฝั่ง: โน้ตแต่ละอันใช้ฉบับที่แก้ล่าสุด */
+function merge(a,b){
+ const tomb={...b.tomb};for(const k in a.tomb)tomb[k]=Math.max(a.tomb[k],tomb[k]||0);
+ const real=b.nodes.length>0,theirs=new Set(b.nodes.map(n=>n.id)),m=new Map();
+ b.nodes.forEach(n=>m.set(n.id,n));
+ a.nodes.forEach(n=>{if(real&&n.seed&&!n.v&&!theirs.has(n.id))return;const r=m.get(n.id);if(!r||(n.v||0)>(r.v||0))m.set(n.id,n)});
+ m.forEach((n,id)=>{if(tomb[id]&&tomb[id]>=(n.v||0))m.delete(id)});
+ const mine=a.oAt>b.oAt,first=mine?a:b,second=mine?b:a,nodes=[],used=new Set();
+ [...first.nodes,...second.nodes].forEach(n=>{if(m.has(n.id)&&!used.has(n.id)){used.add(n.id);nodes.push(m.get(n.id))}});
+ const c=a.cAt>b.cAt?a:b;
+ return{nodes,tomb,fs:c.fs,num:c.num,oAt:Math.max(a.oAt,b.oAt),cAt:Math.max(a.cAt,b.cAt)};
 }
-S.nodes.forEach((n,i)=>{n.o=i;SIG.set(n.id,sg(n))});
-S.nodes=S.nodes.filter(n=>!(n.del&&n.del<Date.now()-2592e6));
+function clean(d){d=d||{};return{tomb:d.tomb||{},fs:+d.fs||19,num:d.num!==false,oAt:+d.oAt||0,cAt:+d.cAt||0,
+ nodes:(d.nodes||[]).filter(n=>n&&typeof n.id==='string'&&/^[fn]$/.test(n.t)).map(n=>({...n,html:sani(String(n.html||''))}))}}
+function apply(d){
+ const old=node(S.sel),before=old?old.html+'\u0000'+old.name+'\u0000'+!!old.del:'';
+ if(canon(snapshot())===canon(d))return;
+ Object.assign(S,{nodes:d.nodes,tomb:d.tomb,fs:d.fs,num:d.num,oAt:d.oAt,cAt:d.cAt});
+ SIG.clear();S.nodes.forEach(n=>SIG.set(n.id,sg(n)));lastOrd=S.nodes.map(n=>n.id).join();lastCfg=S.fs+'|'+S.num;
+ let n=node(S.sel);if(S.sel&&(!n||n.del)){S.sel=null;n=null}
+ document.documentElement.style.setProperty('--fs',S.fs+'px');$('#fsv').textContent=S.fs;
+ store();render();if((n?n.html+'\u0000'+n.name+'\u0000'+!!n.del:'')!==before)load();
+}
+const fail=e=>{console.error(e);stat(navigator.onLine?'err':'off');
+ if(navigator.onLine&&e&&(e.code==='PGRST205'||e.code==='42P01'||e.code==='42501'))toast('ยังตั้งค่าตาราง app_data ใน Supabase ไม่ครบ')};
+async function pass(){
+ for(let tries=0;tries<4;tries++){
+  const head=await sb.from('app_data').select('updated_at').eq('user_id',user).maybeSingle();if(head.error)throw head.error;
+  const stamp=head.data?head.data.updated_at:null;
+  commit();
+  if(stamp&&stamp===seen&&canon(snapshot())===seenSig)return;
+  let remote=clean(),at=null;
+  if(stamp){const r=await sb.from('app_data').select('data,updated_at').eq('user_id',user).single();if(r.error)throw r.error;at=r.data.updated_at;remote=clean(r.data.data)}
+  commit();
+  const out=merge(snapshot(),remote);apply(out);
+  if(at&&canon(out)===canon(remote)){seen=at;seenSig=canon(snapshot());return}
+  stat('busy');
+  const row={user_id:user,data:out,updated_at:new Date().toISOString()};
+  const w=at?await sb.from('app_data').update(row).eq('user_id',user).eq('updated_at',at).select('updated_at')
+            :await sb.from('app_data').insert(row).select('updated_at');
+  if(w.error&&w.error.code!=='23505')throw w.error;
+  if(!w.error&&w.data.length){seen=w.data[0].updated_at;seenSig=canon(out);return}
+ }
+ throw new Error('sync conflict');
+}
+/* คืนค่า true เมื่อข้อมูลขึ้นคลาวด์แล้ว */
+function sync(){
+ if(!sb||!user){stat(navigator.onLine?'local':'off');return Promise.resolve(false)}
+ if(busy){again=true;return busy}
+ busy=(async()=>{try{do{again=false;await pass()}while(again);stat('cloud');return true}catch(e){fail(e);return false}finally{busy=null}})();
+ return busy;
+}
+const showLogin=v=>{$('#login').hidden=!v};
+function signedIn(id){
+ const owner=localStorage.getItem('nb1_owner');
+ if(owner&&owner!==id){localStorage.removeItem('nb1');localStorage.setItem('nb1_owner',id);location.reload();return}
+ localStorage.setItem('nb1_owner',id);user=id;showLogin(false);sync();
+}
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
+ if(!sb){$('#lerr').textContent='ต้องต่ออินเทอร์เน็ตแล้วเปิดใหม่';return}
+ const {data,error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
+ if(error){$('#lerr').textContent=error.code==='invalid_credentials'?'อีเมลหรือรหัสผ่านไม่ถูกต้อง':'เข้าสู่ระบบไม่ได้: '+error.message;return}
+ $('#pw').value='';signedIn(data.user.id);
+};
+$('#lo').onclick=async()=>{
+ commit();
+ if(!await sync()&&!confirm('ยังซิงค์ไม่สำเร็จ ถ้าออกตอนนี้ ข้อมูลที่ยังไม่ขึ้นคลาวด์จะหาย ออกจากระบบ?'))return;
+ user=null;clearTimeout(ft);await sb?.auth.signOut({scope:'local'});
+ localStorage.removeItem('nb1');localStorage.removeItem('nb1_owner');location.reload();
+};
+async function cloud(){
+ const known=localStorage.getItem('nb1_owner');
+ if(!known)showLogin(true);
+ if(!sb){stat('off');return}
+ const {data}=await sb.auth.getSession();
+ if(data.session)signedIn(data.session.user.id);else if(navigator.onLine)showLogin(true);else stat('off');
+}
+const wake=async()=>{if(document.visibilityState!=='visible')return;if(user)sync();else if(sb){const {data}=await sb.auth.getSession();if(data.session)signedIn(data.session.user.id)}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){commit();if(user)sync()}else wake()});
+addEventListener('online',wake);addEventListener('focus',wake);addEventListener('pagehide',commit);setInterval(wake,10000);
+
+/* โน้ตที่อยู่ในถังขยะเกิน 30 วัน ลบถาวรทุกเครื่อง */
+S.tomb=S.tomb||{};
+S.nodes.forEach(n=>SIG.set(n.id,sg(n)));
+S.nodes=S.nodes.filter(n=>{const old=n.del&&n.del<Date.now()-2592e6;if(old)S.tomb[n.id]=Date.now();return!old});
+lastOrd=S.nodes.map(n=>n.id).join();lastCfg=S.fs+'|'+S.num;
 setFs(S.fs);render();load();stat('local');cloud();
 </script>
 <script>
