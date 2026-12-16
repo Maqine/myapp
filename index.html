@@ -324,7 +324,7 @@ body #tpan #pop #pK input{width:130px}
 body #tpan #pop #pF input{flex:1 1 0;width:0;min-width:0}
 body #tpan #pop #pF .pr{flex-wrap:nowrap}
 body #size,body #fsv,body #pD>span{display:none}
-body #pA [data-c]{order:1}body #pA #bL{order:2}body #pA #pH button{order:3}body #pA #fm,body #pA #fp{order:4}body #pA #pal .sw{order:5}body #pA #font{order:6}body #pA #bB,body #pA #pB button{order:7}
+body #pA [data-c]{order:1}body #pA #bL{order:2}body #pA #bB{order:3}body #pA #pB button{order:4}body #pA #pH [data-b]{order:5}body #pA #fm,body #pA #fp{order:6}body #pA #pal>*{order:7}body #pA #font{order:8}
 }
 /* ---- floating Aa button + tool panel ---- */
 #tb{position:fixed;z-index:12;right:calc(12px + env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 64px);width:48px;height:48px;min-width:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--page);color:var(--ink);font-size:18px;font-weight:700;letter-spacing:-.5px;box-shadow:0 4px 14px rgba(20,35,50,.25)}
@@ -365,6 +365,14 @@ body #pA [data-c]{order:1}body #pA #bL{order:2}body #pA #pH button{order:3}body 
 #cf #cfy{background:var(--acc);color:var(--page);border-color:var(--acc);font-weight:600}
 
 .sh2{padding:8px 10px;border-bottom:1px solid var(--line)}.sh2 button{width:100%;padding:9px 6px;border:1px solid var(--line);border-radius:8px;background:var(--page);font-weight:600}.sh2 button:active{background:var(--accbg)}
+#tpan .tools{grid-template-columns:1.7fr 1fr 1fr .8fr .8fr}
+#fgh{width:104px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--ink);font:15px ui-monospace,Menlo,monospace;text-transform:uppercase}
+#fgh.bad{border-color:var(--danger)}
+#pal button{height:38px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--page);font-size:14px}
+#pal{align-items:center}
+.mn b{padding:9px 14px 4px;font-size:12px;font-weight:700;color:var(--mute);background:var(--side);border-bottom:1px solid var(--line)}
+.mn [hidden]{display:none}
+@media (min-width:860px){#tpan{max-height:calc(100dvh - 140px)}}
 </style>
 <script>
 /* ธีมและโหมด: ตั้งก่อนวาดหน้า กันสีกะพริบ (จำแยกในแต่ละเครื่อง) */
@@ -392,7 +400,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  <div class="brand"><strong>Maqine</strong><button class="ib" id="mm" aria-label="เมนู">⋯<i id="mb" hidden></i></button></div>
  <div class="sh"><button id="addF">+ แฟ้ม</button><button id="addN">+ โน้ต</button></div>
  <div class="sh2"><button id="bkl" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg> บุ๊คมาร์ค</button></div>
- <div class="mn" id="mn" hidden><button id="thm">🎨 ธีมของแอป</button><button id="addT">แม่แบบโน้ต</button><button id="du">🔔 ครบกำหนด</button><button id="tr">🗑 ถังขยะ</button><button id="imp">⬆ นำเข้า Word (.docx)</button><button id="xm">⬇ ส่งออกหลายโน้ต (Word)</button><button id="bk">⬇ สำรองข้อมูล</button><button id="lo">ออกจากระบบ</button></div>
+ <div class="mn" id="mn" hidden><b>โน้ต</b><button id="addT">แม่แบบโน้ต</button><button id="du" hidden>🔔 ครบกำหนด</button><button id="tr">🗑 ถังขยะ</button><b>ไฟล์ Word</b><button id="imp">⬆ นำเข้า Word (.docx)</button><button id="bX">⬇ ส่งออกโน้ตนี้ (Word)</button><button id="xm">⬇ ส่งออกหลายโน้ต (Word)</button><b>แอปและข้อมูล</b><button id="thm">🎨 ธีมของแอป</button><button id="bk">⬇ สำรองข้อมูล</button><button id="lo">ออกจากระบบ</button></div>
  <div class="tpls" id="tpls" hidden></div>
  <input type="file" id="impf" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
  <div class="flt"><input id="q" placeholder="ค้นหา ชื่อ / แท็ก" aria-label="ค้นหา"><button class="ib" id="ft" aria-label="เรียงและกรอง">⚙</button></div>
@@ -420,14 +428,13 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
   <button id="dm">🌙</button><button id="fc" aria-label="โหมดโฟกัส อ่านลื่น">👁</button><button id="sv" aria-label="บันทึก">💾 บันทึก</button>
  </div>
  <div id="tpan" hidden><div id="tph" title="ลากเพื่อย้าย ดับเบิลคลิกเพื่อรีเซ็ต" aria-hidden="true"></div>
-  <div class="tools" id="tools"><button data-pop="a" title="เนื้อหา ฟอนต์ ตัวอักษร" aria-label="เนื้อหา ฟอนต์ ตัวอักษร">¶ เนื้อหา</button><button data-pop="c" title="บับเบิล" aria-label="บับเบิลตัวละคร">💬</button><button data-pop="f" title="ค้นหาและแทนที่" aria-label="ค้นหาและแทนที่">🔍</button><button id="bmk" title="บุ๊คมาร์ค" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button><button data-pop="k" title="ประวัติ วันที่ ส่งออก นำเข้า" aria-label="ประวัติ วันที่ ส่งออก นำเข้า">🕘</button></div>
+  <div class="tools" id="tools"><button data-pop="a" title="เนื้อหา ฟอนต์ ตัวอักษร" aria-label="เนื้อหา ฟอนต์ ตัวอักษร">¶ เนื้อหา</button><button data-pop="c" title="บับเบิล" aria-label="บับเบิลตัวละคร">💬</button><button data-pop="f" title="ค้นหาและแทนที่" aria-label="ค้นหาและแทนที่">🔍</button><button id="bmk" title="บุ๊คมาร์ค" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button><button id="bV" title="ประวัติการแก้ไข" aria-label="ประวัติการแก้ไข">🕘</button></div>
   <div id="pop" hidden>
    <div id="pA"><div class="pr"><select id="font" aria-label="ฟอนต์">
    <option value="Noto Serif Thai">Noto Serif Thai</option><option value="Sarabun">Sarabun</option><option value="Pridi">Pridi</option><option value="Prompt">Prompt</option><option value="Kanit">Kanit</option><option value="Mali">Mali</option>
-  </select><select id="size" aria-label="ขนาดตัวอักษร"><option value="" selected disabled>ขนาด</option><option value="0.8em">เล็ก</option><option value="1em">ปกติ</option><option value="1.25em">ใหญ่</option><option value="1.6em">ใหญ่มาก</option><option value="2.2em">ใหญ่สุด</option></select><button id="fm" aria-label="ลดขนาดตัวอักษร">A−</button><span id="fsv">19</span><button id="fp" aria-label="เพิ่มขนาดตัวอักษร">A+</button></div><div id="pal"></div><div class="pr"><button data-c="bold" aria-label="ตัวหนา"><b>B</b></button><button data-c="italic" aria-label="ตัวเอียง"><i>I</i></button><button data-c="underline" aria-label="ขีดเส้นใต้"><u>U</u></button><button id="bB" title="เส้นคั่นหน้า" aria-label="แทรกเส้นคั่นหน้า">─</button><button id="bL" title="รายการ" aria-label="รายการ">☰</button></div><div id="pB" class="pr" hidden><button data-hr="line">─ เส้น</button><button data-hr="sc">✦ ฉาก</button><button data-hr="pb">⤓ หน้าใหม่</button></div><div id="pH"><button data-b="h1" title="หัวข้อใหญ่" aria-label="หัวข้อใหญ่">H1</button><button data-b="h2" title="หัวข้อรอง" aria-label="หัวข้อรอง">H2</button><button data-b="p" title="เนื้อหาปกติ" aria-label="เนื้อหาปกติ">¶</button><button data-b="wh" title="กระซิบ" aria-label="กระซิบ">🤫</button></div></div>
-   <div id="pC" hidden><div class="pr bba"><button id="bgo" title="สร้างบับเบิล" aria-label="สร้างบับเบิล"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M12 7v6M9 10h6"/></svg></button><button id="bcv" title="แปลงย่อหน้านี้เป็นบับเบิล" aria-label="แปลงย่อหน้านี้เป็นบับเบิล">↻</button><button id="bsp" title="สลับคนพูด" aria-label="สลับคนพูด">⇄</button><button id="bun" title="เอาบับเบิลออก" aria-label="เอาบับเบิลออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l9-9 6 6-5 5H7z"/><path d="M13 21h8"/></svg></button><button id="bap" title="ใช้สี/ชื่อกับบับเบิลที่แตะอยู่" aria-label="ใช้สีและชื่อกับบับเบิลที่แตะอยู่">🖌️</button><button id="bnr" title="บรรยายกลางจอ" aria-label="บรรยายกลางจอ">❝</button></div><div class="pr"><button id="bcast">👥 ตัวละครตอนนี้</button></div><div class="pr" id="bch"></div><div class="pr"><input id="bnm" placeholder="ชื่อ (ไม่ใส่ก็ได้)" maxlength="30" aria-label="ชื่อตัวละคร" autocomplete="off"><button id="bsv">💾 เก็บ</button></div><div class="pr"><button data-bs="l">◀ ซ้าย</button><button data-bs="r">ขวา ▶</button><input id="bhx" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><input type="color" id="bco" aria-label="เลือกสี"><span id="bpv">ตัวอย่าง</span></div><div class="pr" id="bsw"></div></div>
+  </select><select id="size" aria-label="ขนาดตัวอักษร"><option value="" selected disabled>ขนาด</option><option value="0.8em">เล็ก</option><option value="1em">ปกติ</option><option value="1.25em">ใหญ่</option><option value="1.6em">ใหญ่มาก</option><option value="2.2em">ใหญ่สุด</option></select><button id="fm" aria-label="ลดขนาดตัวอักษร">A−</button><span id="fsv">19</span><button id="fp" aria-label="เพิ่มขนาดตัวอักษร">A+</button></div><div id="pal"><input id="fgh" placeholder="#RRGGBB" maxlength="7" aria-label="สีตัวอักษร รหัส Hex" autocomplete="off" spellcheck="false"><button id="fgb">ใส่สี</button><button id="fg0">ล้างสี</button></div><div class="pr"><button data-c="bold" aria-label="ตัวหนา"><b>B</b></button><button data-c="italic" aria-label="ตัวเอียง"><i>I</i></button><button data-c="underline" aria-label="ขีดเส้นใต้"><u>U</u></button><button id="bL" title="รายการ" aria-label="รายการ">☰</button></div><div id="pH"><button id="bB" title="เส้นคั่นหน้า" aria-label="แทรกเส้นคั่นหน้า">─</button><button data-b="h1" title="หัวข้อใหญ่" aria-label="หัวข้อใหญ่">H1</button><button data-b="h2" title="หัวข้อรอง" aria-label="หัวข้อรอง">H2</button><button data-b="p" title="เนื้อหาปกติ" aria-label="เนื้อหาปกติ">¶</button><button data-b="wh" title="กระซิบ" aria-label="กระซิบ">🤫</button></div><div id="pB" class="pr" hidden><button data-hr="line">─ เส้น</button><button data-hr="sc">✦ ฉาก</button><button data-hr="pb">⤓ หน้าใหม่</button></div></div>
+   <div id="pC" hidden><div class="pr bba"><button id="bgo" title="สร้างบับเบิล" aria-label="สร้างบับเบิล"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M12 7v6M9 10h6"/></svg></button><button id="bcv" title="แปลงย่อหน้านี้เป็นบับเบิล" aria-label="แปลงย่อหน้านี้เป็นบับเบิล">↻</button><button id="bsp" title="สลับคนพูด" aria-label="สลับคนพูด">⇄</button><button id="bun" title="เอาบับเบิลออก" aria-label="เอาบับเบิลออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l9-9 6 6-5 5H7z"/><path d="M13 21h8"/></svg></button><button id="bap" title="ใช้สี/ชื่อกับบับเบิลที่แตะอยู่" aria-label="ใช้สีและชื่อกับบับเบิลที่แตะอยู่">🖌️</button><button id="bnr" title="บรรยายกลางจอ" aria-label="บรรยายกลางจอ">❝</button></div><div class="pr"><button id="bcast">👥 ตัวละครตอนนี้</button></div><div class="pr" id="bch"></div><div class="pr"><input id="bnm" placeholder="ชื่อ (ไม่ใส่ก็ได้)" maxlength="30" aria-label="ชื่อตัวละคร" autocomplete="off"><button id="bsv">💾 เก็บ</button></div><div class="pr"><button data-bs="l" title="ฝั่งซ้าย" aria-label="ฝั่งซ้าย">◀</button><button data-bs="r" title="ฝั่งขวา" aria-label="ฝั่งขวา">▶</button><input id="bhx" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><span id="bpv">ตัวอย่าง</span></div></div>
    <div id="pF" hidden><div class="pr"><input id="fq" placeholder="ค้นหา" aria-label="ค้นหา" autocomplete="off"><input id="fr" placeholder="แทนที่ด้วย" aria-label="แทนที่ด้วย" autocomplete="off"></div><div class="pr"><button id="fP" aria-label="ก่อนหน้า">↑</button><button id="fN" aria-label="ถัดไป">↓</button><button id="fO">แทนที่</button><button id="fA">ทั้งหมด</button><span id="fcnt"></span></div></div>
-   <div id="pK" hidden><div class="pr"><button id="bV" title="ประวัติเวอร์ชัน" aria-label="ประวัติเวอร์ชัน">🕘 ประวัติ</button><button id="bX" title="ส่งออกเป็นไฟล์ Word (.docx)" aria-label="ส่งออกเป็นไฟล์ Word">⬇ ส่งออก Docx</button><button id="bI" title="นำเข้าไฟล์ Word (.docx)" aria-label="นำเข้าไฟล์ Word">⬆ นำเข้า Docx</button></div><div id="pD" class="pr"><span aria-hidden="true">📅</span><input type="date" id="dd" aria-label="วันที่"><button id="ddb" title="ใส่วันครบกำหนด" aria-label="ใส่วันครบกำหนด">ใส่</button></div></div>
   </div>
  </div>
  <div class="scroll"><div class="page">
@@ -670,7 +677,7 @@ function render(){
  meta();tree.textContent='';
  if(view==='trash')trashRows();else if(view==='due')dueRows();else ord(null).forEach(c=>row(c,0));
  $('#vh').hidden=!view;$('#vt').textContent=view==='trash'?'ถังขยะ · เก็บไว้ 30 วัน':view==='due'?'ครบกำหนด':'';
- $('#ft').classList.toggle('on',!!S.flt||(S.sort||'man')!=='man');$('#mb').hidden=!dueItems().some(x=>x.d<today());
+ $('#ft').classList.toggle('on',!!S.flt||(S.sort||'man')!=='man');{const du=dueItems();$('#mb').hidden=!du.some(x=>x.d<today());$('#du').hidden=!du.length&&view!=='due'}
  const n=node(S.sel);$('#sheet').hidden=!(man&&n);$('#ed2').hidden=!n;
  if(n){if($('#nm').value!==n.name)$('#nm').value=n.name;}
  $('#ttl').textContent=n?n.name||'ไม่มีชื่อ':'สมุดโน้ต';$('#dt').textContent=n?n.name||'ไม่มีชื่อ':'';
@@ -741,7 +748,7 @@ function tsync(){
 document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&ed.contains(s.anchorNode)){range=s.getRangeAt(0).cloneRange();tsync()}});
 function restore(){if(!range)return;ed.focus();const s=getSelection();s.removeAllRanges();s.addRange(range)}
 let pp='';
-const PN={a:'#pA',f:'#pF',c:'#pC',k:'#pK'};
+const PN={a:'#pA',f:'#pF',c:'#pC'};
 function popv(){if(pp!=='f'&&typeof fclear==='function'){fclear();fcl=0}if(pp==='c'&&typeof bbPull==='function')bbPull();const on=!!pp&&!!S.tb;$('#pop').hidden=!on;for(const k in PN)$(PN[k]).hidden=pp!==k;document.querySelectorAll('[data-pop]').forEach(b=>b.classList.toggle('on',on&&b.dataset.pop===pp));document.body.classList.toggle('fmode',on&&pp==='f');if(typeof fmLayout==='function')fmLayout()}
 document.querySelectorAll('[data-pop]').forEach(b=>b.onclick=()=>{pp=pp===b.dataset.pop?'':b.dataset.pop;popv()});
 function listCycle(){
@@ -796,14 +803,16 @@ function commit(){clearTimeout(t0);const n=pendId&&node(pendId);pendId=null;if(n
 let pend='1em';
 function fixSize(){ed.querySelectorAll('span').forEach(x=>{if(x.style.fontSize==='xxx-large')x.style.fontSize=pend})}
 $('#size').onchange=e=>{if(ed.hidden)return;pend=e.target.value;restore();document.execCommand('fontSize',false,'7');changed();e.target.value=''};
-const COLS=[['ปกติ',''],['เทาเข้ม','#444B54'],['เทา','#7A838D'],['เทาจาง','#AEB5BC'],['แดง','#C0392B'],['ส้ม','#D9730D'],['เขียว','#2E8B57'],['น้ำเงิน','#2F5D8A'],['ม่วง','#7B4FA3']];
-COLS.forEach(([nm,c])=>{const b=document.createElement('button');b.className='sw'+(c?'':' n');b.title=nm;b.setAttribute('aria-label',nm);if(c)b.style.background=c;else b.textContent='A';b.onmousedown=e=>e.preventDefault();b.onclick=()=>{if(ed.hidden)return;restore();document.execCommand('foreColor',false,c||getComputedStyle(ed).color);changed()};$('#pal').append(b)});
+function fgSet(c){if(ed.hidden){toast('เลือกโน้ตก่อน');return}restore();document.execCommand('foreColor',false,c||getComputedStyle(ed).color);changed()}
+function fgApply(){const h=bbHex($('#fgh').value);$('#fgh').classList.toggle('bad',!h);if(!h){toast('ใส่รหัสสีให้ถูกต้อง เช่น #2F5D8A');return}$('#fgh').value=h;fgSet(h)}
+$('#fgb').onclick=fgApply;$('#fg0').onclick=()=>fgSet('');
+$('#fgh').oninput=()=>$('#fgh').classList.remove('bad');
+$('#fgh').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fgApply()}};
 function tbar(){$('#tpan').hidden=!S.tb;$('#tb').classList.toggle('on',!!S.tb);$('#tb').setAttribute('aria-expanded',S.tb?'true':'false');if(!S.tb)pp='';else if(!pp&&innerWidth>=860)pp='a';popv();if(typeof tpos==='function')tpos()}
 $('#tb').onclick=()=>{S.tb=!S.tb;save();tbar()};$('#tb').addEventListener('mousedown',e=>e.preventDefault());
 $('#tpan').addEventListener('mousedown',e=>{if(!/^(SELECT|INPUT)$/.test(e.target.tagName))e.preventDefault()});
-$('#tpan').addEventListener('click',e=>{if(innerWidth>=860)return;if(!e.target.closest('#pH [data-b],#pB [data-hr],#bgo,#bcv,#bun,#bnr,#bap,#fA,#bV,#bX,#bI,#ddb'))return;setTimeout(()=>{S.tb=false;save();tbar()},0)});
+$('#tpan').addEventListener('click',e=>{if(innerWidth>=860)return;if(!e.target.closest('#pH [data-b],#pB [data-hr],#bgo,#bcv,#bun,#bnr,#bap,#fA,#bV'))return;setTimeout(()=>{S.tb=false;save();tbar()},0)});
 $('#bB').onclick=()=>{const p=$('#pB');p.hidden=!p.hidden;$('#bB').classList.toggle('on',!p.hidden)};
-$('#bI').onclick=()=>$('#impf').click();
 tbar();
 ed.addEventListener('input',changed);
 ed.addEventListener('paste',e=>{
@@ -821,7 +830,7 @@ function dueItems(){const r=[];S.nodes.forEach(n=>{if(n.del||n.t!=='n'||!(n.html
   r.push({n,d:x.dataset.d||'',t:((li||x.parentElement).textContent||'').replace(x.textContent,'').trim()||'(ไม่มีข้อความ)'})})});
  return r.sort((a,b)=>a.d<b.d?-1:1)}
 function mkRow(txt,cls){const r=document.createElement('div');r.className='row '+(cls||'');const sp=document.createElement('span');sp.textContent=txt;r.append(sp);tree.append(r);return r}
-function dueRows(){const it=dueItems(),t=today();if(!it.length)mkRow('ยังไม่มีรายการที่ใส่วันครบกำหนด (ใช้ปุ่ม 📅 ในแถบเครื่องมือ)').style.color='var(--mute)';
+function dueRows(){const it=dueItems(),t=today();if(!it.length)mkRow('ไม่มีรายการครบกำหนดที่ค้างอยู่').style.color='var(--mute)';
  it.forEach(x=>{const r=mkRow(fdate(x.d)+' · '+x.t+' ('+(x.n.name||'ไม่มีชื่อ')+')',x.d<t?'late':'');r.style.cursor='pointer';r.onclick=()=>{view='';pick(x.n.id)}})}
 function trashRows(){const roots=S.nodes.filter(n=>n.del&&!(node(n.p)&&node(n.p).del));
  if(!roots.length)mkRow('ถังขยะว่าง').style.color='var(--mute)';
@@ -832,9 +841,6 @@ function trashRows(){const roots=S.nodes.filter(n=>n.del&&!(node(n.p)&&node(n.p)
 $('#tr').onclick=()=>{view=view==='trash'?'':'trash';render()};
 $('#du').onclick=()=>{view=view==='due'?'':'due';render()};
 $('#pin').onclick=()=>{const n=node(S.sel);if(n){n.pin=n.pin?undefined:1;save();render()}};
-$('#ddb').onclick=()=>{const v=$('#dd').value;if(ed.hidden||!/^\d{4}-\d\d-\d\d$/.test(v)){toast('เลือกโน้ตและวันที่ก่อน');return}
- restore();document.execCommand('insertHTML',false,'<span class="dd" data-d="'+v+'" contenteditable="false">📅 '+fdate(v)+'</span>&nbsp;');
- ed.querySelectorAll('.dd').forEach(x=>x.contentEditable='false');popv();changed()};
 function dl(name,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
  a.download=name.replace(/[\\/:*?"<>|]/g,'_');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);toast('บันทึกไฟล์แล้ว')}
 $('#bk').onclick=()=>dl('Maqine-backup-'+today()+'.json',JSON.stringify({app:'notebook',v:1,fs:S.fs,num:S.num,nodes:S.nodes.filter(n=>!n.del)}));
@@ -949,11 +955,16 @@ ed.addEventListener('focus',()=>setTimeout(caretVis,300));
 /* ---------- หน้าต่างเครื่องมือบนคอม: วางชิดกรอบเนื้อหา ลากย้ายได้ จำตำแหน่งไว้ ---------- */
 const TPK='nb1tp';let TPS=null;try{TPS=JSON.parse(localStorage.getItem(TPK)||'null')}catch(e){}
 function tposClamp(x,y,p){return[Math.min(Math.max(8,x),Math.max(8,innerWidth-p.offsetWidth-8)),Math.min(Math.max(8,y),Math.max(8,innerHeight-60))]}
-function tpos(){const p=$('#tpan');if(p.hidden)return;
+function tbpos(){const b=$('#tb');if(innerWidth<860){b.style.left=b.style.right='';return}
+ const r=document.querySelector('.page').getBoundingClientRect();if(!r.width)return;
+ b.style.right='auto';b.style.left=Math.round(r.right+16+48<=innerWidth-8?r.right+16:r.right-52)+'px'}
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>{tbpos();tpos()});ro.observe(document.querySelector('.page'));ro.observe(document.querySelector('.scroll'))}
+addEventListener('resize',tbpos);
+function tpos(){tbpos();const p=$('#tpan');if(p.hidden)return;
  if(innerWidth<860){p.style.left=p.style.top=p.style.right='';return}
  let x,y;if(TPS&&typeof TPS.x==='number'){x=TPS.x;y=TPS.y}
- else{const pg=document.querySelector('.page').getBoundingClientRect(),tp=document.querySelector('.top').getBoundingClientRect(),w=p.offsetWidth;
-  x=pg.right+16+w<=innerWidth-8?pg.right+16:pg.right-w-12;y=tp.bottom+12}
+ else{const pg=document.querySelector('.page').getBoundingClientRect(),tp=$('#tb').getBoundingClientRect(),w=p.offsetWidth;
+  x=pg.right+16+w<=innerWidth-8?pg.right+16:pg.right-w-12;y=tp.bottom+10}
  [x,y]=tposClamp(x,y,p);p.style.right='auto';p.style.left=x+'px';p.style.top=y+'px'}
 (function(){const h=$('#tph'),p=$('#tpan');let sx,sy,ox,oy,on=false;
  h.addEventListener('pointerdown',e=>{if(innerWidth<860)return;const r=p.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;on=true;h.classList.add('drag');h.setPointerCapture(e.pointerId);e.preventDefault()});
@@ -1143,15 +1154,14 @@ let bbSide='l',chEd=null,chPick=false;
 S.bbn=Object.assign({l:'',r:''},S.bbn||{});S.chars=S.chars||[];
 const bbName=()=>$('#bnm').value.trim().slice(0,30);
 function bbShow(raw){const k=bbHex(raw);$('#bhx').value=raw;$('#bhx').classList.toggle('bad',!k);
- if(k){$('#bco').value=k.toLowerCase();const v=$('#bpv');v.style.background=k;v.style.color=bbText(k)}
+ if(k){const v=$('#bpv');v.style.background=k;v.style.color=bbText(k)}
  document.querySelectorAll('#pC [data-bs]').forEach(b=>b.classList.toggle('on',b.dataset.bs===bbSide))}
-function bbPull(){$('#bap').disabled=!bbIs(bbBlk());if(document.activeElement===$('#bhx')||document.activeElement===$('#bco')||document.activeElement===$('#bnm'))return;if(chEd){chEd=null;chDraw()}$('#bnm').value=S.bbn[bbSide];bbShow(S.bbc[bbSide])}
+function bbPull(){$('#bap').disabled=!bbIs(bbBlk());if(document.activeElement===$('#bhx')||document.activeElement===$('#bnm'))return;if(chEd){chEd=null;chDraw()}$('#bnm').value=S.bbn[bbSide];bbShow(S.bbc[bbSide])}
 function bbSet(v){bbShow(v);const h=bbHex(v);if(!h)return;S.bbc[bbSide]=h;store()}
 document.querySelectorAll('#pC [data-bs]').forEach(b=>b.onclick=()=>{bbSide=b.dataset.bs;if(chEd){bbShow($('#bhx').value);return}$('#bnm').value=S.bbn[bbSide];bbShow(S.bbc[bbSide])});
 $('#bap').onclick=()=>{const t=bbBlk(),h=bbHex($('#bhx').value);if(!bbIs(t)){toast('แตะในบับเบิลที่ต้องการก่อน');return}if(!h){toast('ใส่รหัสสีให้ถูกต้อง');return}
  bbApply(t,bbSide,h,bbName());S.bbc[bbSide]=h;S.bbn[bbSide]=bbName();store();changed();toast('เปลี่ยนบับเบิลแล้ว')};
-$('#bhx').oninput=e=>bbSet(e.target.value);$('#bco').oninput=e=>bbSet(e.target.value);
-['#E5E8EC','#FFFFFF','#2F5D8A','#2F7DF6','#34B36A','#F2C94C','#F28B82','#B39DDB','#1B2530'].forEach(c=>{const b=document.createElement('button');b.style.background=c;b.title=c;b.setAttribute('aria-label',c);b.onclick=()=>bbSet(c);$('#bsw').append(b)});
+$('#bhx').oninput=e=>bbSet(e.target.value);
 function bbCreate(conv){if(ed.hidden)return;const h=bbHex($('#bhx').value);if(!h){toast('ใส่รหัสสีให้ถูกต้อง เช่น #2F5D8A');return}
  const nm=bbName();S.bbc[bbSide]=h;S.bbn[bbSide]=nm;store();restore();const t=bbBlk();
   if(t&&t.tagName==='P'&&(conv||!t.textContent.trim())){bbApply(t,bbSide,h,nm);if(!conv)bbCaret(t)}
