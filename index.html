@@ -179,7 +179,7 @@ div.row{border-radius:10px;border:1px solid var(--line);margin:4px 2px}
 #nvB{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pnb{white-space:pre-line;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--side);font-size:14px;line-height:1.4;overflow:hidden;text-overflow:ellipsis}
-.pnb.r{text-align:right;background:var(--accbg);border-color:transparent}.pnb.ph{visibility:hidden}
+.pnb.r{text-align:right;background:var(--accbg);border-color:transparent}.pnb.ph{visibility:hidden}.pnb.end{border-style:dashed;background:transparent;color:var(--mute);font-size:13px;display:flex;align-items:center}.pnb.end.r{justify-content:flex-end}
 .pnb:hover{border-color:var(--acc)}
 #nvB .sub{display:block;width:100%;text-align:left;padding:11px 14px;margin-bottom:6px;border:1px solid var(--line);border-radius:10px;background:var(--page)}
 #nvB .sub:hover{background:var(--accbg)}
@@ -303,6 +303,17 @@ body.focus.warm{--bg:#F4ECD8;--page:#F4ECD8;--ink:#3B3226;--mute:#8A7B66;--line:
 #thl span{margin-right:auto}
 @media (max-width:480px){.top{gap:4px;padding-left:6px;padding-right:6px}.top button{min-width:36px;padding:0 7px}}
 
+/* ---- ลากย้ายหน้าต่าง (คอม) / แถบค้นหาติดล่าง (มือถือ) ---- */
+#tph{display:none}
+@media (min-width:860px){#tph{display:block;height:16px;cursor:grab;touch-action:none;position:relative}#tph::after{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}#tph:hover::after{background:var(--mute)}#tph.drag{cursor:grabbing}}
+@media (max-width:859px){
+body.fmode #tpan{top:auto;left:0;right:0;width:auto;bottom:var(--kb,0px);max-height:none;border-radius:14px 14px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+body.fmode.kbo #tpan{padding-bottom:0}
+body.fmode #tb{display:none}
+body.fmode #tpan .tools{padding:6px 8px 2px}
+body.fmode #tpan .tools button{height:34px}
+body.fmode #pop{padding:6px 10px 10px}
+}
 /* ---- floating Aa button + tool panel ---- */
 #tb{position:fixed;z-index:12;right:calc(12px + env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 64px);width:48px;height:48px;min-width:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--page);color:var(--ink);font-size:18px;font-weight:700;letter-spacing:-.5px;box-shadow:0 4px 14px rgba(20,35,50,.25)}
 #tb.on{background:var(--acc);color:var(--page);border-color:var(--acc)}
@@ -396,7 +407,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
   <h1 id="ttl">สมุดโน้ต</h1><button id="ed2" aria-label="แก้ไขชื่อ สี แท็ก จัดลำดับ ลบ" hidden>⋯</button>
   <button id="dm">🌙</button><button id="fc" aria-label="โหมดโฟกัส อ่านลื่น">👁</button><button id="sv" aria-label="บันทึก">💾 บันทึก</button>
  </div>
- <div id="tpan" hidden>
+ <div id="tpan" hidden><div id="tph" title="ลากเพื่อย้าย ดับเบิลคลิกเพื่อรีเซ็ต" aria-hidden="true"></div>
   <div class="tools" id="tools"><button data-pop="a" title="เนื้อหา ฟอนต์ ตัวอักษร" aria-label="เนื้อหา ฟอนต์ ตัวอักษร">¶ เนื้อหา</button><button data-pop="c" title="บับเบิล" aria-label="บับเบิลตัวละคร">💬</button><button data-pop="f" title="ค้นหาและแทนที่" aria-label="ค้นหาและแทนที่">🔍</button><button id="bmk" title="บุ๊คมาร์ค" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button><button data-pop="k" title="ประวัติ วันที่ ส่งออก นำเข้า" aria-label="ประวัติ วันที่ ส่งออก นำเข้า">🕘</button></div>
   <div id="pop" hidden>
    <div id="pA"><div class="pr"><select id="font" aria-label="ฟอนต์">
@@ -577,10 +588,11 @@ function startRename(n,b){
  inp.onblur=()=>end(true);inp.onclick=e=>e.stopPropagation();inp.ondblclick=e=>e.stopPropagation();
 }
 function seq(p,o){kids(p).forEach(c=>{if(c.t==='n')o.push(c);seq(c.id,o)})}
+function seqBranch(n,o){let r=n;for(let p=node(r.p);p&&p.t==='n';p=node(r.p))r=p;o.push(r);seq(r.id,o)}
 function nav(){
  const n=node(S.sel),T=$('#nvT'),B=$('#nvB');
  if(!n||n.t!=='n'){T.hidden=B.hidden=true;return}
- const o=[];seq(null,o);const i=o.indexOf(n),pv=o[i-1],nx=o[i+1],ch=kids(n.id).filter(c=>c.t==='n'),par=node(n.p);
+ const o=[];seqBranch(n,o);const i=o.indexOf(n),pv=o[i-1],nx=o[i+1],ch=kids(n.id).filter(c=>c.t==='n'),par=node(n.p);
  const bt=(x,t,c)=>{const b=document.createElement('button');b.className=c||'';b.textContent=t;b.onclick=()=>pick(x.id);return b};
  const lab=t=>{const e=document.createElement('span');e.className='nl';e.textContent=t;return e};
  T.textContent='';
@@ -588,7 +600,7 @@ function nav(){
  if(ch.length){T.append(lab('ตอนย่อย'));ch.forEach(c=>T.append(bt(c,c.name||'ไม่มีชื่อ','chip')))}
  T.hidden=!T.children.length;
  B.textContent='';const pn=document.createElement('div');pn.className='pn';
- const side=(x,t,c)=>x?bt(x,t+'\n'+(x.name||'ไม่มีชื่อ'),'pnb '+c):Object.assign(document.createElement('span'),{className:'pnb ph'});
+ const side=(x,t,c)=>x?bt(x,t+'\n'+(x.name||'ไม่มีชื่อ'),'pnb '+c):Object.assign(document.createElement('span'),o.length>1&&c==='r'?{className:'pnb end r',textContent:'จบตอนย่อยแล้ว'}:{className:'pnb ph'});
  pn.append(side(pv,'← ก่อนหน้า','l'),side(nx,'ถัดไป →','r'));B.append(pn);
  if(ch.length){const h=lab('เลือกตอนย่อย');h.className='nl blk';B.append(h);ch.forEach(c=>B.append(bt(c,c.name||'ไม่มีชื่อ','sub')))}
  B.hidden=false;
@@ -718,7 +730,7 @@ document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.ran
 function restore(){if(!range)return;ed.focus();const s=getSelection();s.removeAllRanges();s.addRange(range)}
 let pp='';
 const PN={a:'#pA',f:'#pF',c:'#pC',k:'#pK'};
-function popv(){if(pp!=='f'&&typeof fclear==='function'){fclear();fcl=0}if(pp==='c'&&typeof bbPull==='function')bbPull();const on=!!pp&&!!S.tb;$('#pop').hidden=!on;for(const k in PN)$(PN[k]).hidden=pp!==k;document.querySelectorAll('[data-pop]').forEach(b=>b.classList.toggle('on',on&&b.dataset.pop===pp))}
+function popv(){if(pp!=='f'&&typeof fclear==='function'){fclear();fcl=0}if(pp==='c'&&typeof bbPull==='function')bbPull();const on=!!pp&&!!S.tb;$('#pop').hidden=!on;for(const k in PN)$(PN[k]).hidden=pp!==k;document.querySelectorAll('[data-pop]').forEach(b=>b.classList.toggle('on',on&&b.dataset.pop===pp));document.body.classList.toggle('fmode',on&&pp==='f');if(typeof fmLayout==='function')fmLayout()}
 document.querySelectorAll('[data-pop]').forEach(b=>b.onclick=()=>{pp=pp===b.dataset.pop?'':b.dataset.pop;popv()});
 function listCycle(){
  const l=lst();
@@ -774,7 +786,7 @@ function fixSize(){ed.querySelectorAll('span').forEach(x=>{if(x.style.fontSize==
 $('#size').onchange=e=>{if(ed.hidden)return;pend=e.target.value;restore();document.execCommand('fontSize',false,'7');changed();e.target.value=''};
 const COLS=[['ปกติ',''],['เทาเข้ม','#444B54'],['เทา','#7A838D'],['เทาจาง','#AEB5BC'],['แดง','#C0392B'],['ส้ม','#D9730D'],['เขียว','#2E8B57'],['น้ำเงิน','#2F5D8A'],['ม่วง','#7B4FA3']];
 COLS.forEach(([nm,c])=>{const b=document.createElement('button');b.className='sw'+(c?'':' n');b.title=nm;b.setAttribute('aria-label',nm);if(c)b.style.background=c;else b.textContent='A';b.onmousedown=e=>e.preventDefault();b.onclick=()=>{if(ed.hidden)return;restore();document.execCommand('foreColor',false,c||getComputedStyle(ed).color);changed()};$('#pal').append(b)});
-function tbar(){$('#tpan').hidden=!S.tb;$('#tb').classList.toggle('on',!!S.tb);$('#tb').setAttribute('aria-expanded',S.tb?'true':'false');if(!S.tb)pp='';else if(!pp)pp='a';popv()}
+function tbar(){$('#tpan').hidden=!S.tb;$('#tb').classList.toggle('on',!!S.tb);$('#tb').setAttribute('aria-expanded',S.tb?'true':'false');if(!S.tb)pp='';else if(!pp)pp='a';popv();if(typeof tpos==='function')tpos()}
 $('#tb').onclick=()=>{S.tb=!S.tb;save();tbar()};$('#tb').addEventListener('mousedown',e=>e.preventDefault());
 $('#tpan').addEventListener('mousedown',e=>{if(!/^(SELECT|INPUT)$/.test(e.target.tagName))e.preventDefault()});
 $('#bB').onclick=()=>{const p=$('#pB');p.hidden=!p.hidden;$('#bB').classList.toggle('on',!p.hidden)};
@@ -886,7 +898,7 @@ function fscan(){const q=$('#fq').value;FR=[];if(!q||ed.hidden)return;const ql=q
 function fshow(go){if(hasHL){CSS.highlights.set('fnd',new Highlight(...FR));CSS.highlights.set('fndc',new Highlight(...(FR[fi]?[FR[fi]]:[])))}
  else if(go&&FR[fi]){ed.focus();const s=getSelection();s.removeAllRanges();s.addRange(FR[fi])}
  $('#fcnt').textContent=$('#fq').value?(FR.length?(fi+1)+'/'+FR.length:'ไม่พบ'):'';
- if(go&&FR[fi]){const e=FR[fi].startContainer.parentElement;if(e)e.scrollIntoView({block:'center',behavior:'smooth'})}}
+ if(go&&FR[fi])fscroll(FR[fi])}
 function fclear(){if(hasHL){CSS.highlights.delete('fnd');CSS.highlights.delete('fndc')}FR=[];fi=-1}
 function fstep(d){fscan();if(!FR.length){fi=-1;fshow(0);return}
  if(fi<0&&d>0&&range){try{const k=FR.findIndex(r=>range.compareBoundaryPoints(Range.START_TO_START,r)<0);fi=k<0?0:k}catch(e){fi=0}}
@@ -905,6 +917,37 @@ $('#fA').onclick=()=>{if(ed.hidden)return;fscan();if(!$('#fq').value||!FR.length
  fpre();const v=$('#fr').value,n=FR.length;FR.slice().reverse().forEach(r=>{r.deleteContents();r.insertNode(document.createTextNode(v))});
  ed.normalize();changed();fi=-1;fscan();fshow(0);toast('แทนที่ '+n+' แห่ง (กู้คืนได้จากปุ่ม 🕘)')};
 ed.addEventListener('input',()=>{if(pp==='f'&&$('#fq').value){fscan();if(fi>=FR.length)fi=FR.length-1;fshow(0)}});
+/* ---------- เลื่อนไปยังคำที่เจอ โดยเลี่ยงพื้นที่ที่แถบค้นหากับคีย์บอร์ดบัง ---------- */
+function fscroll(r){const sc=document.querySelector('.scroll');let rc=r.getBoundingClientRect();
+ if(!sc||(!rc.height&&!rc.top)){const e=r.startContainer.parentElement;if(e)e.scrollIntoView({block:'center',behavior:'smooth'});return}
+ const sr=sc.getBoundingClientRect(),vv=window.visualViewport;let top=sr.top,bot=Math.min(sr.bottom,vv?vv.offsetTop+vv.height:innerHeight);
+ if(document.body.classList.contains('fmode')&&matchMedia('(max-width:859px)').matches){bot=Math.min(bot,$('#tpan').getBoundingClientRect().top)}
+ if(rc.top<top+24||rc.bottom>bot-24){const want=top+(bot-top)*0.35;sc.scrollBy({top:rc.top-want,behavior:'smooth'})}}
+/* ---------- แถบค้นหาติดล่างบนมือถือ: ยกขึ้นเหนือคีย์บอร์ด ---------- */
+function fmLayout(){const sc=document.querySelector('.scroll');if(!sc)return;
+ const on=document.body.classList.contains('fmode')&&matchMedia('(max-width:859px)').matches;
+ if(on){const kb=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--kb'))||0;sc.style.paddingBottom=($('#tpan').offsetHeight+kb+24)+'px'}else sc.style.paddingBottom=''}
+function kbUpd(){const v=window.visualViewport;if(!v)return;const kb=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));
+ document.documentElement.style.setProperty('--kb',kb+'px');document.body.classList.toggle('kbo',kb>80);fmLayout()}
+if(window.visualViewport){visualViewport.addEventListener('resize',kbUpd);visualViewport.addEventListener('scroll',kbUpd)}
+/* ---------- หน้าต่างเครื่องมือบนคอม: วางชิดกรอบเนื้อหา ลากย้ายได้ จำตำแหน่งไว้ ---------- */
+const TPK='nb1tp';let TPS=null;try{TPS=JSON.parse(localStorage.getItem(TPK)||'null')}catch(e){}
+function tposClamp(x,y,p){return[Math.min(Math.max(8,x),Math.max(8,innerWidth-p.offsetWidth-8)),Math.min(Math.max(8,y),Math.max(8,innerHeight-60))]}
+function tpos(){const p=$('#tpan');if(p.hidden)return;
+ if(innerWidth<860){p.style.left=p.style.top=p.style.right='';return}
+ let x,y;if(TPS&&typeof TPS.x==='number'){x=TPS.x;y=TPS.y}
+ else{const pg=document.querySelector('.page').getBoundingClientRect(),tp=document.querySelector('.top').getBoundingClientRect(),w=p.offsetWidth;
+  x=pg.right+16+w<=innerWidth-8?pg.right+16:pg.right-w-12;y=tp.bottom+12}
+ [x,y]=tposClamp(x,y,p);p.style.right='auto';p.style.left=x+'px';p.style.top=y+'px'}
+(function(){const h=$('#tph'),p=$('#tpan');let sx,sy,ox,oy,on=false;
+ h.addEventListener('pointerdown',e=>{if(innerWidth<860)return;const r=p.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;on=true;h.classList.add('drag');h.setPointerCapture(e.pointerId);e.preventDefault()});
+ h.addEventListener('pointermove',e=>{if(!on)return;const[x,y]=tposClamp(ox+e.clientX-sx,oy+e.clientY-sy,p);p.style.right='auto';p.style.left=x+'px';p.style.top=y+'px'});
+ const end=()=>{if(!on)return;on=false;h.classList.remove('drag');const r=p.getBoundingClientRect();TPS={x:Math.round(r.left),y:Math.round(r.top)};try{localStorage.setItem(TPK,JSON.stringify(TPS))}catch(e){}};
+ h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+ h.addEventListener('dblclick',()=>{TPS=null;try{localStorage.removeItem(TPK)}catch(e){}tpos()});
+ addEventListener('resize',()=>{tpos();fmLayout()})})();
+tpos();
+
 
 /* ---------- โหมดโฟกัส ---------- */
 const bd=document.body;let fbT;
