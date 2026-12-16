@@ -307,12 +307,13 @@ body.focus.warm{--bg:#F4ECD8;--page:#F4ECD8;--ink:#3B3226;--mute:#8A7B66;--line:
 #tph{display:none}
 @media (min-width:860px){#tph{display:block;height:16px;cursor:grab;touch-action:none;position:relative}#tph::after{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}#tph:hover::after{background:var(--mute)}#tph.drag{cursor:grabbing}}
 @media (max-width:859px){
-body.fmode #tpan{top:auto;left:0;right:0;width:auto;bottom:var(--kb,0px);max-height:none;border-radius:14px 14px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
-body.fmode.kbo #tpan{padding-bottom:0}
-body.fmode #tb{display:none}
-body.fmode #tpan .tools{padding:6px 8px 2px}
-body.fmode #tpan .tools button{height:34px}
-body.fmode #pop{padding:6px 10px 10px}
+.app{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%)}
+#tpan{position:static;order:3;flex:none;width:auto;max-height:min(46%,calc(var(--vvh,100vh) * .46));border-width:1px 0 0;border-radius:0;box-shadow:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+body.kbo #tpan{padding-bottom:0}
+#tpan .tools{padding:6px 8px 2px}
+#tpan .tools button{height:36px}
+#pop{padding:6px 10px 10px}
+}
 }
 /* ---- floating Aa button + tool panel ---- */
 #tb{position:fixed;z-index:12;right:calc(12px + env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 64px);width:48px;height:48px;min-width:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--page);color:var(--ink);font-size:18px;font-weight:700;letter-spacing:-.5px;box-shadow:0 4px 14px rgba(20,35,50,.25)}
@@ -921,15 +922,18 @@ ed.addEventListener('input',()=>{if(pp==='f'&&$('#fq').value){fscan();if(fi>=FR.
 function fscroll(r){const sc=document.querySelector('.scroll');let rc=r.getBoundingClientRect();
  if(!sc||(!rc.height&&!rc.top)){const e=r.startContainer.parentElement;if(e)e.scrollIntoView({block:'center',behavior:'smooth'});return}
  const sr=sc.getBoundingClientRect(),vv=window.visualViewport;let top=sr.top,bot=Math.min(sr.bottom,vv?vv.offsetTop+vv.height:innerHeight);
- if(document.body.classList.contains('fmode')&&matchMedia('(max-width:859px)').matches){bot=Math.min(bot,$('#tpan').getBoundingClientRect().top)}
  if(rc.top<top+24||rc.bottom>bot-24){const want=top+(bot-top)*0.35;sc.scrollBy({top:rc.top-want,behavior:'smooth'})}}
-/* ---------- แถบค้นหาติดล่างบนมือถือ: ยกขึ้นเหนือคีย์บอร์ด ---------- */
-function fmLayout(){const sc=document.querySelector('.scroll');if(!sc)return;
- const on=document.body.classList.contains('fmode')&&matchMedia('(max-width:859px)').matches;
- if(on){const kb=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--kb'))||0;sc.style.paddingBottom=($('#tpan').offsetHeight+kb+24)+'px'}else sc.style.paddingBottom=''}
-function kbUpd(){const v=window.visualViewport;if(!v)return;const kb=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));
- document.documentElement.style.setProperty('--kb',kb+'px');document.body.classList.toggle('kbo',kb>80);fmLayout()}
-if(window.visualViewport){visualViewport.addEventListener('resize',kbUpd);visualViewport.addEventListener('scroll',kbUpd)}
+/* ---------- มือถือ: ให้แอปสูงเท่าพื้นที่ที่เห็นจริง (เหนือคีย์บอร์ด) แถบเครื่องมือจึงไม่บังเนื้อหา ---------- */
+function fmLayout(){}
+function caretVis(){const a=document.activeElement;if(a!==ed||!getSelection().rangeCount)return;const sc=document.querySelector('.scroll');if(!sc)return;
+ let rc=getSelection().getRangeAt(0).getBoundingClientRect();if(!rc.height&&!rc.top){const e=getSelection().anchorNode;const el=e&&(e.nodeType===1?e:e.parentElement);if(!el)return;rc=el.getBoundingClientRect()}
+ const sr=sc.getBoundingClientRect();if(rc.bottom>sr.bottom-28)sc.scrollBy({top:rc.bottom-sr.bottom+80});else if(rc.top<sr.top+8)sc.scrollBy({top:rc.top-sr.top-80})}
+function kbUpd(){const v=window.visualViewport;if(!v)return;const r=document.documentElement.style;
+ r.setProperty('--vvh',Math.round(v.height)+'px');r.setProperty('--vvt',Math.round(v.offsetTop)+'px');
+ document.body.classList.toggle('kbo',innerHeight-v.height-v.offsetTop>80);
+ if(innerWidth<860){if(window.scrollY)scrollTo(0,0);setTimeout(caretVis,60)}}
+if(window.visualViewport){visualViewport.addEventListener('resize',kbUpd);visualViewport.addEventListener('scroll',kbUpd);kbUpd()}
+ed.addEventListener('focus',()=>setTimeout(caretVis,300));
 /* ---------- หน้าต่างเครื่องมือบนคอม: วางชิดกรอบเนื้อหา ลากย้ายได้ จำตำแหน่งไว้ ---------- */
 const TPK='nb1tp';let TPS=null;try{TPS=JSON.parse(localStorage.getItem(TPK)||'null')}catch(e){}
 function tposClamp(x,y,p){return[Math.min(Math.max(8,x),Math.max(8,innerWidth-p.offsetWidth-8)),Math.min(Math.max(8,y),Math.max(8,innerHeight-60))]}
