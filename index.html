@@ -93,7 +93,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
   <div id="pop" hidden>
    <div id="pA"><div class="pr"><select id="font" aria-label="ฟอนต์">
    <option value="Noto Serif Thai">Noto Serif Thai</option><option value="Sarabun">Sarabun</option><option value="Pridi">Pridi</option><option value="Prompt">Prompt</option><option value="Kanit">Kanit</option><option value="Mali">Mali</option>
-  </select><select id="size" aria-label="ขนาดตัวอักษร"><option value="" selected disabled>ขนาด</option><option value="0.8em">เล็ก</option><option value="1em">ปกติ</option><option value="1.25em">ใหญ่</option><option value="1.6em">ใหญ่มาก</option><option value="2.2em">ใหญ่สุด</option></select><button id="fm" aria-label="ลดขนาดตัวอักษร">A−</button><span id="fsv">19</span><button id="fp" aria-label="เพิ่มขนาดตัวอักษร">A+</button></div><div id="pal"><input id="fgh" placeholder="#RRGGBB" maxlength="7" aria-label="สีตัวอักษร รหัส Hex" autocomplete="off" spellcheck="false"><button id="fgb">ใส่สี</button><button id="fg0">ล้างสี</button></div><div class="pr"><button data-c="bold" aria-label="ตัวหนา"><b>B</b></button><button data-c="italic" aria-label="ตัวเอียง"><i>I</i></button><button data-c="underline" aria-label="ขีดเส้นใต้"><u>U</u></button><button id="bL" title="รายการ" aria-label="รายการ">☰</button><button id="bAl" title="จัดหน้า: เต็มแนว (กดซ้ำเพื่อเปลี่ยน)" aria-label="จัดหน้า เต็มแนว กดซ้ำเพื่อเปลี่ยน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button></div><div id="pH"><button id="bB" title="เส้นคั่นหน้า" aria-label="แทรกเส้นคั่นหน้า">─</button><button data-b="h1" title="หัวข้อใหญ่" aria-label="หัวข้อใหญ่">H1</button><button data-b="h2" title="หัวข้อรอง" aria-label="หัวข้อรอง">H2</button><button data-b="p" title="ข้อความปกติ" aria-label="ข้อความปกติ">Aa</button><button data-b="wh" title="กระซิบ" aria-label="กระซิบ"><span class="wa">aa</span></button></div><div id="pB" class="pr" hidden><button data-hr="line">─ เส้น</button><button data-hr="sc">✦ ฉาก</button><button data-hr="pb">⤓ หน้าใหม่</button></div></div>
+  </select><select id="size" aria-label="ขนาดตัวอักษร"><option value="" selected disabled>ขนาด</option><option value="0.8em">เล็ก</option><option value="1em">ปกติ</option><option value="1.25em">ใหญ่</option><option value="1.6em">ใหญ่มาก</option><option value="2.2em">ใหญ่สุด</option></select><button id="fm" aria-label="ลดขนาดตัวอักษร">A−</button><span id="fsv">19</span><button id="fp" aria-label="เพิ่มขนาดตัวอักษร">A+</button></div><div id="pal"><input id="fgh" placeholder="#RRGGBB" maxlength="7" aria-label="สีตัวอักษร รหัส Hex" autocomplete="off" spellcheck="false"><button id="fgb">ใส่สี</button><button id="fg0">ล้างสี</button></div><div class="pr"><button data-c="bold" aria-label="ตัวหนา"><b>B</b></button><button data-c="italic" aria-label="ตัวเอียง"><i>I</i></button><button data-c="underline" aria-label="ขีดเส้นใต้"><u>U</u></button><button id="bL" title="รายการ" aria-label="รายการ">☰</button><button id="bAl" title="จัดหน้า: เต็มแนว (กดซ้ำเพื่อเปลี่ยน)" aria-label="จัดหน้า เต็มแนว กดซ้ำเพื่อเปลี่ยน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button></div><div id="pH"><button id="bB" title="เส้นคั่น (กดซ้ำเพื่อเปลี่ยนแบบ)" aria-label="แทรกเส้นคั่น กดซ้ำเพื่อเปลี่ยนแบบ">─</button><button data-b="h1" title="หัวข้อใหญ่" aria-label="หัวข้อใหญ่">H1</button><button data-b="h2" title="หัวข้อรอง" aria-label="หัวข้อรอง">H2</button><button data-b="p" title="ข้อความปกติ" aria-label="ข้อความปกติ">Aa</button><button data-b="wh" title="กระซิบ" aria-label="กระซิบ"><span class="wa">aa</span></button></div></div>
    <div id="pC" hidden><div class="pr bba"><button id="bgo" title="สร้างบับเบิล" aria-label="สร้างบับเบิล"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M12 7v6M9 10h6"/></svg></button><button id="bcv" title="แปลงย่อหน้านี้เป็นบับเบิล" aria-label="แปลงย่อหน้านี้เป็นบับเบิล">↻</button><button id="bsp" title="สลับคนพูด" aria-label="สลับคนพูด">⇄</button><button id="bun" title="เอาบับเบิลออก" aria-label="เอาบับเบิลออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l9-9 6 6-5 5H7z"/><path d="M13 21h8"/></svg></button><button id="bap" title="ใช้สี/ชื่อกับบับเบิลที่แตะอยู่" aria-label="ใช้สีและชื่อกับบับเบิลที่แตะอยู่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-9 9"/><path d="M11 13l2 2c0 3-2.2 5-5.5 5H4c1.2-1 2-1.8 2-3.2C6 14.6 8.2 13 11 13z"/></svg></button><button id="bnr" title="บรรยายกลางจอ" aria-label="บรรยายกลางจอ">❝</button></div><div class="pr"><button id="bcast" title="ตัวละครตอนนี้" aria-label="ตัวละครตอนนี้"></button></div><div class="pr" id="bch"></div><div class="pr"><input id="bnm" placeholder="ชื่อ (ไม่ใส่ก็ได้)" maxlength="30" aria-label="ชื่อตัวละคร" autocomplete="off"><button id="bsv" title="เก็บตัวละคร" aria-label="เก็บตัวละคร"></button></div><div class="pr"><button data-bs="l" title="ฝั่งซ้าย" aria-label="ฝั่งซ้าย">◀</button><button data-bs="r" title="ฝั่งขวา" aria-label="ฝั่งขวา">▶</button><input id="bhx" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><span id="bpv">ตัวอย่าง</span></div></div>
    <div id="pS" hidden></div>
     <div id="pF" hidden><div class="pr"><input id="fq" placeholder="ค้นหา" aria-label="ค้นหา" autocomplete="off"><input id="fr" placeholder="แทนที่ด้วย" aria-label="แทนที่ด้วย" autocomplete="off"></div><div class="pr"><button id="fP" aria-label="ก่อนหน้า">↑</button><button id="fN" aria-label="ถัดไป">↓</button><button id="fO">แทนที่</button><button id="fA">ทั้งหมด</button><span id="fcnt"></span></div></div>
@@ -365,17 +365,19 @@ function ckToggle(li){const ul=li.parentElement,all=[...ul.children];
  li.classList.toggle('done');
  order.forEach((x,i)=>{if(x.classList.contains('done'))x.dataset.o=i;else x.removeAttribute('data-o')});
  [...order.filter(x=>!x.classList.contains('done')),...order.filter(x=>x.classList.contains('done'))].forEach(x=>ul.append(x))}
-$('#pB').addEventListener('click',e=>{
- const b=e.target.closest('[data-hr]');if(!b||ed.hidden)return;restore();
+/* ปุ่ม ─ : กดครั้งแรกแทรกเส้น กดซ้ำไล่รูปแบบ เส้น > เส้นสั้น > เส้นดาว > ดาว > หน้าใหม่ > วนใหม่ */
+const HRS=['line','sc s2','sc s3','sc s4','pb'];
+$('#bB').onclick=()=>{if(ed.hidden)return;restore();
  let n=getSelection().anchorNode;n=topOf(n);
- if(b.dataset.hr==='sc'&&n&&n.nodeType===1){const t=n.classList.contains('hr')&&n.classList.contains('sc')?n:(!n.textContent.trim()&&n.previousElementSibling&&n.previousElementSibling.classList.contains('sc')?n.previousElementSibling:null);
-  if(t){const V=['','s2','s3','s4'];let i=V.findIndex(v=>v&&t.classList.contains(v));if(i<0)i=0;t.classList.remove('s2','s3','s4');const nx=V[(i+1)%4];if(nx)t.classList.add(nx);$('#pB').hidden=true;$('#bB').classList.remove('on');popv();changed();return}}
- const h=document.createElement('div');h.className='hr '+b.dataset.hr;$('#pB').hidden=true;$('#bB').classList.remove('on');h.contentEditable='false';
+ const el=n&&n.nodeType===1?n:null,prev=el&&!el.textContent.trim()?el.previousElementSibling:null;
+ const t=el&&el.classList.contains('hr')?el:prev&&prev.classList.contains('hr')?prev:null;
+ if(t){const c=t.classList,i=c.contains('pb')?4:c.contains('s2')?1:c.contains('s3')?2:c.contains('s4')?3:0;t.className='hr '+HRS[(i+1)%HRS.length];changed();return}
+ const h=document.createElement('div');h.className='hr '+HRS[0];h.contentEditable='false';
  const p=newP();
- if(n&&n.nodeType===1)n.after(h,p);else ed.append(h,p);
+ if(el)el.after(h,p);else ed.append(h,p);
  const r=document.createRange();r.setStart(p,0);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);
- popv();changed();
-});
+ changed();
+};
 $('#font').onchange=e=>{if(ed.hidden)return;restore();document.execCommand('fontName',false,e.target.value);changed()};
 function cleanLists(){
  ed.querySelectorAll('li.done').forEach(li=>{if(!li.parentElement.classList.contains('cl'))li.classList.remove('done')});
@@ -399,7 +401,6 @@ $('#fgh').oninput=()=>$('#fgh').classList.remove('bad');
 $('#fgh').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fgApply()}};
 function tbar(){S.tb=true;$('#tpan').hidden=false;if(!pp&&innerWidth>=860)pp='a';popv()}
 $('#tpan').addEventListener('mousedown',e=>{if(!/^(SELECT|INPUT)$/.test(e.target.tagName))e.preventDefault()});
-$('#bB').onclick=()=>{const p=$('#pB');p.hidden=!p.hidden;$('#bB').classList.toggle('on',!p.hidden)};
 tbar();
 ed.addEventListener('input',changed);
 ed.addEventListener('paste',e=>{
