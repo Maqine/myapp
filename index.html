@@ -40,7 +40,7 @@
 #tbt .fa{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;padding:0 .25em;border-radius:.85em;background:var(--tb,#FFE08A);color:#1B2530;font-weight:700;font-size:15px;line-height:1}#tbt.on .fa{box-shadow:0 0 0 2px var(--page)}#tbp{display:inline-block;padding:4px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:#FFE08A;color:#1B2530}
 /* ตัวละคร: แผงเลือกแทรกทับแถบเครื่องมือ */
 body #tpan{position:relative;top:auto;right:auto}
-#bcast{flex:1;min-width:0}
+#bcast{min-width:44px}
 #bcast .lb{font-size:14px}
 #chv{position:absolute;left:0;right:0;bottom:0;min-height:100%;max-height:min(62vh,430px);overflow:auto;z-index:6;display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--side);border:1px solid var(--acc);border-radius:14px;box-shadow:0 -8px 28px rgba(20,35,50,.28)}
 @media (min-width:860px){#chv{top:0;bottom:auto;box-shadow:0 10px 28px rgba(20,35,50,.28)}}
@@ -83,6 +83,7 @@ body #tpan{position:relative;top:auto;right:auto}
 </style>
 <meta name="theme-color" content="#F7DF92">
 <meta name="apple-mobile-web-app-title" content="Maqine">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2216%22%20fill=%22%23FFF3C4%22/%3E%3Cg%20fill=%22%23B7A2EC%22%3E%3Cellipse%20cx=%2232%22%20cy=%2242%22%20rx=%2214%22%20ry=%2211.5%22/%3E%3Cellipse%20cx=%2215.5%22%20cy=%2230%22%20rx=%225.8%22%20ry=%227.4%22%20transform=%22rotate%28-22%2015.5%2030%29%22/%3E%3Cellipse%20cx=%2225.5%22%20cy=%2217.5%22%20rx=%225.8%22%20ry=%227.8%22/%3E%3Cellipse%20cx=%2238.5%22%20cy=%2217.5%22%20rx=%225.8%22%20ry=%227.8%22/%3E%3Cellipse%20cx=%2248.5%22%20cy=%2230%22%20rx=%225.8%22%20ry=%227.4%22%20transform=%22rotate%2822%2048.5%2030%29%22/%3E%3C/g%3E%3Cg%20fill=%22%23fff%22%20opacity=%22.75%22%3E%3Cellipse%20cx=%2227%22%20cy=%2238%22%20rx=%223.2%22%20ry=%222%22/%3E%3Ccircle%20cx=%2224%22%20cy=%2215%22%20r=%221.8%22/%3E%3Ccircle%20cx=%2237%22%20cy=%2215%22%20r=%221.8%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 
@@ -956,7 +957,7 @@ function chBtn(c,tap,hold){const b=document.createElement('button');b.className=
  b.style.background=c.color;b.style.color=bbText(c.color);b.onclick=tap;if(hold)lpress(b,hold);return b}
 function chDraw(){
  const bc=$('#bcast');
- bc.innerHTML=IC_PPL+'<span class="lb">ตัวละคร</span>';
+ bc.innerHTML=IC_PPL;
  bc.classList.toggle('on',!$('#chv').hidden);
  {const sv=$('#bsv'),tt='เก็บตัวละคร';sv.innerHTML=IC_SAVE;sv.title=tt;sv.setAttribute('aria-label',tt);sv.classList.remove('on')}
  if(!$('#chv').hidden)chvDraw();
