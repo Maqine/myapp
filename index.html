@@ -109,6 +109,17 @@ body #tpan{position:relative;top:auto;right:auto}
 #chm .hexw>input{width:100%}
 .hexw>button.hexbtn,#tpan #pop .hexw>button.hexbtn,#chm .hexw>button.hexbtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:28px;height:28px;min-width:0;padding:0;border:0;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center}
 .hexw>button.hexbtn .ic{width:16px;height:16px}
+#fthr{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+#fth{flex:1;min-width:0;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--page);color:var(--ink)}
+#ttsb{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--side);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+#ttsb>*{flex:none}
+#ttsb button{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--page)}
+#ttsb #ttG{background:var(--acc);color:var(--page);border-color:var(--acc)}
+#ttsb select{height:38px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--page);color:var(--ink)}
+#ttsb #ttV{max-width:130px}
+#ttC{min-width:3.2em;text-align:center;font-size:13px;color:var(--mute)}
+body.focus #ttsb{display:none!important}
+::highlight(tts){background:rgba(255,200,0,.3);background:color-mix(in srgb,var(--acc) 24%,transparent)}
 </style>
 <meta name="theme-color" content="#F7DF92">
 <meta name="apple-mobile-web-app-title" content="Maqine">
@@ -123,7 +134,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
  const t={skin:get('mq_skin','fox'),mode:get('mq_mode','auto'),
   dark:()=>t.mode==='dark'||(t.mode==='auto'&&q.matches),
-  apply(){if(t.skin==='classic')r.removeAttribute('data-skin');else r.setAttribute('data-skin',t.skin);r.setAttribute('data-theme',t.dark()?'dark':'light');
+  apply(){const sk=t.over||t.skin;if(sk==='classic')r.removeAttribute('data-skin');else r.setAttribute('data-skin',sk);r.setAttribute('data-theme',t.dark()?'dark':'light');
    const m=document.querySelector('meta[name=theme-color]');if(m&&!document.querySelector('#splash:not(.go)'))m.content=getComputedStyle(r).getPropertyValue('--page').trim();
    const b=document.querySelector('#dm');if(b){b.setAttribute('aria-label',t.dark()?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด')}},
   set(k,v){t[k]=v;try{localStorage.setItem('mq_'+k,v)}catch(e){}t.apply()}};
@@ -154,6 +165,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  <div class="ch"><strong>แก้ไข</strong><button id="sx" aria-label="ปิด">✕</button></div>
  <input id="nm" aria-label="ชื่อ" placeholder="ชื่อ">
  <div class="cols" id="cols"></div>
+ <label id="fthr" hidden>ธีมของแฟ้ม<select id="fth" aria-label="ธีมของแฟ้ม"><option value="">ตามธีมของแอป</option><option value="fox">จิ้งจอกม่วง</option><option value="sakura">ซากุระ</option><option value="forest">ป่าเขียว</option><option value="cocoa">โกโก้</option><option value="classic">น้ำเงินเดิม</option></select></label>
  <input id="tgi" aria-label="แท็ก" placeholder="แท็ก เช่น งาน, ไอเดีย (คั่นด้วยจุลภาค)">
  <button id="pin" class="manb"><span class="pinic"></span>ปักหมุด</button>
  <div class="acts" id="acts"><button id="up">↑ ขึ้น</button><button id="dn">↓ ลง</button><button id="out">← ออก</button><button id="in">→ เข้า</button><button class="del" id="del">ลบ</button></div>
@@ -168,8 +180,9 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  <div class="top">
   <button class="menu" id="menu" aria-label="เปิดรายการแฟ้ม">☰</button>
   <h1 id="ttl">สมุดโน้ต</h1><button id="ed2" aria-label="แก้ไขชื่อ สี แท็ก จัดลำดับ ลบ" hidden>⋯</button>
-  <button id="dm" aria-label="สลับโหมดสว่าง มืด"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button><button id="fc" aria-label="โหมดโฟกัส อ่านลื่น" title="โหมดโฟกัส"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.5"/><path d="M3 6v12M21 6v12" style="stroke-width:1.5;opacity:.4"/></svg></button><button id="sv" aria-label="บันทึก">💾 บันทึก</button>
+  <button id="dm" aria-label="สลับโหมดสว่าง มืด"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button><button id="fc" aria-label="โหมดโฟกัส อ่านลื่น" title="โหมดโฟกัส"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.5"/><path d="M3 6v12M21 6v12" style="stroke-width:1.5;opacity:.4"/></svg></button><button id="tts" aria-label="อ่านออกเสียง" title="อ่านออกเสียง" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button><button id="sv" aria-label="บันทึก">💾 บันทึก</button>
  </div>
+  <div id="ttsb" hidden><button id="ttP" aria-label="ย่อหน้าก่อนหน้า"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5L9 12l10 7z"/></svg></button><button id="ttG" aria-label="เล่น หยุด"></button><button id="ttN" aria-label="ย่อหน้าถัดไป"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button><span id="ttC"></span><select id="ttR" aria-label="ความเร็ว"><option value="0.8">0.8×</option><option value="1">1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><select id="ttV" aria-label="เสียง"></select><button id="ttX" aria-label="ปิดการอ่านออกเสียง">✕</button></div>
  <div id="tpan"><div id="tph" title="ลากเพื่อย้าย ดับเบิลคลิกเพื่อรีเซ็ต" aria-hidden="true"></div>
   <div class="tools" id="tools"><button data-pop="a" title="ตัวอักษร สี" aria-label="ตัวอักษร สี">Aa</button><button data-pop="c" title="บับเบิล" aria-label="บับเบิลตัวละคร"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg></button><button data-pop="f" title="ค้นหาและแทนที่" aria-label="ค้นหาและแทนที่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button><button data-pop="s" title="คลิปบอร์ดของฉัน" aria-label="คลิปบอร์ดของฉัน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></svg></button><button id="bmk" title="บุ๊คมาร์ค" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button><button id="bV" title="ประวัติการแก้ไข" aria-label="ประวัติการแก้ไข"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button></div>
   <div id="pop" hidden>
@@ -1275,6 +1288,65 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(scan))).observe(docu
 document.addEventListener('pointerdown',e=>{if(pop&&!pop.contains(e.target)&&!(e.target.closest&&e.target.closest('.hexbtn')))closePop()},true);
 addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 addEventListener('resize',closePop);
+})();
+
+/* ---------- ธีมผูกกับแฟ้ม ---------- */
+function fthApply(){
+ const n=node(S.sel);let o='';
+ for(let a=n;a;a=node(a.p)){if(a.t==='f'&&a.skin){o=a.skin;break}}
+ const r=$('#fthr'),isF=!!(n&&n.t==='f');r.hidden=!isF;if(isF)$('#fth').value=n.skin||'';
+ if(mqTh.over!==o){mqTh.over=o;mqTh.apply()}}
+$('#fth').onchange=e=>{const n=node(S.sel);if(!n||n.t!=='f')return;if(e.target.value)n.skin=e.target.value;else delete n.skin;n.ts=Date.now();save();fthApply();render()};
+{const _r=render;render=function(){_r.apply(this,arguments);fthApply()}}
+fthApply();
+
+/* ---------- อ่านออกเสียง ---------- */
+(()=>{
+const ss=window.speechSynthesis,btn=$('#tts'),bar=$('#ttsb');
+if(!ss||typeof SpeechSynthesisUtterance==='undefined'){btn.remove();bar.remove();return}
+const G=$('#ttG'),R=$('#ttR'),V=$('#ttV'),C=$('#ttC');
+const PLAY='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',PAUSE='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
+let blocks=[],bi=0,chunks=[],ci=0,playing=false,gen=0,warned=false;
+R.value=String(S.ttsr||1);
+const hl=b=>{if(!(window.CSS&&CSS.highlights&&typeof Highlight!=='undefined'))return;if(!b){CSS.highlights.delete('tts');return}const r=document.createRange();r.selectNodeContents(b);CSS.highlights.set('tts',new Highlight(r))};
+function chunk(txt){const w=txt.replace(/\s+/g,' ').trim().match(/\S+\s?/g)||[],o=[];let c='';
+ w.forEach(x=>{while(x.length>180){if(c){o.push(c);c=''}o.push(x.slice(0,180));x=x.slice(180)}if((c+x).length>140){if(c)o.push(c);c=x}else c+=x});
+ if(c)o.push(c);return o.filter(s=>s.trim())}
+function loadV(){const all=ss.getVoices(),th=all.filter(v=>/^th/i.test(v.lang)),list=th.length?th:all;V.textContent='';
+ list.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name;V.append(o)});
+ if(S.ttsv&&list.some(v=>v.voiceURI===S.ttsv))V.value=S.ttsv;
+ V.hidden=!list.length;return th.length}
+loadV();if(ss.addEventListener)ss.addEventListener('voiceschanged',loadV);
+const sync=()=>{G.innerHTML=playing?PAUSE:PLAY;G.setAttribute('aria-label',playing?'หยุดชั่วคราว':'เล่น');btn.classList.toggle('on',!bar.hidden)};
+function prep(){const b=blocks[bi];if(!b)return;const nm=b.getAttribute('data-n');
+ chunks=(nm?[nm]:[]).concat(chunk(b.innerText||b.textContent));ci=0;C.textContent=(bi+1)+'/'+blocks.length;hl(b);try{b.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}}
+function go(){
+ if(!playing)return;
+ while(bi<blocks.length&&!blocks[bi].isConnected){bi++;chunks=[]}
+ if(bi>=blocks.length){stop();toast('อ่านจบแล้ว');return}
+ if(!chunks.length)prep();
+ if(ci>=chunks.length){bi++;chunks=[];ci=0;go();return}
+ const my=++gen,u=new SpeechSynthesisUtterance(chunks[ci]),v=ss.getVoices().find(x=>x.voiceURI===V.value);
+ u.lang='th-TH';if(v){u.voice=v;u.lang=v.lang}u.rate=+R.value||1;
+ u.onend=()=>{if(my===gen){ci++;go()}};
+ u.onerror=e=>{if(my===gen&&e.error!=='canceled'&&e.error!=='interrupted'){playing=false;sync();toast('เครื่องนี้อ่านออกเสียงไม่ได้')}};
+ ss.cancel();ss.speak(u)}
+function start(){
+ blocks=[...ed.children].filter(b=>!b.classList.contains('hr')&&(b.innerText||b.textContent).trim());
+ if(!blocks.length){toast('โน้ตนี้ยังไม่มีข้อความให้อ่าน');return}
+ if(!warned&&!loadV()){warned=true;toast('ไม่พบเสียงภาษาไทยในเครื่อง อาจอ่านไม่ออก')}
+ const n=range&&topOf(range.startContainer),k=n?blocks.indexOf(n):-1;
+ bi=k<0?0:k;chunks=[];ci=0;playing=true;bar.hidden=false;sync();go()}
+function stop(){playing=false;gen++;ss.cancel();hl(null);bar.hidden=true;blocks=[];chunks=[];ci=0;sync()}
+function jump(d){if(!blocks.length)return;bi=Math.max(0,Math.min(blocks.length-1,bi+d));chunks=[];ci=0;prep();if(playing)go()}
+btn.onclick=()=>{if(!bar.hidden)stop();else start()};
+G.onclick=()=>{if(playing){playing=false;gen++;ss.cancel()}else{playing=true;go()}sync()};
+$('#ttP').onclick=()=>jump(-1);$('#ttN').onclick=()=>jump(1);$('#ttX').onclick=stop;
+R.onchange=()=>{S.ttsr=+R.value;store();if(playing)go()};
+V.onchange=()=>{S.ttsv=V.value;store();if(playing)go()};
+{const _l=load;load=function(){stop();_l.apply(this,arguments);btn.hidden=ed.hidden}}
+btn.hidden=ed.hidden;sync();
+addEventListener('pagehide',()=>ss.cancel());
 })();
 </script>
 </body>
