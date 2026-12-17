@@ -535,7 +535,7 @@ function clPaste(c){if(ed.hidden||!range){toast('แตะตำแหน่ง�
  restore();document.execCommand('insertHTML',false,sani(c.html));changed();sfx('new')}
 $('#saveT').onclick=()=>{tvFrom='';tvOpen('tpl')};
 $('#tvx').onclick=tvClose;$('#tv').addEventListener('click',e=>{if(e.target===$('#tv'))tvClose()});
-$('#tvback').onclick=tvBack;
+$('#tvback').onclick=()=>{sfx('folder',false,-1);tvBack()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tv').hidden)tvClose()});
 const IC='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">',IC_PPL=IC+'<circle cx="12" cy="8" r="3.6"/><path d="M5 20.5v-.5c0-3.4 3.1-5.5 7-5.5s7 2.1 7 5.5v.5z"/></svg>',IC_CHK=IC+'<path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',IC_SAVE=IC+'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="8"/></svg>';
 $('#sv').onclick=()=>{commit();save();flush(1);toast(navigator.onLine?'กำลังซิงค์ขึ้นคลาวด์':'บันทึกในเครื่องแล้ว จะซิงค์เมื่อมีเน็ต')};
