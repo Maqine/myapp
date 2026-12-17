@@ -10,7 +10,7 @@ function hexOf(c){c=(c||'').trim();let h;const m=/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s
 function rpr(f){let o='';
  if(f.f)o+='<w:rFonts w:ascii="'+f.f+'" w:hAnsi="'+f.f+'" w:cs="'+f.f+'"/>';
  if(f.b)o+='<w:b/><w:bCs/>';if(f.i)o+='<w:i/><w:iCs/>';if(f.s)o+='<w:strike/>';
- if(f.c)o+='<w:color w:val="'+f.c+'"/>';if(f.z)o+='<w:sz w:val="'+f.z+'"/><w:szCs w:val="'+f.z+'"/>';if(f.u)o+='<w:u w:val="single"/>';
+ if(f.c)o+='<w:color w:val="'+f.c+'"/>';if(f.z)o+='<w:sz w:val="'+f.z+'"/><w:szCs w:val="'+f.z+'"/>';if(f.u)o+='<w:u w:val="single"/>';if(f.h)o+='<w:shd w:val="clear" w:color="auto" w:fill="'+f.h+'"/>';
  return o?'<w:rPr>'+o+'</w:rPr>':''}
 const wrun=(t,f)=>'<w:r>'+rpr(f)+'<w:t xml:space="preserve">'+xe(t)+'</w:t></w:r>';
 function winl(n,f,out){
@@ -25,6 +25,7 @@ function winl(n,f,out){
   if(T==='U'||/text-decoration[^;]*underline/.test(sa))g.u=1;
   if(/text-decoration[^;]*line-through/.test(sa))g.s=1;
   const cm=/(?:^|;)\s*color:\s*([^;]+)/.exec(sa),c=hexOf(cm?cm[1]:T==='FONT'?x.getAttribute('color'):'');if(c)g.c=c;
+  if(x.classList.contains('tbx')){const tm=/--tb:\s*#([0-9a-fA-F]{6})/.exec(sa);if(tm)g.h=tm[1].toUpperCase()}
   const zm=/font-size:\s*([\d.]+)em/.exec(sa);if(zm)g.z=Math.max(16,Math.round((f.z||32)*parseFloat(zm[1])/(f.z?1:1)));
   winl(x,g,out)})}
 function wpar(runs,o){o=o||{};
