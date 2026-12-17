@@ -86,7 +86,7 @@ body.open .scrim{display:block}
 .flt input{grid-column:span 2}
 .flt input,.flt select,#pop select{min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--page)}
 .cols{display:flex;gap:8px;flex-wrap:wrap}.cols .sw{width:28px;height:28px}
-.sw.on{border-color:var(--ink)}
+.sw.on{border-color:var(--ink)}.cols .sw:not(.n){border-color:color-mix(in srgb,var(--ink) 18%,transparent)}.cols .sw.on{border-color:var(--ink)}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;align-self:center}
 .row small{color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%;flex:none}
 .acts button:disabled{opacity:.35}
@@ -439,6 +439,34 @@ body #pA [data-c]{order:1}body #pA #bL{order:2}body #pA #bB{order:3}body #pA #pB
 #tvok{padding:10px;border-radius:10px;border:0;background:var(--acc);color:var(--page);font-weight:600}
 #bsv,#bcast{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:40px;min-width:44px}
 #bcast .cn{font-size:13px;font-weight:600}
+/* v5 เลือกแม่แบบ */
+.tvhint{margin:0;font-size:14px;color:var(--mute)}.tvhint.man{color:var(--acc);font-weight:600}
+.tvl{grid-template-columns:1fr 1fr;gap:8px;padding:2px 2px 4px;align-content:start}.tvl .e{grid-column:1/-1}
+.tvr2{display:flex;gap:4px;align-items:center;min-width:0}
+.go2{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:42px;padding:4px 10px 4px 5px;font-size:14px;text-align:left;border-radius:999px;border:1px solid color-mix(in srgb,var(--pc) 35%,transparent);background:color-mix(in srgb,var(--pc) 13%,var(--page));font-weight:600;transition:transform .08s,background .12s}
+button.go2:hover{background:color-mix(in srgb,var(--pc) 24%,var(--page));border-color:var(--pc)}
+button.go2:active{transform:scale(.97)}
+.go2 .bd{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.go2 .nm2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go2 .arw{flex:none;width:6px;height:6px;border-right:2px solid var(--pc);border-top:2px solid var(--pc);transform:rotate(45deg);margin-right:2px}
+.tvr2.man .go2{cursor:default}
+.tvr2 .ea,.tvr2 .xa{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--page);font-size:14px;padding:0}
+.tvr2 .ea{color:var(--acc)}.tvr2 .xa{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,var(--line));margin-left:0}
+.tvr2 .ea:active{background:var(--accbg)}.tvr2 .xa:active{background:var(--danger);color:#fff}
+.tvfr{display:flex;gap:10px}.tvfr .tvs{flex:1;width:auto;min-height:48px;border-radius:999px}
+.tvg2{flex:none;min-width:96px;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--page);font-weight:600}
+.tvg2.on{background:var(--acc);color:var(--page);border-color:var(--acc)}
+
+/* v4: โน้ตเป็นแคปซูล แต่ละชั้นคนละสี */
+.row.n{--pc:#4F86C6;border-radius:999px;padding:8px 14px 8px 10px;margin:4px 0;background:color-mix(in srgb,var(--pc) 15%,var(--page));border:1px solid color-mix(in srgb,var(--pc) 22%,transparent);transition:background .12s,border-color .12s}
+.row.n[data-lv="1"]{--pc:#4F86C6}.row.n[data-lv="2"]{--pc:#3FA37A}.row.n[data-lv="3"]{--pc:#D9892B}.row.n[data-lv="4"]{--pc:#C95A86}.row.n[data-lv="5"]{--pc:#8A62C8}.row.n[data-lv="0"]{--pc:#2BA3A8}
+.row.n:hover{background:color-mix(in srgb,var(--pc) 24%,var(--page))}
+.row.n.on{background:color-mix(in srgb,var(--pc) 34%,var(--page));border-color:var(--pc);box-shadow:none;font-weight:600}
+.row.n .gl{border-color:var(--pc);background:linear-gradient(var(--pc),var(--pc)) 2px 3px/4px 1.5px no-repeat,linear-gradient(var(--pc),var(--pc)) 2px 6.5px/4px 1.5px no-repeat;opacity:1}
+.row.n.on .gl{border-color:var(--pc)}
+.sbody{border-left:2px solid color-mix(in srgb,var(--pc,#888) 30%,transparent);margin-left:20px;padding-left:6px}
+.row.n .rm:hover{background:var(--page)}
+
 /* v3 */
 .fold{border-color:color-mix(in srgb,var(--fc) 38%,var(--line));border-top:2px solid var(--fc);box-shadow:0 2px 8px color-mix(in srgb,var(--fc) 12%,transparent)}
 .fold::before{left:12px;top:-12px;width:58px;height:11px;background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 72%,#fff),var(--fc));border-radius:0;clip-path:polygon(0 100%,8px 0,calc(100% - 12px) 0,100% 100%)}
@@ -671,7 +699,7 @@ const fdate=v=>new Date(v+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric'
 const uid=()=>Math.random().toString(36).slice(2,9);
 const node=id=>S.nodes.find(n=>n.id===id);
 const kids=p=>S.nodes.filter(n=>n.p===p&&!n.del);
-const COLORS=[['r','แดง','#C0392B'],['o','ส้ม','#D9730D'],['y','เหลือง','#C9A100'],['g','เขียว','#2E8B57'],['b','น้ำเงิน','#2F5D8A'],['p','ม่วง','#7B4FA3']];
+const COLORS=[['r','แดง','#F4A9A8'],['o','ส้ม','#FFC8A2'],['y','เหลือง','#FBE7A1'],['g','เขียว','#B5E3B8'],['t','ฟ้าเขียว','#A6DED8'],['b','น้ำเงิน','#A9CBF2'],['p','ม่วง','#CDB8F0'],['k','ชมพู','#F7B8D6']]; /* พาสเทลเสมอ ทั้งโหมดสว่าง/มืด */
 const cOf=k=>COLORS.find(c=>c[0]===k),tagsOf=n=>(n.tgs||'').split(/[,\s]+/).filter(Boolean),act=()=>!!(S.flt||S.q);
 function hit(n){
  if(S.flt){if(S.flt.startsWith('c:')){if(n.c!==S.flt.slice(2))return false}else if(!tagsOf(n).includes(S.flt.slice(2)))return false}
@@ -725,7 +753,7 @@ function nav(){
 }
 function row(n,d,host){host=host||tree;
  const isF=n.t==='f',nk=kids(n.id).length,b=document.createElement('button');b.className='row '+(isF?'f':'n')+(n.id===S.sel?' on':'')+(n.pin?' pinned':'');
- b.innerHTML='<i class="chv"></i><em class="gl"></em><em class="dot"></em><span class="nm"></span><small></small>';
+ b.dataset.lv=String(d%6);b.innerHTML='<i class="chv"></i><em class="gl"></em><em class="dot"></em><span class="nm"></span><small></small>';
  const hk=isF||nk>0,op=!!(S.open[n.id]||act());b.children[0].className='chv'+(hk?(op?' op':''):' nn');
  if(hk)b.children[0].onclick=e=>{e.stopPropagation();S.open[n.id]=!S.open[n.id];save();render()};
  b.children[1].textContent=isF?String(nk):'';
@@ -988,9 +1016,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 S.utpl=S.utpl||[];
 if(!S.tplSeeded){TPL.slice(1).forEach(([nm,h],i)=>{if(!S.utpl.some(t=>t.id==='seed'+i))S.utpl.push({id:'seed'+i,name:nm,html:h,v:0})});S.tplSeeded=1;store()}
 const tplAll=()=>S.utpl.filter(t=>!t.del);
-let tvStep='',tvFrom='',tvEid='';
+let tvStep='',tvFrom='',tvEid='',tvMan=false;
 const SVG=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
-function tvOpen(s,id){tvStep=s;tvEid=id||'';$('#tv').hidden=false;tvDraw()}
+function tvOpen(s,id){if(s==='choose'||s==='tpl'&&!id&&tvFrom==='')tvMan=false;tvStep=s;tvEid=id||'';$('#tv').hidden=false;tvDraw()}
 const tvClose=()=>{$('#tv').hidden=true};
 function curHtml(){const n=node(S.sel);if(!n||n.t!=='n'||ed.hidden){toast('เปิดโน้ตที่ต้องการก่อน');return null}
  commit();const d=hdoc(n.html||'').body;d.querySelectorAll('.bm').forEach(unBm);d.querySelectorAll('li.done').forEach(li=>{li.classList.remove('done');li.removeAttribute('data-o')});
@@ -999,16 +1027,26 @@ function tvBack(){if((tvStep==='add'||tvStep==='edit')&&tvFrom==='tpl'){tvStep='
 function tvDraw(){const B=$('#tvb'),F=$('#tvf');B.textContent='';F.textContent='';$('#tvback').hidden=tvStep==='choose';
  if(tvStep==='choose'){$('#tvh').textContent='เพิ่มโน้ต';const g=document.createElement('div');g.className='tvc';
   g.innerHTML='<button id="tvN">'+SVG('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M12 11v6M9 14h6"/>')+'<b>โน้ตใหม่</b><small>เริ่มจากหน้าว่าง</small></button><button id="tvT">'+SVG('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')+'<b>จากแม่แบบ</b><small>'+tplAll().length+' แม่แบบ</small></button>';
-  B.append(g);$('#tvN').onclick=()=>{tvClose();sfx('new');add('n')};$('#tvT').onclick=()=>{tvStep='tpl';tvFrom='choose';tvDraw()}}
- else if(tvStep==='tpl'){$('#tvh').textContent='เลือกแม่แบบ';const l=document.createElement('div');l.className='tvl';
-  if(!tplAll().length){l.innerHTML='<div class="e">ยังไม่มีแม่แบบ กดปุ่มด้านล่างเพื่อเพิ่ม</div>'}
-  tplAll().forEach(t=>{const w=document.createElement('div'),b=document.createElement('button'),e=document.createElement('button'),x=document.createElement('button');w.className='tvr';b.className='go';b.textContent=t.name;
-   b.onclick=()=>{tvClose();sfx('tpl');add('n');const n=node(S.sel);n.name=t.name;n.html=sani(t.html);save();render();load()};
-   e.className=x.className='x';e.textContent='✎';e.setAttribute('aria-label','แก้ไขแม่แบบ '+t.name);x.textContent='✕';x.setAttribute('aria-label','ลบแม่แบบ '+t.name);
-   e.onclick=()=>{tvFrom='tpl';tvOpen('edit',t.id)};
-   x.onclick=()=>askOk('ลบแม่แบบ','ลบแม่แบบ “'+t.name+'” ใช่ไหม? (โน้ตที่สร้างไปแล้วไม่หาย)','ลบ',()=>{t.del=true;t.v=Date.now();store();flush();tvDraw()});
-   w.append(b,e,x);l.append(w)});B.append(l);
-  const s=document.createElement('button');s.className='tvs';s.textContent='+ เพิ่มแม่แบบ';s.onclick=()=>{tvFrom='tpl';tvOpen('add')};F.append(s)}
+  B.append(g);$('#tvN').onclick=()=>{tvClose();sfx('new');add('n')};$('#tvT').onclick=()=>{tvMan=false;tvStep='tpl';tvFrom='choose';tvDraw()}}
+ else if(tvStep==='tpl'){$('#tvh').textContent=tvMan?'จัดการแม่แบบ':'เลือกแม่แบบ';
+  const hint=document.createElement('p');hint.className='tvhint'+(tvMan?' man':'');hint.textContent=tvMan?'แตะ ✎ เพื่อแก้ไข หรือ ✕ เพื่อลบ':'แตะชื่อแม่แบบเพื่อสร้างโน้ตใหม่';B.append(hint);
+  const l=document.createElement('div');l.className='tvl';
+  if(!tplAll().length){l.innerHTML='<div class="e">ยังไม่มีแม่แบบ กด “เพิ่มแม่แบบ” ด้านล่าง</div>'}
+  const PAL=['#4F86C6','#3FA37A','#D9892B','#C95A86','#8A62C8','#2BA3A8'];
+  tplAll().forEach((t,i)=>{const w=document.createElement('div');w.className='tvr2'+(tvMan?' man':'');w.style.setProperty('--pc',PAL[i%6]);
+   const b=document.createElement(tvMan?'div':'button');b.className='go2';
+   b.innerHTML='<span class="bd"></span><span class="nm2"></span>'+(tvMan?'':'<span class="arw"></span>');b.querySelector('.bd').textContent=[...t.name][0]||'•';b.querySelector('.nm2').textContent=t.name;
+   if(!tvMan)b.onclick=()=>{tvClose();sfx('tpl');add('n');const n=node(S.sel);n.name=t.name;n.html=sani(t.html);save();render();load()};
+   w.append(b);
+   if(tvMan){const e=document.createElement('button'),x=document.createElement('button');e.className='ea';x.className='xa';e.textContent='✎';x.textContent='✕';e.setAttribute('aria-label','แก้ไขแม่แบบ '+t.name);x.setAttribute('aria-label','ลบแม่แบบ '+t.name);
+    e.onclick=()=>{tvFrom='tpl';tvOpen('edit',t.id)};
+    x.onclick=()=>askOk('ลบแม่แบบ','ลบแม่แบบ “'+t.name+'” ใช่ไหม? (โน้ตที่สร้างไปแล้วไม่หาย)','ลบ',()=>{t.del=true;t.v=Date.now();store();flush();tvDraw()});
+    w.append(e,x)}
+   l.append(w)});B.append(l);
+  const f=document.createElement('div');f.className='tvfr';
+  const s1=document.createElement('button');s1.className='tvs';s1.textContent='+ เพิ่มแม่แบบ';s1.onclick=()=>{tvFrom='tpl';tvOpen('add')};
+  const s2=document.createElement('button');s2.className='tvg2'+(tvMan?' on':'');s2.textContent=tvMan?'เสร็จสิ้น':'จัดการ';s2.onclick=()=>{tvMan=!tvMan;tvDraw()};
+  f.append(s1,s2);F.append(f)}
  else if(tvStep==='add'){$('#tvh').textContent='เพิ่มแม่แบบ';
   B.innerHTML='<div class="tvm"><input id="tvn" maxlength="40" placeholder="ชื่อแม่แบบ" aria-label="ชื่อแม่แบบ"><button id="tvA">ใช้เนื้อหาจากโน้ตที่เปิดอยู่</button><button id="tvB">แม่แบบว่าง (เติมเนื้อหาทีหลังได้)</button></div>';
   const nn=node(S.sel);$('#tvn').value=nn&&nn.t==='n'?nn.name||'':'';setTimeout(()=>$('#tvn').focus(),30);
