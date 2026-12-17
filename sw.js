@@ -1,6 +1,6 @@
-const CACHE = 'maqine-v3';
+const CACHE = 'maqine-v4';
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './splash.webp', LIB];
+const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png', './favicon-64.png', './splash.webp', LIB];
 const HOSTS = [self.location.hostname, 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
