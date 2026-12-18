@@ -579,8 +579,13 @@ function szStep(f){
  if(!s.rangeCount||s.isCollapsed||!ed.contains(s.anchorNode)){toast('ลากเลือกข้อความที่ต้องการปรับขนาดก่อน');return}
  let el=s.anchorNode;if(el.nodeType===3)el=el.parentElement;
  const base=parseFloat(getComputedStyle(ed).fontSize),cur=parseFloat(getComputedStyle(el).fontSize)/base,r=Math.max(.6,Math.min(3,cur*f));
+ document.execCommand('styleWithCSS',false,true);
  document.execCommand('fontSize',false,'7');
- ed.querySelectorAll('span').forEach(x=>{if(x.style.fontSize==='xxx-large'){const pp=parseFloat(getComputedStyle(x.parentElement).fontSize)||base;x.style.fontSize=(r*base/pp).toFixed(3)+'em'}});
+ let k=0;
+ const pxOf=x=>parseFloat(getComputedStyle(x.parentElement).fontSize)||base;
+ ed.querySelectorAll('font[size="7"]').forEach(f=>{const sp=document.createElement('span');while(f.firstChild)sp.appendChild(f.firstChild);f.replaceWith(sp);sp.style.fontSize=(r*base/pxOf(sp)).toFixed(3)+'em';k++});
+ ed.querySelectorAll('span').forEach(x=>{const v=x.style.fontSize;if(v==='xxx-large'||v==='-webkit-xxx-large'||v==='48px'){x.style.fontSize=(r*base/pxOf(x)).toFixed(3)+'em';k++}});
+ if(!k){toast('ปรับขนาดไม่สำเร็จ ลองเลือกข้อความใหม่');return}
  changed()}
 $('#szm').onclick=()=>szStep(1/1.12);$('#szp').onclick=()=>szStep(1.12);
 function fgSet(c){if(ed.hidden){toast('เลือกโน้ตก่อน');return}restore();document.execCommand('foreColor',false,c||getComputedStyle(ed).color);changed()}
