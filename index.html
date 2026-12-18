@@ -123,6 +123,7 @@ body.focus #ttsb{display:none!important}
 
 /* ข้อความแจ้งเตือนต้องไม่ซ่อนหลังคีย์บอร์ด */
 body.kbo #toast{bottom:auto;top:calc(var(--vvt,0px) + 64px)}
+@media (max-width:859px){#toast{bottom:auto;top:calc(var(--vvt,0px) + 60px + env(safe-area-inset-top,0px))}}
 /* ---- ปรับแต่งรอบล่าสุด ---- */
 /* แถบอ่านออกเสียง: ไม่มีตัวเลือกเสียง (ใช้เสียงไทยอัตโนมัติ) ปุ่มความเร็วเล็กลง */
 #ttsb{gap:8px;justify-content:flex-start}
@@ -592,7 +593,34 @@ function szStep(f){
  if(!k){toast('ปรับขนาดไม่สำเร็จ ลองเลือกข้อความใหม่');return}
  changed()}
 const SZL=[['เล็กมาก',.8],['เล็ก',.9],['ปกติ',1],['ใหญ่',1.12],['ใหญ่มาก',1.25],['ใหญ่ที่สุด',1.55]];
-$('#szc').onclick=()=>{try{szStep(cur=>{let b=0;SZL.forEach((l,i)=>{if(Math.abs(l[1]-cur)<Math.abs(SZL[b][1]-cur))b=i});const n=(b+1)%SZL.length;toast('ขนาด: '+SZL[n][0]);return SZL[n][1]})}catch(err){console.error(err);toast('ผิดพลาด: '+(err&&err.message||err))}};
+function szWrap(){
+ if(ed.hidden)return;
+ const s=getSelection();let r=null;
+ if(s.rangeCount&&!s.isCollapsed&&ed.contains(s.anchorNode))r=s.getRangeAt(0);
+ else if(selKeep&&!selKeep.collapsed&&ed.contains(selKeep.commonAncestorContainer))r=selKeep;
+ if(!r){toast('ลากเลือกข้อความที่ต้องการปรับขนาดก่อน');return}
+ r=r.cloneRange();
+ const base=parseFloat(getComputedStyle(ed).fontSize),cc=r.commonAncestorContainer,all=[];
+ if(cc.nodeType===3)all.push(cc);
+ else{const w=document.createTreeWalker(cc,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(r.intersectsNode(t))all.push(t)}
+ const use=[];
+ all.forEach(n=>{const p=n.parentElement;if(!p||p===ed||p.closest('.hr,.dd')||/^(UL|OL)$/.test(p.tagName))return;
+  const a=n===r.startContainer?r.startOffset:0,z=n===r.endContainer?r.endOffset:n.data.length;
+  if(z>a&&n.data.slice(a,z).trim())use.push({n,a,z})});
+ if(!use.length){toast('เลือกข้อความก่อน');return}
+ const cur=parseFloat(getComputedStyle(use[0].n.parentElement).fontSize)/base;
+ let b=0;SZL.forEach((l,i)=>{if(Math.abs(l[1]-cur)<Math.abs(SZL[b][1]-cur))b=i});
+ const lv=SZL[(b+1)%SZL.length],mids=[];
+ use.forEach(({n,a,z})=>{
+  let mid=n;if(z<n.data.length)n.splitText(z);if(a>0)mid=n.splitText(a);
+  const p=mid.parentNode;
+  if(p.nodeName==='SPAN'&&p.childNodes.length===1&&p.style.fontSize){const pp=parseFloat(getComputedStyle(p.parentElement).fontSize)||base;p.style.fontSize=(lv[1]*base/pp).toFixed(3)+'em'}
+  else{const pp=parseFloat(getComputedStyle(p).fontSize)||base,sp=document.createElement('span');sp.style.fontSize=(lv[1]*base/pp).toFixed(3)+'em';p.insertBefore(sp,mid);sp.appendChild(mid)}
+  mids.push(mid)});
+ const nr=document.createRange(),L=mids[mids.length-1];nr.setStart(mids[0],0);nr.setEnd(L,L.data.length);
+ s.removeAllRanges();s.addRange(nr);selKeep=nr.cloneRange();range=nr.cloneRange();
+ toast('ขนาด: '+lv[0]);changed()}
+$('#szc').onclick=()=>{try{szWrap()}catch(err){console.error(err);toast('ผิดพลาด: '+(err&&err.message||err))}};
 function fgSet(c){if(ed.hidden){toast('เลือกโน้ตก่อน');return}restore();document.execCommand('foreColor',false,c||getComputedStyle(ed).color);changed()}
 function fgApply(){const h=bbHex($('#fgh').value);$('#fgh').classList.toggle('bad',!h);if(!h){toast('ใส่รหัสสีให้ถูกต้อง เช่น #2F5D8A');return}$('#fgh').value=h;fgSet(h)}
 $('#fgb').onclick=fgApply;$('#fg0').onclick=()=>fgSet('');
@@ -1300,22 +1328,25 @@ function tbMetrics(){try{
 function tbFix(){ed.querySelectorAll('.tbx').forEach(x=>{const h=bbHex(x.style.getPropertyValue('--tb'));if(h&&!x.style.color)x.style.color=bbText(h)})}
 /* เครื่องหมายคำพูด: " กลายเป็น “ ” เสมอ (นับคู่เปิด-ปิดต่อย่อหน้า ใช้ได้กับภาษาไทยที่ไม่มีเว้นวรรค) */
 function fixQuotes(){
- if(ed.hidden||ed.textContent.indexOf('"')<0)return 0;
+ if(ed.hidden||!/["\uFF02\u2033]/.test(ed.textContent))return 0;
  const s=getSelection(),has=s.rangeCount&&s.isCollapsed&&ed.contains(s.anchorNode),an=has?s.anchorNode:null,ao=has?s.anchorOffset:0;
  let cnt=0;
  [...ed.children].forEach(b=>{
-  if(b.textContent.indexOf('"')<0)return;
+  if(!/["\uFF02\u2033]/.test(b.textContent))return;
   let o=0;const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),ns=[];let t;while(t=w.nextNode())ns.push(t);
   ns.forEach(n=>{
    let out='',ch=false;
    for(const c of n.data){
-    if(c==='"'){if(o>0){out+='\u201D';o--}else{out+='\u201C';o++}ch=true;cnt++}
+    if(c==='"'||c==='\uFF02'||c==='\u2033'){if(o>0){out+='\u201D';o--}else{out+='\u201C';o++}ch=true;cnt++}
     else{if(c==='\u201C')o++;else if(c==='\u201D')o=Math.max(0,o-1);out+=c}}
    if(ch)n.data=out})});
  if(cnt&&an&&an.isConnected){const r=document.createRange();r.setStart(an,Math.min(ao,an.length));r.collapse(true);s.removeAllRanges();s.addRange(r)}
  return cnt}
-ed.addEventListener('input',e=>{if(e.isComposing)return;if(fixQuotes())changed()});
+let qt=null;
+ed.addEventListener('input',e=>{clearTimeout(qt);if(e.isComposing){qt=setTimeout(()=>{if(fixQuotes())changed()},700);return}if(fixQuotes())changed()});
+ed.addEventListener('compositionend',()=>{clearTimeout(qt);qt=setTimeout(()=>{if(fixQuotes())changed()},50)});
 {const _ld=load;load=function(){_ld.apply(this,arguments);tbFix();if(fixQuotes())changed()}}
+setTimeout(()=>{if(fixQuotes())changed()},0);
 if(document.fonts){Promise.resolve(document.fonts.load('400 100px "Noto Serif Thai"','ก้')).catch(()=>{}).then(tbMetrics);document.fonts.ready.then(tbMetrics);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',tbMetrics)}
 tbMetrics();
 
