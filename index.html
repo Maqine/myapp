@@ -290,7 +290,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
    <div id="pS" hidden></div>
     <div id="pF" hidden><div class="pr"><input id="fq" placeholder="ค้นหา" aria-label="ค้นหา" autocomplete="off"><input id="fr" placeholder="แทนที่ด้วย" aria-label="แทนที่ด้วย" autocomplete="off"></div><div class="pr"><button id="fP" aria-label="ก่อนหน้า">↑</button><button id="fN" aria-label="ถัดไป">↓</button><button id="fO">แทนที่</button><button id="fA">ทั้งหมด</button><span id="fcnt"></span></div></div>
   </div>
-  <div id="chv" hidden></div><div id="cpv" hidden><button type="button" class="chx" id="cpX" aria-label="ปิด">✕</button><button type="button" id="cpB" title="ใส่พื้นหลังข้อความ (กดซ้ำเพื่อเอาออก)" aria-label="ใส่พื้นหลังข้อความ กดซ้ำเพื่อเอาออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/></svg></button><button type="button" id="cpA" title="เปลี่ยนสีตัวอักษร (กดซ้ำเพื่อเอาสีออก)" aria-label="เปลี่ยนสีตัวอักษร กดซ้ำเพื่อเอาสีออก"><span class="fa">A</span></button><input id="tbh" class="hexin" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><button type="button" id="cpE" title="ดูดสี" aria-label="ดูดสี"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4 9-9 3 3-9 9z"/><path d="M14 7l3-3a2 2 0 0 1 3 3l-3 3z"/></svg></button><span id="cpR"></span></div>
+  <div id="chv" hidden></div><div id="cpv" hidden><button type="button" class="chx" id="cpX" aria-label="ปิด">✕</button><button type="button" id="cpB" title="ใส่พื้นหลังข้อความ (กดซ้ำเพื่อเอาออก)" aria-label="ใส่พื้นหลังข้อความ กดซ้ำเพื่อเอาออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/></svg></button><button type="button" id="cpA" title="เปลี่ยนสีตัวอักษร (กดซ้ำเพื่อเอาสีออก)" aria-label="เปลี่ยนสีตัวอักษร กดซ้ำเพื่อเอาสีออก"><span class="fa">A</span></button><input id="tbh" class="hexin" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><span id="cpR"></span></div>
  </div>
  <div class="scroll"><div class="page">
   <div id="nvT" class="nv" hidden></div><div id="dt" hidden></div><div id="wc" hidden></div>
@@ -1703,7 +1703,6 @@ function cpBg(){const h=cpHex();if(!h)return;restore();
  cpState()}
 $('#tbt').onclick=()=>{$('#cpv').hidden?cpOpen():cpClose()};
 $('#cpX').onclick=cpClose;$('#cpA').onclick=cpFg;$('#cpB').onclick=cpBg;
-$('#cpE').onclick=()=>eyeGo(x=>{$('#tbh').value=x;tbShow(x)});
 document.addEventListener('selectionchange',cpState);
 {const _l=load;load=function(){cpClose();_l.apply(this,arguments)}}
 qDraw();
