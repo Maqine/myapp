@@ -186,6 +186,37 @@ body.kbo #toast{bottom:auto;top:calc(var(--vvt,0px) + 64px)}
 #hexpop .hpe+.hpd{margin-left:0}
 #hexpop .hpe .ic{width:18px;height:18px}
 body.eyeing,body.eyeing #ed{cursor:crosshair}
+
+/* ---- แท็บสี (ทับแถบเครื่องมือ เหมือนเลือกตัวละคร) ---- */
+#cpv{position:absolute;left:0;right:0;z-index:7;display:flex;align-items:center;gap:6px;padding:4px 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:var(--side);border:1px solid var(--acc);border-radius:14px;box-shadow:0 4px 14px rgba(20,35,50,.22);--tb:#FFE08A}
+#cpv::-webkit-scrollbar{display:none}
+#cpv>*,#cpv .hexw{flex:none}
+#cpR{display:contents}
+#cpv button:not(.hexbtn):not(.qs){height:34px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--page);color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+#cpv button.on{background:var(--accbg);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+#cpv .chx{width:34px;min-width:34px!important;padding:0!important}
+#cpv .hexw>input{width:116px;height:34px;padding-top:0;padding-bottom:0}
+#cpB .ic rect{fill:var(--tb)}
+#cpA .fa{font-weight:700;font-size:17px;line-height:1;color:var(--tb);border-bottom:4px solid var(--tb);padding:0 2px 1px;-webkit-text-stroke:.6px color-mix(in srgb,var(--ink) 40%,transparent)}
+#cpv .qh{font-size:12px;color:var(--mute);white-space:nowrap}
+#cpv .qs{width:30px;height:30px}
+#eym{position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:16px}
+#eym[hidden]{display:none}
+#eym .card{width:min(100%,440px);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:10px;background:var(--page);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+#eym .ch{display:flex;justify-content:space-between;align-items:center}
+#eym .ch button{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--page)}
+#eym .eyp{margin:0;font-size:13px;color:var(--mute)}
+#eyn{display:flex;flex-wrap:wrap;gap:8px}
+#eyn .qs{width:40px;height:40px}
+#eym .big{padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--page);font-size:15px}
+#eym .big.pri{background:var(--acc);color:var(--page);border-color:var(--acc);font-weight:600;margin-left:auto;padding:9px 16px}
+#eyw{display:grid;gap:8px;justify-items:center}
+.eyx{position:relative;line-height:0;max-width:100%}
+#eyc{touch-action:none;border-radius:10px;cursor:crosshair;max-width:100%;border:1px solid var(--line)}
+.eyk{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.4);pointer-events:none}
+#eyr{display:flex;align-items:center;gap:8px;width:100%}
+#eys{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);flex:none}
+#eyh{font:600 15px ui-monospace,Menlo,monospace}
 </style>
 <meta name="theme-color" content="#F7DF92">
 <meta name="apple-mobile-web-app-title" content="Maqine">
@@ -242,7 +273,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
 <div id="bv" hidden><div class="card"><div class="ch"><strong>บุ๊คมาร์ค</strong><button id="bvx" aria-label="ปิด">✕</button></div><p id="bvn"></p><div id="bvl"></div></div></div><div id="cf" hidden><div role="alertdialog" aria-modal="true" aria-labelledby="cft"><strong id="cft"></strong><p id="cfm"></p><div class="cfa"><button id="cfn">ยกเลิก</button><button id="cfy">ยืนยัน</button></div></div></div>
 <div id="tv" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="tvh"><div class="ch"><button id="tvback" aria-label="ย้อนกลับ" hidden>‹</button><strong id="tvh"></strong><button id="tvx" aria-label="ปิด">✕</button></div><div id="tvb"></div><div id="tvf"></div></div></div>
 <div id="fb"><button id="fm2" aria-label="ลดขนาดตัวอักษร">A−</button><button id="fp2" aria-label="เพิ่มขนาดตัวอักษร">A+</button><button id="fT" aria-label="โทนถนอมสายตา" title="โทนถนอมสายตา">◐</button><button id="fD" aria-label="เน้นย่อหน้าที่กำลังอ่าน" title="เน้นย่อหน้าที่กำลังอ่าน">◉</button><button id="fW" aria-label="เลื่อนหน้าตามบรรทัดที่พิมพ์" title="เลื่อนหน้าตามบรรทัดที่พิมพ์">⇅</button><button id="fx" aria-label="ออกจากโหมดโฟกัส">✕</button></div>
-<div class="scrim" id="scrim"></div><div id="thv" hidden><div role="dialog" aria-label="ธีมของแอป"><strong>โหมด</strong><div class="g"><button data-md="light"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> สว่าง</button><button data-md="dark"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> มืด</button><button data-md="auto">ตามเครื่อง</button></div><strong>ธีม</strong><div id="thl"><button data-sk="fox"><i style="background:#6B4FB3"></i><i style="background:#FBF3DC"></i><span>จิ้งจอกม่วง</span></button><button data-sk="sakura"><i style="background:#A8446A"></i><i style="background:#FCEEF1"></i><span>ซากุระ</span></button><button data-sk="forest"><i style="background:#2F6B4A"></i><i style="background:#E9F1E8"></i><span>ป่าเขียว</span></button><button data-sk="cocoa"><i style="background:#8A5433"></i><i style="background:#F1E9E0"></i><span>โกโก้</span></button><button data-sk="classic"><i style="background:#2F5D8A"></i><i style="background:#E8ECEF"></i><span>น้ำเงินเดิม</span></button></div><button id="thx">ปิด</button></div></div><div id="chm" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="chmt"><div class="ch"><strong id="chmt"></strong><button id="chmx" aria-label="ปิด">✕</button></div><div id="chmb"></div></div></div><div id="toast" hidden></div>
+<div class="scrim" id="scrim"></div><div id="thv" hidden><div role="dialog" aria-label="ธีมของแอป"><strong>โหมด</strong><div class="g"><button data-md="light"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> สว่าง</button><button data-md="dark"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> มืด</button><button data-md="auto">ตามเครื่อง</button></div><strong>ธีม</strong><div id="thl"><button data-sk="fox"><i style="background:#6B4FB3"></i><i style="background:#FBF3DC"></i><span>จิ้งจอกม่วง</span></button><button data-sk="sakura"><i style="background:#A8446A"></i><i style="background:#FCEEF1"></i><span>ซากุระ</span></button><button data-sk="forest"><i style="background:#2F6B4A"></i><i style="background:#E9F1E8"></i><span>ป่าเขียว</span></button><button data-sk="cocoa"><i style="background:#8A5433"></i><i style="background:#F1E9E0"></i><span>โกโก้</span></button><button data-sk="classic"><i style="background:#2F5D8A"></i><i style="background:#E8ECEF"></i><span>น้ำเงินเดิม</span></button></div><button id="thx">ปิด</button></div></div><div id="chm" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="chmt"><div class="ch"><strong id="chmt"></strong><button id="chmx" aria-label="ปิด">✕</button></div><div id="chmb"></div></div></div><div id="toast" hidden></div><div id="eym" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="eyt"><div class="ch"><strong id="eyt">ดูดสี</strong><button type="button" id="eymx" aria-label="ปิด">✕</button></div><p class="eyp">สีที่มีอยู่ในโน้ตนี้ แตะเพื่อเลือก</p><div id="eyn"></div><button type="button" class="big" id="eyf">🖼 ดูดสีจากรูปภาพ (สกรีนช็อตก็ได้)</button><input type="file" id="eyi" accept="image/*" hidden><div id="eyw" hidden><div class="eyx"><canvas id="eyc"></canvas><div class="eyk" id="eyk"></div></div><div id="eyr"><i id="eys"></i><span id="eyh"></span><button type="button" class="big pri" id="eyu">ใช้สีนี้</button></div><p class="eyp">แตะหรือลากบนรูปเพื่อเลือกจุดที่ต้องการ</p></div></div></div>
 <section class="main">
  <div class="top">
   <button class="menu" id="menu" aria-label="เปิดรายการแฟ้ม">☰</button>
@@ -253,12 +284,12 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  <div id="tpan"><div id="tph" title="ลากเพื่อย้าย ดับเบิลคลิกเพื่อรีเซ็ต" aria-hidden="true"></div>
   <div class="tools" id="tools"><button data-pop="a" title="ตัวอักษร สี" aria-label="ตัวอักษร สี">Aa</button><button data-pop="c" title="บับเบิล" aria-label="บับเบิลตัวละคร"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg></button><button data-pop="f" title="ค้นหาและแทนที่" aria-label="ค้นหาและแทนที่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button><button data-pop="s" title="คลิปบอร์ดของฉัน" aria-label="คลิปบอร์ดของฉัน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></svg></button><button id="bmk" title="บุ๊คมาร์ค" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button><button id="bV" title="ประวัติการแก้ไข" aria-label="ประวัติการแก้ไข"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button></div>
   <div id="pop" hidden>
-   <div id="pA"><div class="pr"><select id="size" aria-label="ขนาดตัวอักษร"><option value="" selected disabled>ขนาด</option><option value="0.8em">เล็ก</option><option value="1em">ปกติ</option><option value="1.25em">ใหญ่</option><option value="1.6em">ใหญ่มาก</option><option value="2.2em">ใหญ่สุด</option></select><button id="szc" title="ขนาดข้อความที่เลือก กดเพื่อสลับ 6 ระดับ" aria-label="ขนาดข้อความที่เลือก กดเพื่อสลับ 6 ระดับ">Aa</button></div><div id="pal"><input id="fgh" placeholder="#RRGGBB" maxlength="7" aria-label="สีตัวอักษร รหัส Hex" autocomplete="off" spellcheck="false"><button id="fgb">ใส่สี</button><button id="fg0">ล้างสี</button></div><div class="pr"><button data-c="bold" aria-label="ตัวหนา"><b>B</b></button><button data-c="italic" aria-label="ตัวเอียง"><i>I</i></button><button data-c="underline" aria-label="ขีดเส้นใต้"><u>U</u></button><button id="bL" title="รายการ" aria-label="รายการ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.3h11M9 12.3h11M9 18.3h11"/><g fill="currentColor" stroke="none"><path id="hrt" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 6)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 12)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/></g></svg></button><button id="bAl" title="จัดหน้า: เต็มแนว (กดซ้ำเพื่อเปลี่ยน)" aria-label="จัดหน้า เต็มแนว กดซ้ำเพื่อเปลี่ยน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button><button id="tbt" title="กรอบหลังข้อความ" aria-label="กรอบหลังข้อความ" aria-expanded="false"><span class="fa">A</span></button></div><div id="ptb" hidden><input id="tbh" placeholder="#RRGGBB กรอบ" maxlength="7" aria-label="สีกรอบหลังข้อความ รหัส Hex" autocomplete="off" spellcheck="false"><button id="tbb" aria-label="กรอบ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/></svg></button><span id="tbp">ตัวอย่าง</span></div><div id="qcol"><button id="qeye" title="ดูดสี" aria-label="ดูดสี"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4 9-9 3 3-9 9z"/><path d="M14 7l3-3a2 2 0 0 1 3 3l-3 3z"/></svg></button><button id="qtx" class="on" title="สีที่แตะจะใช้กับตัวอักษร">สีอักษร</button><button id="qbx" title="สีที่แตะจะใช้เป็นกรอบหลังข้อความ">สีกรอบ</button><span id="qrc"></span></div><div id="pH"><button id="bB" title="เส้นคั่น (กดซ้ำเพื่อเปลี่ยนแบบ)" aria-label="แทรกเส้นคั่น กดซ้ำเพื่อเปลี่ยนแบบ">─</button><button data-b="h1" title="หัวข้อใหญ่" aria-label="หัวข้อใหญ่">H1</button><button data-b="h2" title="หัวข้อรอง" aria-label="หัวข้อรอง">H2</button><button data-b="p" title="ข้อความปกติ" aria-label="ข้อความปกติ">Aa</button><button data-b="wh" title="กระซิบ" aria-label="กระซิบ"><span class="wa">aa</span></button></div></div>
+   <div id="pA"><div class="pr"><select id="size" aria-label="ขนาดตัวอักษร"><option value="" selected disabled>ขนาด</option><option value="0.8em">เล็ก</option><option value="1em">ปกติ</option><option value="1.25em">ใหญ่</option><option value="1.6em">ใหญ่มาก</option><option value="2.2em">ใหญ่สุด</option></select><button id="szc" title="ขนาดข้อความที่เลือก กดเพื่อสลับ 6 ระดับ" aria-label="ขนาดข้อความที่เลือก กดเพื่อสลับ 6 ระดับ">Aa</button></div><div class="pr"><button data-c="bold" aria-label="ตัวหนา"><b>B</b></button><button data-c="italic" aria-label="ตัวเอียง"><i>I</i></button><button data-c="underline" aria-label="ขีดเส้นใต้"><u>U</u></button><button id="bL" title="รายการ" aria-label="รายการ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.3h11M9 12.3h11M9 18.3h11"/><g fill="currentColor" stroke="none"><path id="hrt" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 6)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 12)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/></g></svg></button><button id="bAl" title="จัดหน้า: เต็มแนว (กดซ้ำเพื่อเปลี่ยน)" aria-label="จัดหน้า เต็มแนว กดซ้ำเพื่อเปลี่ยน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button><button id="tbt" title="สีตัวอักษรและพื้นหลังข้อความ" aria-label="สีตัวอักษรและพื้นหลังข้อความ"><span class="fa">A</span></button></div><div id="pH"><button id="bB" title="เส้นคั่น (กดซ้ำเพื่อเปลี่ยนแบบ)" aria-label="แทรกเส้นคั่น กดซ้ำเพื่อเปลี่ยนแบบ">─</button><button data-b="h1" title="หัวข้อใหญ่" aria-label="หัวข้อใหญ่">H1</button><button data-b="h2" title="หัวข้อรอง" aria-label="หัวข้อรอง">H2</button><button data-b="p" title="ข้อความปกติ" aria-label="ข้อความปกติ">Aa</button><button data-b="wh" title="กระซิบ" aria-label="กระซิบ"><span class="wa">aa</span></button></div></div>
    <div id="pC" hidden><div class="pr bba"><button id="bgo" title="สร้างบับเบิล" aria-label="สร้างบับเบิล"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M12 7v6M9 10h6"/></svg></button><button id="bcv" title="แปลงย่อหน้านี้เป็นบับเบิล" aria-label="แปลงย่อหน้านี้เป็นบับเบิล">↻</button><button id="bsp" title="สลับคนพูด" aria-label="สลับคนพูด">⇄</button><button id="bfl" title="ย้ายบับเบิลที่แตะอยู่ ซ้าย↔ขวา" aria-label="ย้ายบับเบิลที่แตะอยู่ซ้ายหรือขวา">⇆</button><button id="bun" title="เอาบับเบิลออก" aria-label="เอาบับเบิลออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l9-9 6 6-5 5H7z"/><path d="M13 21h8"/></svg></button><button id="bap" title="ใช้สี/ชื่อกับบับเบิลที่แตะอยู่" aria-label="ใช้สีและชื่อกับบับเบิลที่แตะอยู่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-9 9"/><path d="M11 13l2 2c0 3-2.2 5-5.5 5H4c1.2-1 2-1.8 2-3.2C6 14.6 8.2 13 11 13z"/></svg></button><button id="bnr" title="บรรยายกลางจอ" aria-label="บรรยายกลางจอ">❝</button></div><div class="pr"><button id="bcast" title="ตัวละคร" aria-label="ตัวละคร"></button></div><div class="pr"><input id="bnm" placeholder="ชื่อ (ไม่ใส่ก็ได้)" maxlength="30" aria-label="ชื่อตัวละคร" autocomplete="off"><button id="bsv" title="เก็บตัวละคร" aria-label="เก็บตัวละคร"></button></div><div class="pr"><input id="bhx" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><span id="bpv">ตัวอย่าง</span></div></div>
    <div id="pS" hidden></div>
     <div id="pF" hidden><div class="pr"><input id="fq" placeholder="ค้นหา" aria-label="ค้นหา" autocomplete="off"><input id="fr" placeholder="แทนที่ด้วย" aria-label="แทนที่ด้วย" autocomplete="off"></div><div class="pr"><button id="fP" aria-label="ก่อนหน้า">↑</button><button id="fN" aria-label="ถัดไป">↓</button><button id="fO">แทนที่</button><button id="fA">ทั้งหมด</button><span id="fcnt"></span></div></div>
   </div>
-  <div id="chv" hidden></div>
+  <div id="chv" hidden></div><div id="cpv" hidden><button type="button" class="chx" id="cpX" aria-label="ปิด">✕</button><button type="button" id="cpB" title="ใส่พื้นหลังข้อความ (กดซ้ำเพื่อเอาออก)" aria-label="ใส่พื้นหลังข้อความ กดซ้ำเพื่อเอาออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/></svg></button><button type="button" id="cpA" title="เปลี่ยนสีตัวอักษร (กดซ้ำเพื่อเอาสีออก)" aria-label="เปลี่ยนสีตัวอักษร กดซ้ำเพื่อเอาสีออก"><span class="fa">A</span></button><input id="tbh" class="hexin" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><button type="button" id="cpE" title="ดูดสี" aria-label="ดูดสี"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4 9-9 3 3-9 9z"/><path d="M14 7l3-3a2 2 0 0 1 3 3l-3 3z"/></svg></button><span id="cpR"></span></div>
  </div>
  <div class="scroll"><div class="page">
   <div id="nvT" class="nv" hidden></div><div id="dt" hidden></div><div id="wc" hidden></div>
@@ -498,7 +529,7 @@ document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.ran
 function restore(){if(!range)return;ed.focus();const s=getSelection();s.removeAllRanges();s.addRange(range)}
 let pp='';
 const PN={a:'#pA',f:'#pF',c:'#pC',s:'#pS'};
-function popv(){if(pp!=='c'&&typeof chvClose==='function')chvClose();if(pp!=='f'&&typeof fclear==='function'){fclear();fcl=0}if(pp==='c'&&typeof bbPull==='function')bbPull();if(pp==='s'&&typeof clDraw==='function')clDraw();const on=!!pp&&!!S.tb;$('#pop').hidden=!on;for(const k in PN)$(PN[k]).hidden=pp!==k;document.querySelectorAll('[data-pop]').forEach(b=>b.classList.toggle('on',on&&b.dataset.pop===pp));document.body.classList.toggle('fmode',on&&pp==='f');if(typeof fmLayout==='function')fmLayout()}
+function popv(){if(pp!=='c'&&typeof chvClose==='function')chvClose();if(pp!=='a'&&typeof cpClose==='function')cpClose();if(pp!=='f'&&typeof fclear==='function'){fclear();fcl=0}if(pp==='c'&&typeof bbPull==='function')bbPull();if(pp==='s'&&typeof clDraw==='function')clDraw();const on=!!pp&&!!S.tb;$('#pop').hidden=!on;for(const k in PN)$(PN[k]).hidden=pp!==k;document.querySelectorAll('[data-pop]').forEach(b=>b.classList.toggle('on',on&&b.dataset.pop===pp));document.body.classList.toggle('fmode',on&&pp==='f');if(typeof fmLayout==='function')fmLayout()}
 document.querySelectorAll('[data-pop]').forEach(b=>b.onclick=()=>{pp=pp===b.dataset.pop?'':b.dataset.pop;popv()});
 function listCycle(){
  const l=lst();
@@ -544,8 +575,7 @@ $('#bB').onclick=()=>{if(ed.hidden)return;restore();
 
 /* ---------- กรอบมนหลังข้อความ ---------- */
 const TBS='rgb(1, 2, 3)';
-function tbShow(raw){const k=bbHex(raw),i=$('#tbh');i.classList.toggle('bad',!k&&!!String(raw).trim());if(k){const p=$('#tbp');p.style.background=k;p.style.color=bbText(k);$('#tbt .fa').style.setProperty('--tb',k)}}
-$('#tbt').onclick=()=>{const p=$('#ptb');p.hidden=!p.hidden;$('#tbt').classList.toggle('on',!p.hidden);$('#tbt').setAttribute('aria-expanded',String(!p.hidden))};
+function tbShow(raw){const k=bbHex(raw),i=$('#tbh');i.classList.toggle('bad',!k&&!!String(raw).trim());if(k){$('#cpv').style.setProperty('--tb',k);$('#tbt .fa').style.setProperty('--tb',k);if(typeof cpState==='function')cpState()}}
 function tbInk(x,h){x.querySelectorAll('[style]').forEach(s=>{if(s.style.color){s.style.removeProperty('color');if(!s.getAttribute('style'))s.removeAttribute('style')}});x.querySelectorAll('font[color]').forEach(f=>f.removeAttribute('color'));x.style.color=bbText(h)}
 function tbUnwrap(x){const p=x.parentNode;if(!p)return;while(x.firstChild)p.insertBefore(x.firstChild,x);x.remove()}
 function tbApply(){
@@ -579,10 +609,9 @@ function tbClear(){
 function tbHas(){if(ed.hidden)return false;restore();const sel=getSelection();if(!sel.rangeCount||!ed.contains(sel.anchorNode))return false;
  const r=sel.getRangeAt(0);if([...ed.querySelectorAll('.tbx')].some(x=>r.intersectsNode(x)))return true;
  let n=r.startContainer;while(n&&n!==ed){if(n.nodeType===1&&n.classList.contains('tbx'))return true;n=n.parentNode}return false}
-$('#tbb').onclick=()=>{if(tbHas())tbClear();else tbApply()};
 $('#tbh').value=bbHex(S.tbc)||'#FFE08A';tbShow($('#tbh').value);
 $('#tbh').oninput=()=>tbShow($('#tbh').value);
-$('#tbh').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#tbb').click()}};
+$('#tbh').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};
 function cleanLists(){
  ed.querySelectorAll('li.done').forEach(li=>{if(!li.parentElement.classList.contains('cl'))li.classList.remove('done')});
  let n=getSelection().anchorNode;while(n&&n!==ed&&n.nodeName!=='LI')n=n.parentNode;
@@ -642,10 +671,6 @@ function szWrap(){
  toast('ขนาด: '+lv[0]);changed()}
 $('#szc').onclick=()=>{try{szWrap()}catch(err){console.error(err);toast('ผิดพลาด: '+(err&&err.message||err))}};
 function fgSet(c){if(ed.hidden){toast('เลือกโน้ตก่อน');return}restore();document.execCommand('foreColor',false,c||getComputedStyle(ed).color);if(c)rcAdd(c);changed()}
-function fgApply(){const h=bbHex($('#fgh').value);$('#fgh').classList.toggle('bad',!h);if(!h){toast('ใส่รหัสสีให้ถูกต้อง เช่น #2F5D8A');return}$('#fgh').value=h;fgSet(h)}
-$('#fgb').onclick=fgApply;$('#fg0').onclick=()=>fgSet('');
-$('#fgh').oninput=()=>$('#fgh').classList.remove('bad');
-$('#fgh').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fgApply()}};
 function tbar(){S.tb=true;$('#tpan').hidden=false;if(!pp&&innerWidth>=860)pp='a';popv()}
 $('#tpan').addEventListener('mousedown',e=>{if(!/^(SELECT|INPUT)$/.test(e.target.tagName))e.preventDefault()});
 tbar();
@@ -1409,7 +1434,7 @@ function openPop(inp){
  const rcr=pop.querySelector('.rcr');
  const rcdraw=()=>{rcr.textContent='';(S.rc||[]).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='qs';b.style.background=x;b.title=x;b.setAttribute('aria-label','สี '+x);b.onclick=()=>{[h,s,l]=hsl(x);l=Math.max(LMIN,Math.min(LMAX,l));paint();push()};rcr.append(b)});rcr.hidden=!rcr.children.length};
  rcdraw();
- pop.querySelector('.hpe').onclick=()=>eyeGo(x=>{[h,s,l]=hsl(x);l=Math.max(LMIN,Math.min(LMAX,l));if(pop&&pop.isConnected){paint()}push();hexDone(inp);if(pop&&pop.isConnected)rcdraw()});
+ pop.querySelector('.hpe').onclick=()=>{if(!window.EyeDropper)closePop();eyeGo(x=>{[h,s,l]=hsl(x);l=Math.max(LMIN,Math.min(LMAX,l));if(pop&&pop.isConnected){paint();rcdraw()}push()})};
  pop.querySelector('.hpd').onclick=()=>{closePop();hexDone(inp)};
  const r=inp.getBoundingClientRect(),ph=pop.offsetHeight,pw=pop.offsetWidth;
  pop.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left+r.width/2-pw/2))+'px';
@@ -1637,50 +1662,89 @@ addEventListener('pagehide',()=>ss.cancel());
 </script>
 
 <script>
-/* ---------- สีล่าสุด / ดูดสี / สีด่วน ---------- */
-function rcAdd(c){const h=bbHex(c);if(!h)return;S.rc=[h,...(S.rc||[]).filter(x=>x!==h)].slice(0,10);store();if(typeof qDraw==='function')qDraw()}
+/* ---------- แท็บสี: พื้นหลัง / สีอักษร / Hex / ดูดสี / สีล่าสุด ---------- */
+function rcAdd(c){const h=bbHex(c);if(!h)return;S.rc=[h,...(S.rc||[]).filter(x=>x!==h)].slice(0,10);store();qDraw()}
 function rgbHex(c){const m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c||'');return m?'#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join('').toUpperCase():''}
-function noteColorAt(t){let e=t&&t.nodeType===1?t:t&&t.parentElement;if(!e)return'';
- for(let x=e;x&&x!==ed;x=x.parentElement){if(x.style&&x.style.color&&!x.classList.contains('tbx')&&!x.classList.contains('bb'))return rgbHex(getComputedStyle(x).color)}
- const bb=e.closest('p.bb');if(bb){const h=bbHex(bb.style.getPropertyValue('--bb'));if(h)return h}
- const tb=e.closest('.tbx');if(tb){const h=bbHex(tb.style.getPropertyValue('--tb'));if(h)return h}
- return rgbHex(getComputedStyle(e).color)}
-let eyeOn=false;
-/* เครื่องที่มี EyeDropper (คอมพิวเตอร์) ดูดได้ทั้งหน้าจอ ส่วนมือถือใช้แตะดูดสีจากในโน้ต */
-function eyeGo(cb){
- if(eyeOn)return;
- if(window.EyeDropper){eyeOn=true;new EyeDropper().open().then(r=>{const h=bbHex(r.sRGBHex);if(h)cb(h)}).catch(()=>{}).finally(()=>{eyeOn=false});return}
- if(ed.hidden){toast('เปิดโน้ตก่อน');return}
- eyeOn=true;document.body.classList.add('eyeing');
- const keep=range&&range.cloneRange(),EV=['pointerdown','mousedown','touchstart','pointerup','mouseup','touchend','click'];let got=false;
- const off=()=>{EV.forEach(k=>document.removeEventListener(k,h,true));removeEventListener('keydown',esc,true);document.body.classList.remove('eyeing');eyeOn=false};
- const esc=e=>{if(e.key==='Escape'){off();toast('ยกเลิกการดูดสี')}};
- const h=e=>{
-  const inNote=ed.contains(e.target);
-  if(!got){
-   if(e.type!=='pointerdown'&&e.type!=='mousedown'&&e.type!=='touchstart')return;
-   if(!inNote){off();return}
-   got=true;e.preventDefault();e.stopPropagation();
-   const c=noteColorAt(e.target);
-   setTimeout(()=>{off()},500);
-   if(!c){toast('ดูดสีไม่ได้ ลองแตะที่อื่น');return}
-   setTimeout(()=>{if(keep)range=keep;cb(c)},40);return}
-  if(inNote){e.preventDefault();e.stopPropagation()}};
- EV.forEach(k=>document.addEventListener(k,h,{capture:true,passive:false}));addEventListener('keydown',esc,true);
- toast('แตะข้อความ บับเบิล หรือกรอบในโน้ตเพื่อดูดสี (แตะนอกโน้ตเพื่อยกเลิก)')}
-function hexDone(inp){if(!inp)return;if(inp.id==='fgh')fgApply();else if(inp.id==='tbh')tbApply()}
-function applyQ(h){if(ed.hidden){toast('เลือกโน้ตก่อน');return}
- if(S.qt==='b'){$('#tbh').value=h;tbShow(h);tbApply()}else{$('#fgh').value=h;$('#fgh').classList.remove('bad');fgSet(h)}}
-function qDraw(){const box=$('#qrc');if(!box)return;box.textContent='';
- $('#qtx').classList.toggle('on',S.qt!=='b');$('#qbx').classList.toggle('on',S.qt==='b');
+function hexDone(){}
+function qDraw(){const box=$('#cpR');if(!box)return;box.textContent='';
  const rc=S.rc||[];
  if(!rc.length){const e=document.createElement('span');e.className='qh';e.textContent='สีที่ใช้ล่าสุดจะอยู่ตรงนี้';box.append(e);return}
- rc.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='qs';b.style.background=x;b.title=x+' · แตะเพื่อใช้';b.setAttribute('aria-label','ใช้สี '+x);b.onclick=()=>applyQ(x);box.append(b)})}
-$('#qeye').onclick=()=>eyeGo(applyQ);
-$('#qtx').onclick=()=>{S.qt='t';store();qDraw()};
-$('#qbx').onclick=()=>{S.qt='b';store();qDraw()};
-$('#tbt').addEventListener('click',()=>{if(!$('#ptb').hidden){S.qt='b';qDraw()}});
+ rc.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='qs';b.style.background=x;b.title=x;b.setAttribute('aria-label','เลือกสี '+x);b.onclick=()=>{$('#tbh').value=x;tbShow(x)};box.append(b)})}
+function cpOpen(){if(ed.hidden){toast('เลือกโน้ตก่อน');return}if(typeof chvClose==='function')chvClose();
+ const v=$('#cpv'),t=$('#tools');v.style.top=t.offsetTop+'px';v.style.height=t.offsetHeight+'px';v.hidden=false;$('#tbt').classList.add('on');qDraw();tbShow($('#tbh').value);cpState()}
+function cpClose(){const v=$('#cpv');if(v)v.hidden=true;const b=$('#tbt');if(b)b.classList.remove('on')}
+/* สีอักษรที่ตั้งเองตรงตำแหน่งที่เลือก (ไม่นับสีอัตโนมัติของกรอบ/บับเบิล) */
+function fgCur(){const r=range;if(!r||!ed.contains(r.startContainer))return'';let e=r.startContainer;e=e.nodeType===1?e:e.parentElement;
+ for(let x=e;x&&x!==ed;x=x.parentElement){if(x.classList&&(x.classList.contains('tbx')||x.classList.contains('bb')))continue;if(x.style&&x.style.color)return rgbHex(getComputedStyle(x).color)}return''}
+function tbIs(h){const r=range;if(!r||!ed.contains(r.commonAncestorContainer))return false;
+ let fr=[...ed.querySelectorAll('.tbx')].filter(x=>r.intersectsNode(x));
+ if(!fr.length){let n=r.startContainer;while(n&&n!==ed){if(n.nodeType===1&&n.classList.contains('tbx')){fr=[n];break}n=n.parentNode}}
+ return fr.length>0&&fr.every(x=>bbHex(x.style.getPropertyValue('--tb'))===h)}
+function cpState(){const v=$('#cpv');if(!v||v.hidden)return;const h=bbHex($('#tbh').value);
+ $('#cpA').classList.toggle('on',!!h&&fgCur()===h);$('#cpB').classList.toggle('on',!!h&&tbIs(h))}
+function fgClear(){
+ document.execCommand('styleWithCSS',false,true);document.execCommand('foreColor',false,'#010203');
+ ed.querySelectorAll('span,font').forEach(x=>{
+  if(x.tagName==='FONT'&&/^#010203$/i.test(x.getAttribute('color')||'')){x.removeAttribute('color')}
+  else if(x.style&&x.style.color==='rgb(1, 2, 3)'){x.style.removeProperty('color');if(!x.getAttribute('style'))x.removeAttribute('style')}
+  else return;
+  if(!x.attributes.length){const p=x.parentNode;while(x.firstChild)p.insertBefore(x.firstChild,x);x.remove()}});
+ changed()}
+function cpHex(){if(ed.hidden){toast('เลือกโน้ตก่อน');return''}
+ const h=bbHex($('#tbh').value);if(!h){$('#tbh').classList.add('bad');toast('ใส่รหัสสีให้ถูกต้อง เช่น #2F5D8A');return''}
+ $('#tbh').value=h;tbShow(h);return h}
+function cpFg(){const h=cpHex();if(!h)return;restore();
+ const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode)){toast('แตะในโน้ตหรือลากเลือกข้อความก่อน');return}
+ if(!s.isCollapsed&&fgCur()===h){fgClear();toast('เอาสีตัวอักษรออกแล้ว')}else fgSet(h);
+ cpState()}
+function cpBg(){const h=cpHex();if(!h)return;restore();
+ if(tbIs(h)){tbClear();toast('เอาพื้นหลังออกแล้ว')}else tbApply();
+ cpState()}
+$('#tbt').onclick=()=>{$('#cpv').hidden?cpOpen():cpClose()};
+$('#cpX').onclick=cpClose;$('#cpA').onclick=cpFg;$('#cpB').onclick=cpBg;
+$('#cpE').onclick=()=>eyeGo(x=>{$('#tbh').value=x;tbShow(x)});
+document.addEventListener('selectionchange',cpState);
+{const _l=load;load=function(){cpClose();_l.apply(this,arguments)}}
 qDraw();
+
+/* ---------- ดูดสี ---------- */
+/* คอมพิวเตอร์: EyeDropper ของเบราว์เซอร์ดูดได้ทั้งหน้าจอ
+   มือถือ: เบราว์เซอร์ไม่มี EyeDropper จึงใช้หน้าต่างนี้ = เลือกจากสีที่มีในโน้ต หรือดูดจากรูป/สกรีนช็อต */
+let eyeOn=false,eyCb=null,eyPick='';
+function eyeGo(cb){
+ if(window.EyeDropper){if(eyeOn)return;eyeOn=true;new EyeDropper().open().then(r=>{const h=bbHex(r.sRGBHex);if(h)cb(h)}).catch(()=>{}).finally(()=>{eyeOn=false});return}
+ eyCb=cb;eyPick='';$('#eyw').hidden=true;$('#eyi').value='';
+ const set=new Set(),add=c=>{const h=bbHex(c)||rgbHex(c);if(h)set.add(h)};
+ if(!ed.hidden)ed.querySelectorAll('[style]').forEach(x=>{
+  if(x.style.color&&!x.classList.contains('tbx')&&!x.classList.contains('bb'))add(getComputedStyle(x).color);
+  const t=x.style.getPropertyValue('--tb'),b=x.style.getPropertyValue('--bb');if(t)add(t);if(b)add(b)});
+ const box=$('#eyn');box.textContent='';
+ if(!set.size){const e=document.createElement('span');e.className='eyp';e.textContent='โน้ตนี้ยังไม่มีสีที่กำหนดเอง';box.append(e)}
+ set.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='qs';b.style.background=x;b.title=x;b.setAttribute('aria-label','เลือกสี '+x);b.onclick=()=>eyDone(x);box.append(b)});
+ $('#eym').hidden=false}
+function eyClose(){$('#eym').hidden=true;eyCb=null}
+function eyDone(h){const f=eyCb;eyClose();if(f&&h)f(h)}
+$('#eymx').onclick=eyClose;$('#eym').addEventListener('click',e=>{if(e.target===$('#eym'))eyClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#eym').hidden)eyClose()});
+$('#eyf').onclick=()=>$('#eyi').click();
+$('#eyu').onclick=()=>eyDone(eyPick);
+function eyAt(x,y){const cv=$('#eyc'),c=cv.getContext('2d',{willReadFrequently:true});
+ x=Math.max(0,Math.min(cv.width-1,Math.round(x)));y=Math.max(0,Math.min(cv.height-1,Math.round(y)));
+ const x0=Math.max(0,x-2),y0=Math.max(0,y-2),w=Math.min(cv.width-x0,5),h=Math.min(cv.height-y0,5),d=c.getImageData(x0,y0,w,h).data;let r=0,g=0,b=0,n=0;
+ for(let i=0;i<d.length;i+=4){if(d[i+3]){r+=d[i];g+=d[i+1];b+=d[i+2];n++}}
+ if(!n)return;eyPick='#'+[r,g,b].map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join('').toUpperCase();
+ $('#eys').style.background=eyPick;$('#eyh').textContent=eyPick;
+ const rc=cv.getBoundingClientRect(),k=$('#eyk');k.style.left=(x*rc.width/cv.width)+'px';k.style.top=(y*rc.height/cv.height)+'px';k.style.background=eyPick}
+(()=>{const cv=$('#eyc');let d=false;
+ const f=e=>{const rc=cv.getBoundingClientRect();eyAt((e.clientX-rc.left)*cv.width/rc.width,(e.clientY-rc.top)*cv.height/rc.height)};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();d=true;cv.setPointerCapture(e.pointerId);f(e)});
+ cv.addEventListener('pointermove',e=>{if(d){e.preventDefault();f(e)}});
+ ['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,()=>d=false))})();
+$('#eyi').onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{$('#eyw').hidden=false;const cv=$('#eyc'),mw=Math.min(innerWidth-64,400),mh=innerHeight*.42,sc=Math.min(1,mw/img.naturalWidth,mh/img.naturalHeight),w=Math.max(1,Math.round(img.naturalWidth*sc)),h=Math.max(1,Math.round(img.naturalHeight*sc));
+  cv.width=w;cv.height=h;cv.style.width=w+'px';cv.style.height=h+'px';cv.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,w,h);URL.revokeObjectURL(url);eyAt(w/2,h/2)};
+ img.onerror=()=>{URL.revokeObjectURL(url);toast('เปิดรูปนี้ไม่ได้')};img.src=url};
+
 /* วางดาวให้อยู่กึ่งกลางบรรทัดตามฟอนต์จริง */
 function buMetrics(){try{const cs=getComputedStyle(ed),c=document.createElement('canvas').getContext('2d');
  c.font=(cs.fontStyle||'normal')+' '+(cs.fontWeight||400)+' 100px '+cs.fontFamily;
