@@ -166,6 +166,26 @@ body.kbo #toast{bottom:auto;top:calc(var(--vvt,0px) + 64px)}
 /* ปุ่มปรับขนาดข้อความที่เลือก (มือถือเท่านั้น) มินิมอล */
 @media (min-width:860px){#pA #szc{display:none}}
 @media (max-width:859px){body #tpan #pop #szc{min-width:34px;width:34px;height:30px;padding:0;font-size:13px;font-weight:600;border-radius:8px}}
+
+/* ---- บุลเลตดาวสี่แฉก (จัดกึ่งกลางตามฟอนต์จริงด้วย --bty) ---- */
+#ed ul:not(.cl)>li::before,#ed ul:not(.cl) ul:not(.cl)>li::before,#ed ul:not(.cl) ul:not(.cl) ul:not(.cl)>li::before{--bu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1Q13.3 10.7 23 12Q13.3 13.3 12 23Q10.7 13.3 1 12Q10.7 10.7 12 1Z'/%3E%3C/svg%3E");left:.3em;top:var(--bty,.42em);width:.8em;height:.8em;margin:0}
+#ed ul:not(.cl) ul:not(.cl)>li::before{width:.68em;height:.68em;margin:.06em 0 0 .06em}
+#ed ul:not(.cl) ul:not(.cl) ul:not(.cl)>li::before{width:.56em;height:.56em;margin:.12em 0 0 .12em}
+/* ---- แถวสีด่วน / สีล่าสุด / ดูดสี ---- */
+#qcol{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#qrc{display:contents}
+#qcol button{height:38px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--page);font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+#qcol button.on{background:var(--acc);color:var(--page);border-color:var(--acc)}
+#qcol .qh{font-size:12px;color:var(--mute);white-space:nowrap}
+.qs{flex:none;width:28px;height:28px;min-width:0!important;padding:0!important;border-radius:50%!important;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent)!important}
+.qs:active{transform:scale(.9)}
+@media (max-width:859px){body #pA #qcol{display:contents}body #pA #qcol>*{order:9}body #pA #qrc>*{order:9}body #tpan #pop button.qs{width:28px;height:28px;min-width:0;padding:0}}
+#hexpop .rcr{display:flex;flex-wrap:wrap;gap:6px}
+#hexpop .rcr[hidden]{display:none}
+#hexpop .hpe{margin-left:auto;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--accbg);color:var(--acc);display:grid;place-items:center}
+#hexpop .hpe+.hpd{margin-left:0}
+#hexpop .hpe .ic{width:18px;height:18px}
+body.eyeing,body.eyeing #ed{cursor:crosshair}
 </style>
 <meta name="theme-color" content="#F7DF92">
 <meta name="apple-mobile-web-app-title" content="Maqine">
@@ -233,7 +253,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  <div id="tpan"><div id="tph" title="ลากเพื่อย้าย ดับเบิลคลิกเพื่อรีเซ็ต" aria-hidden="true"></div>
   <div class="tools" id="tools"><button data-pop="a" title="ตัวอักษร สี" aria-label="ตัวอักษร สี">Aa</button><button data-pop="c" title="บับเบิล" aria-label="บับเบิลตัวละคร"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg></button><button data-pop="f" title="ค้นหาและแทนที่" aria-label="ค้นหาและแทนที่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button><button data-pop="s" title="คลิปบอร์ดของฉัน" aria-label="คลิปบอร์ดของฉัน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></svg></button><button id="bmk" title="บุ๊คมาร์ค" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button><button id="bV" title="ประวัติการแก้ไข" aria-label="ประวัติการแก้ไข"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button></div>
   <div id="pop" hidden>
-   <div id="pA"><div class="pr"><select id="size" aria-label="ขนาดตัวอักษร"><option value="" selected disabled>ขนาด</option><option value="0.8em">เล็ก</option><option value="1em">ปกติ</option><option value="1.25em">ใหญ่</option><option value="1.6em">ใหญ่มาก</option><option value="2.2em">ใหญ่สุด</option></select><button id="szc" title="ขนาดข้อความที่เลือก กดเพื่อสลับ 6 ระดับ" aria-label="ขนาดข้อความที่เลือก กดเพื่อสลับ 6 ระดับ">Aa</button></div><div id="pal"><input id="fgh" placeholder="#RRGGBB" maxlength="7" aria-label="สีตัวอักษร รหัส Hex" autocomplete="off" spellcheck="false"><button id="fgb">ใส่สี</button><button id="fg0">ล้างสี</button></div><div class="pr"><button data-c="bold" aria-label="ตัวหนา"><b>B</b></button><button data-c="italic" aria-label="ตัวเอียง"><i>I</i></button><button data-c="underline" aria-label="ขีดเส้นใต้"><u>U</u></button><button id="bL" title="รายการ" aria-label="รายการ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.3h11M9 12.3h11M9 18.3h11"/><g fill="currentColor" stroke="none"><path id="hrt" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 6)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 12)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/></g></svg></button><button id="bAl" title="จัดหน้า: เต็มแนว (กดซ้ำเพื่อเปลี่ยน)" aria-label="จัดหน้า เต็มแนว กดซ้ำเพื่อเปลี่ยน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button><button id="tbt" title="กรอบหลังข้อความ" aria-label="กรอบหลังข้อความ" aria-expanded="false"><span class="fa">A</span></button></div><div id="ptb" hidden><input id="tbh" placeholder="#RRGGBB กรอบ" maxlength="7" aria-label="สีกรอบหลังข้อความ รหัส Hex" autocomplete="off" spellcheck="false"><button id="tbb" aria-label="กรอบ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/></svg></button><span id="tbp">ตัวอย่าง</span></div><div id="pH"><button id="bB" title="เส้นคั่น (กดซ้ำเพื่อเปลี่ยนแบบ)" aria-label="แทรกเส้นคั่น กดซ้ำเพื่อเปลี่ยนแบบ">─</button><button data-b="h1" title="หัวข้อใหญ่" aria-label="หัวข้อใหญ่">H1</button><button data-b="h2" title="หัวข้อรอง" aria-label="หัวข้อรอง">H2</button><button data-b="p" title="ข้อความปกติ" aria-label="ข้อความปกติ">Aa</button><button data-b="wh" title="กระซิบ" aria-label="กระซิบ"><span class="wa">aa</span></button></div></div>
+   <div id="pA"><div class="pr"><select id="size" aria-label="ขนาดตัวอักษร"><option value="" selected disabled>ขนาด</option><option value="0.8em">เล็ก</option><option value="1em">ปกติ</option><option value="1.25em">ใหญ่</option><option value="1.6em">ใหญ่มาก</option><option value="2.2em">ใหญ่สุด</option></select><button id="szc" title="ขนาดข้อความที่เลือก กดเพื่อสลับ 6 ระดับ" aria-label="ขนาดข้อความที่เลือก กดเพื่อสลับ 6 ระดับ">Aa</button></div><div id="pal"><input id="fgh" placeholder="#RRGGBB" maxlength="7" aria-label="สีตัวอักษร รหัส Hex" autocomplete="off" spellcheck="false"><button id="fgb">ใส่สี</button><button id="fg0">ล้างสี</button></div><div class="pr"><button data-c="bold" aria-label="ตัวหนา"><b>B</b></button><button data-c="italic" aria-label="ตัวเอียง"><i>I</i></button><button data-c="underline" aria-label="ขีดเส้นใต้"><u>U</u></button><button id="bL" title="รายการ" aria-label="รายการ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.3h11M9 12.3h11M9 18.3h11"/><g fill="currentColor" stroke="none"><path id="hrt" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 6)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 12)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/></g></svg></button><button id="bAl" title="จัดหน้า: เต็มแนว (กดซ้ำเพื่อเปลี่ยน)" aria-label="จัดหน้า เต็มแนว กดซ้ำเพื่อเปลี่ยน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button><button id="tbt" title="กรอบหลังข้อความ" aria-label="กรอบหลังข้อความ" aria-expanded="false"><span class="fa">A</span></button></div><div id="ptb" hidden><input id="tbh" placeholder="#RRGGBB กรอบ" maxlength="7" aria-label="สีกรอบหลังข้อความ รหัส Hex" autocomplete="off" spellcheck="false"><button id="tbb" aria-label="กรอบ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/></svg></button><span id="tbp">ตัวอย่าง</span></div><div id="qcol"><button id="qeye" title="ดูดสี" aria-label="ดูดสี"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4 9-9 3 3-9 9z"/><path d="M14 7l3-3a2 2 0 0 1 3 3l-3 3z"/></svg></button><button id="qtx" class="on" title="สีที่แตะจะใช้กับตัวอักษร">สีอักษร</button><button id="qbx" title="สีที่แตะจะใช้เป็นกรอบหลังข้อความ">สีกรอบ</button><span id="qrc"></span></div><div id="pH"><button id="bB" title="เส้นคั่น (กดซ้ำเพื่อเปลี่ยนแบบ)" aria-label="แทรกเส้นคั่น กดซ้ำเพื่อเปลี่ยนแบบ">─</button><button data-b="h1" title="หัวข้อใหญ่" aria-label="หัวข้อใหญ่">H1</button><button data-b="h2" title="หัวข้อรอง" aria-label="หัวข้อรอง">H2</button><button data-b="p" title="ข้อความปกติ" aria-label="ข้อความปกติ">Aa</button><button data-b="wh" title="กระซิบ" aria-label="กระซิบ"><span class="wa">aa</span></button></div></div>
    <div id="pC" hidden><div class="pr bba"><button id="bgo" title="สร้างบับเบิล" aria-label="สร้างบับเบิล"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M12 7v6M9 10h6"/></svg></button><button id="bcv" title="แปลงย่อหน้านี้เป็นบับเบิล" aria-label="แปลงย่อหน้านี้เป็นบับเบิล">↻</button><button id="bsp" title="สลับคนพูด" aria-label="สลับคนพูด">⇄</button><button id="bfl" title="ย้ายบับเบิลที่แตะอยู่ ซ้าย↔ขวา" aria-label="ย้ายบับเบิลที่แตะอยู่ซ้ายหรือขวา">⇆</button><button id="bun" title="เอาบับเบิลออก" aria-label="เอาบับเบิลออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l9-9 6 6-5 5H7z"/><path d="M13 21h8"/></svg></button><button id="bap" title="ใช้สี/ชื่อกับบับเบิลที่แตะอยู่" aria-label="ใช้สีและชื่อกับบับเบิลที่แตะอยู่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-9 9"/><path d="M11 13l2 2c0 3-2.2 5-5.5 5H4c1.2-1 2-1.8 2-3.2C6 14.6 8.2 13 11 13z"/></svg></button><button id="bnr" title="บรรยายกลางจอ" aria-label="บรรยายกลางจอ">❝</button></div><div class="pr"><button id="bcast" title="ตัวละคร" aria-label="ตัวละคร"></button></div><div class="pr"><input id="bnm" placeholder="ชื่อ (ไม่ใส่ก็ได้)" maxlength="30" aria-label="ชื่อตัวละคร" autocomplete="off"><button id="bsv" title="เก็บตัวละคร" aria-label="เก็บตัวละคร"></button></div><div class="pr"><input id="bhx" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><span id="bpv">ตัวอย่าง</span></div></div>
    <div id="pS" hidden></div>
     <div id="pF" hidden><div class="pr"><input id="fq" placeholder="ค้นหา" aria-label="ค้นหา" autocomplete="off"><input id="fr" placeholder="แทนที่ด้วย" aria-label="แทนที่ด้วย" autocomplete="off"></div><div class="pr"><button id="fP" aria-label="ก่อนหน้า">↑</button><button id="fN" aria-label="ถัดไป">↓</button><button id="fO">แทนที่</button><button id="fA">ทั้งหมด</button><span id="fcnt"></span></div></div>
@@ -533,7 +553,7 @@ function tbApply(){
  const h=bbHex($('#tbh').value);if(!h){$('#tbh').classList.add('bad');toast('ใส่รหัสสีให้ถูกต้อง เช่น #FFE08A');return}
  restore();const sel=getSelection();
  if(!sel.rangeCount||sel.isCollapsed||!ed.contains(sel.anchorNode)){toast('ลากเลือกข้อความที่ต้องการใส่กรอบก่อน');return}
- $('#tbh').value=h;tbShow(h);S.tbc=h;store();
+ $('#tbh').value=h;tbShow(h);S.tbc=h;rcAdd(h);store();
  document.execCommand('hiliteColor',false,'#010203');
  const mk=[...ed.querySelectorAll('span')].filter(x=>x.style.backgroundColor===TBS&&!x.classList.contains('tbx'));
  if(!mk.length){toast('ใส่กรอบไม่สำเร็จ ลองเลือกข้อความใหม่');return}
@@ -621,7 +641,7 @@ function szWrap(){
  s.removeAllRanges();s.addRange(nr);selKeep=nr.cloneRange();range=nr.cloneRange();
  toast('ขนาด: '+lv[0]);changed()}
 $('#szc').onclick=()=>{try{szWrap()}catch(err){console.error(err);toast('ผิดพลาด: '+(err&&err.message||err))}};
-function fgSet(c){if(ed.hidden){toast('เลือกโน้ตก่อน');return}restore();document.execCommand('foreColor',false,c||getComputedStyle(ed).color);changed()}
+function fgSet(c){if(ed.hidden){toast('เลือกโน้ตก่อน');return}restore();document.execCommand('foreColor',false,c||getComputedStyle(ed).color);if(c)rcAdd(c);changed()}
 function fgApply(){const h=bbHex($('#fgh').value);$('#fgh').classList.toggle('bad',!h);if(!h){toast('ใส่รหัสสีให้ถูกต้อง เช่น #2F5D8A');return}$('#fgh').value=h;fgSet(h)}
 $('#fgb').onclick=fgApply;$('#fg0').onclick=()=>fgSet('');
 $('#fgh').oninput=()=>$('#fgh').classList.remove('bad');
@@ -1056,10 +1076,10 @@ function bbPull(){$('#bap').disabled=!bbIs(bbBlk());if(document.activeElement===
 function bbSet(v){bbShow(v);const h=bbHex(v);if(!h)return;S.bbc[bbSide]=h;store()}
 document.querySelectorAll('#pC [data-bs]').forEach(b=>b.onclick=()=>{bbSide=b.dataset.bs;if(chEd){bbShow($('#bhx').value);return}$('#bnm').value=S.bbn[bbSide];bbShow(S.bbc[bbSide])});
 $('#bap').onclick=()=>{const t=bbBlk(),h=bbHex($('#bhx').value);if(!bbIs(t)){toast('แตะในบับเบิลที่ต้องการก่อน');return}if(!h){toast('ใส่รหัสสีให้ถูกต้อง');return}
- bbApply(t,bbSide,h,bbName());S.bbc[bbSide]=h;S.bbn[bbSide]=bbName();store();changed();toast('เปลี่ยนบับเบิลแล้ว')};
+ bbApply(t,bbSide,h,bbName());S.bbc[bbSide]=h;S.bbn[bbSide]=bbName();rcAdd(h);store();changed();toast('เปลี่ยนบับเบิลแล้ว')};
 $('#bhx').oninput=e=>bbSet(e.target.value);
 function bbCreate(conv){if(ed.hidden)return;const h=bbHex($('#bhx').value);if(!h){toast('ใส่รหัสสีให้ถูกต้อง เช่น #2F5D8A');return}
- const nm=bbName();S.bbc[bbSide]=h;S.bbn[bbSide]=nm;store();restore();const t=bbBlk();
+ const nm=bbName();S.bbc[bbSide]=h;S.bbn[bbSide]=nm;rcAdd(h);store();restore();const t=bbBlk();
   if(t&&t.tagName==='P'&&(conv||!t.textContent.trim())){bbApply(t,bbSide,h,nm);if(!conv)bbCaret(t)}
  else{const p=newP();bbApply(p,bbSide,h,nm);if(t)t.after(p);else ed.append(p);bbCaret(p)}
  popv();changed()}
@@ -1368,7 +1388,7 @@ function openPop(inp){
  const cur=bbHex(inp.value);if(cur){[h,s,l]=hsl(cur);l=Math.max(LMIN,Math.min(LMAX,l))}
  try{inp.blur()}catch(_){}
  pop=document.createElement('div');pop.id='hexpop';pop.inp=inp;
- pop.innerHTML='<div class="zw"><canvas width="'+W+'" height="'+H+'"></canvas><div class="mk"></div></div><div class="sbw"><div class="sb"></div><div class="mk"></div></div><div class="rd"><i></i><span></span><button type="button" class="hpd">เสร็จ</button></div>';
+ pop.innerHTML='<div class="zw"><canvas width="'+W+'" height="'+H+'"></canvas><div class="mk"></div></div><div class="sbw"><div class="sb"></div><div class="mk"></div></div><div class="rcr"></div><div class="rd"><i></i><span></span><button type="button" class="hpe" title="ดูดสี" aria-label="ดูดสี"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4 9-9 3 3-9 9z"/><path d="M14 7l3-3a2 2 0 0 1 3 3l-3 3z"/></svg></button><button type="button" class="hpd">เสร็จ</button></div>';
  document.body.append(pop);
  const cv=pop.querySelector('canvas'),ctx=cv.getContext('2d'),mks=pop.querySelectorAll('.mk'),mk1=mks[0],mk2=mks[1],sb=pop.querySelector('.sb'),sw=pop.querySelector('.rd i'),tx=pop.querySelector('.rd span');
  function paint(){
@@ -1386,7 +1406,11 @@ function openPop(inp){
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
  drag(cv,e=>{const r=cv.getBoundingClientRect();h=clamp((e.clientX-r.left)/r.width)*359.9;l=LMAX-(LMAX-LMIN)*clamp((e.clientY-r.top)/r.height);paint();push()});
  drag(sb,e=>{const r=sb.getBoundingClientRect();s=clamp((e.clientX-r.left)/r.width)*100;paint();push()});
- pop.querySelector('.hpd').onclick=closePop;
+ const rcr=pop.querySelector('.rcr');
+ const rcdraw=()=>{rcr.textContent='';(S.rc||[]).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='qs';b.style.background=x;b.title=x;b.setAttribute('aria-label','สี '+x);b.onclick=()=>{[h,s,l]=hsl(x);l=Math.max(LMIN,Math.min(LMAX,l));paint();push()};rcr.append(b)});rcr.hidden=!rcr.children.length};
+ rcdraw();
+ pop.querySelector('.hpe').onclick=()=>eyeGo(x=>{[h,s,l]=hsl(x);l=Math.max(LMIN,Math.min(LMAX,l));if(pop&&pop.isConnected){paint()}push();hexDone(inp);if(pop&&pop.isConnected)rcdraw()});
+ pop.querySelector('.hpd').onclick=()=>{closePop();hexDone(inp)};
  const r=inp.getBoundingClientRect(),ph=pop.offsetHeight,pw=pop.offsetWidth;
  pop.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left+r.width/2-pw/2))+'px';
  let top=r.top-ph-8;if(top<8)top=Math.min(r.bottom+8,innerHeight-ph-8);pop.style.top=Math.max(8,top)+'px';
@@ -1610,6 +1634,63 @@ V.onchange=()=>{S.ttsv=V.value;store();if(playing)restart(ci)};
 btn.hidden=ed.hidden;sync();
 addEventListener('pagehide',()=>ss.cancel());
 })();
+</script>
+
+<script>
+/* ---------- สีล่าสุด / ดูดสี / สีด่วน ---------- */
+function rcAdd(c){const h=bbHex(c);if(!h)return;S.rc=[h,...(S.rc||[]).filter(x=>x!==h)].slice(0,10);store();if(typeof qDraw==='function')qDraw()}
+function rgbHex(c){const m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c||'');return m?'#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join('').toUpperCase():''}
+function noteColorAt(t){let e=t&&t.nodeType===1?t:t&&t.parentElement;if(!e)return'';
+ for(let x=e;x&&x!==ed;x=x.parentElement){if(x.style&&x.style.color&&!x.classList.contains('tbx')&&!x.classList.contains('bb'))return rgbHex(getComputedStyle(x).color)}
+ const bb=e.closest('p.bb');if(bb){const h=bbHex(bb.style.getPropertyValue('--bb'));if(h)return h}
+ const tb=e.closest('.tbx');if(tb){const h=bbHex(tb.style.getPropertyValue('--tb'));if(h)return h}
+ return rgbHex(getComputedStyle(e).color)}
+let eyeOn=false;
+/* เครื่องที่มี EyeDropper (คอมพิวเตอร์) ดูดได้ทั้งหน้าจอ ส่วนมือถือใช้แตะดูดสีจากในโน้ต */
+function eyeGo(cb){
+ if(eyeOn)return;
+ if(window.EyeDropper){eyeOn=true;new EyeDropper().open().then(r=>{const h=bbHex(r.sRGBHex);if(h)cb(h)}).catch(()=>{}).finally(()=>{eyeOn=false});return}
+ if(ed.hidden){toast('เปิดโน้ตก่อน');return}
+ eyeOn=true;document.body.classList.add('eyeing');
+ const keep=range&&range.cloneRange(),EV=['pointerdown','mousedown','touchstart','pointerup','mouseup','touchend','click'];let got=false;
+ const off=()=>{EV.forEach(k=>document.removeEventListener(k,h,true));removeEventListener('keydown',esc,true);document.body.classList.remove('eyeing');eyeOn=false};
+ const esc=e=>{if(e.key==='Escape'){off();toast('ยกเลิกการดูดสี')}};
+ const h=e=>{
+  const inNote=ed.contains(e.target);
+  if(!got){
+   if(e.type!=='pointerdown'&&e.type!=='mousedown'&&e.type!=='touchstart')return;
+   if(!inNote){off();return}
+   got=true;e.preventDefault();e.stopPropagation();
+   const c=noteColorAt(e.target);
+   setTimeout(()=>{off()},500);
+   if(!c){toast('ดูดสีไม่ได้ ลองแตะที่อื่น');return}
+   setTimeout(()=>{if(keep)range=keep;cb(c)},40);return}
+  if(inNote){e.preventDefault();e.stopPropagation()}};
+ EV.forEach(k=>document.addEventListener(k,h,{capture:true,passive:false}));addEventListener('keydown',esc,true);
+ toast('แตะข้อความ บับเบิล หรือกรอบในโน้ตเพื่อดูดสี (แตะนอกโน้ตเพื่อยกเลิก)')}
+function hexDone(inp){if(!inp)return;if(inp.id==='fgh')fgApply();else if(inp.id==='tbh')tbApply()}
+function applyQ(h){if(ed.hidden){toast('เลือกโน้ตก่อน');return}
+ if(S.qt==='b'){$('#tbh').value=h;tbShow(h);tbApply()}else{$('#fgh').value=h;$('#fgh').classList.remove('bad');fgSet(h)}}
+function qDraw(){const box=$('#qrc');if(!box)return;box.textContent='';
+ $('#qtx').classList.toggle('on',S.qt!=='b');$('#qbx').classList.toggle('on',S.qt==='b');
+ const rc=S.rc||[];
+ if(!rc.length){const e=document.createElement('span');e.className='qh';e.textContent='สีที่ใช้ล่าสุดจะอยู่ตรงนี้';box.append(e);return}
+ rc.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='qs';b.style.background=x;b.title=x+' · แตะเพื่อใช้';b.setAttribute('aria-label','ใช้สี '+x);b.onclick=()=>applyQ(x);box.append(b)})}
+$('#qeye').onclick=()=>eyeGo(applyQ);
+$('#qtx').onclick=()=>{S.qt='t';store();qDraw()};
+$('#qbx').onclick=()=>{S.qt='b';store();qDraw()};
+$('#tbt').addEventListener('click',()=>{if(!$('#ptb').hidden){S.qt='b';qDraw()}});
+qDraw();
+/* วางดาวให้อยู่กึ่งกลางบรรทัดตามฟอนต์จริง */
+function buMetrics(){try{const cs=getComputedStyle(ed),c=document.createElement('canvas').getContext('2d');
+ c.font=(cs.fontStyle||'normal')+' '+(cs.fontWeight||400)+' 100px '+cs.fontFamily;
+ const m=c.measureText('กอ');if(m.fontBoundingBoxAscent==null)return;
+ const fa=m.fontBoundingBoxAscent/100,fd=m.fontBoundingBoxDescent/100,ab=m.actualBoundingBoxAscent/100;
+ if(!(fa>0&&fd>0&&ab>0))return;
+ const base=(1.65-(fa+fd))/2+fa,mid=base-ab*.5;
+ ed.style.setProperty('--bty',(mid-.4).toFixed(3)+'em')}catch(e){}}
+if(document.fonts){Promise.resolve(document.fonts.load('400 100px "Noto Serif Thai"','กอ')).catch(()=>{}).then(buMetrics);document.fonts.ready.then(buMetrics)}
+buMetrics();
 </script>
 </body>
 </html>
