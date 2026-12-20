@@ -766,9 +766,15 @@ body #tpan #pop #pC .bhr input{flex:none;width:104px;height:34px}
 .row.n[data-dp="3"]{--bgp:44%}
 .row.n[data-dp="4"]{--bgp:32%}
 .row.n[data-dp="5"]{--bgp:22%}
-#tree .row.n{--bd:color-mix(in srgb,var(--pc) 58%,#000);position:relative;border:0;border-radius:14px;margin:3px 0;padding:3px 12px 3px 8px;box-shadow:none;background:color-mix(in srgb,var(--pc) var(--bgp),#fff)}
+.row.n[data-lv="0"]{--b0:#2A9D90;--b1:#177A6F}
+.row.n[data-lv="1"]{--b0:#3D82D4;--b1:#2562B0}
+.row.n[data-lv="2"]{--b0:#3AA04A;--b1:#25802F}
+.row.n[data-lv="3"]{--b0:#E67A32;--b1:#C45E1A}
+.row.n[data-lv="4"]{--b0:#D9558F;--b1:#B53872}
+.row.n[data-lv="5"]{--b0:#7655D0;--b1:#5A3AB0}
+#tree .row.n{--bd:var(--b0);position:relative;border:0;border-radius:14px;margin:3px 0;padding:3px 12px 3px 8px;box-shadow:none;background:color-mix(in srgb,var(--pc) var(--bgp),#fff)}
 #tree .row.n:hover{background:color-mix(in srgb,var(--pc) min(100%,calc(var(--bgp) + 14%)),#fff)}
-#tree .row.n.on{--bd:color-mix(in srgb,var(--pc) 45%,#000);background:var(--pc);box-shadow:none}
+#tree .row.n.on{--bd:var(--b1);background:var(--pc);box-shadow:none}
 #tree .row.n.d-before{box-shadow:0 -2px 0 var(--acc)}
 #tree .row.n.d-after{box-shadow:0 2px 0 var(--acc)}
 #tree .row.n .rm,#tree .row.n .gr{height:22px}
