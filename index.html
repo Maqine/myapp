@@ -261,7 +261,7 @@ body.focus.warm{--bg:#F4ECD8;--page:#F4ECD8;--ink:#3B3226;--mute:#8A7B66;--line:
 @media (max-width:480px){.top{gap:4px;padding-left:6px;padding-right:6px}.top button{min-width:36px;padding:0 7px}}
 #tph{display:none}
 @media (min-width:860px){#tph{display:block;height:16px;cursor:grab;touch-action:none;position:relative}#tph::after{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}#tph:hover::after{background:var(--mute)}#tph.drag{cursor:grabbing}}
-@media (max-width:859px){.app{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%)}body #tpan{position:static;order:3;flex:none;width:auto;max-height:none;overflow:visible;margin:0 8px 6px;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(20,35,50,.14)}body:not(.kbo) #tpan{margin-bottom:calc(6px + env(safe-area-inset-bottom,0px))}body #tpan .tools{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px}body #tpan .tools button{height:34px;font-size:15px}body #tpan #pop{padding:4px 6px 6px;border-top:1px solid var(--line)}body #pA,body #pC{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}body #pA .pr:not([hidden]),body #pA #pH,body #pC .pr{display:contents}body #tpan #pop button{flex:none;height:34px;min-width:36px;padding:0 9px;font-size:15px;white-space:nowrap}body #tpan #pop select{flex:none;width:118px;height:34px;min-width:0}body #tpan #pop input{flex:none;width:112px;height:34px;min-width:0;padding:4px 8px;font-size:15px}body #tpan #pop input[type=color]{width:40px;padding:0}body #tpan #pop #pF input{flex:1 1 0;width:0;min-width:0}body #tpan #pop #pF .pr{flex-wrap:nowrap}body #size,body #fsv{display:none}body #pA [data-c]{order:1}body #pA #bL{order:2}body #pA #bB{order:3}body #pA #pH [data-b]{order:5}body #pA #fm,body #pA #fp{order:6}body #pA #font{order:8}}
+@media (max-width:859px){.app{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%)}body #tpan{position:static;order:3;flex:none;width:auto;max-height:none;overflow:visible;margin:0 8px 6px;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(20,35,50,.14)}body:not(.kbo) #tpan{margin-bottom:calc(6px + env(safe-area-inset-bottom,0px))}body #tpan .tools{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px}body #tpan .tools button{height:34px;font-size:15px}body #tpan #pop{padding:4px 6px 6px;border-top:1px solid var(--line)}body #pA,body #pC{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}body #pA .pr:not([hidden]),body #pA #pH,body #pC .pr{display:contents}body #tpan #pop button{flex:none;height:34px;min-width:36px;padding:0 9px;font-size:15px;white-space:nowrap}body #tpan #pop select{flex:none;width:118px;height:34px;min-width:0}body #tpan #pop input{flex:none;width:112px;height:34px;min-width:0;padding:4px 8px;font-size:15px}body #tpan #pop input[type=color]{width:40px;padding:0}body #tpan #pop #pF input{flex:1 1 0;width:0;min-width:0}body #tpan #pop #pF .pr{flex-wrap:nowrap}body #size,body #fsv{display:none}}
 #tpan{position:fixed;z-index:12;right:calc(10px + env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 120px);width:min(calc(100vw - 20px),440px);max-height:calc(100vh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;background:var(--side);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 32px rgba(20,35,50,.28)}
 #tpan .tools{display:grid;gap:6px;padding:8px;overflow:visible;border-bottom:0;background:none}
 #tpan .tools button{min-width:0;height:42px;padding:0 4px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
@@ -458,7 +458,7 @@ body #tpan{position:relative;top:auto;right:auto}
 #chm .mb.del{color:var(--danger)}
 #chm .act button.pri{background:var(--acc);color:var(--page);border-color:var(--acc);font-weight:600}
 #chm .pv{align-self:flex-start;padding:6px 18px;border-radius:14px;font-weight:600;font-size:14px;border:1px solid var(--line)}
-@media (max-width:859px){body #pA #tbt{order:2}}
+
 #chv{bottom:auto;min-height:0;max-height:none;flex-direction:row;align-items:center;gap:6px;padding:4px 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;box-shadow:0 4px 14px rgba(20,35,50,.22)}
 #chv::-webkit-scrollbar{display:none}
 #chv .chb{width:auto;flex:none;height:34px;min-width:44px;max-width:70vw;padding:0 14px}
@@ -635,7 +635,7 @@ body.focus #tocr{display:none!important}
 #szi{width:64px;height:38px;padding:0 6px;border:1px solid var(--line);border-radius:8px;background:var(--page);text-align:center;-moz-appearance:textfield}
 #szi::-webkit-outer-spin-button,#szi::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 #pA .pxl{font-size:12px;color:var(--mute);margin-left:-4px}
-@media (max-width:859px){body #tpan #pop #szi{width:58px}body #pA #pH #bSt,body #pA #bTb{order:5}}
+
 /* ---- ตาราง ---- */
 #ed table{--tc:var(--acc);--tt:var(--page);width:calc(100% + 10px);margin:.5em -5px .9em;table-layout:fixed;border-collapse:separate;border-spacing:5px;text-indent:0;text-align:left;line-height:1.5}
 #ed td,#ed th{min-width:0;height:2.5em;padding:.45em .7em .4em;border:2px solid var(--tc);border-radius:.65em;background:color-mix(in srgb,var(--tc) 9%,var(--page));vertical-align:top;overflow-wrap:anywhere;text-indent:0;text-align:left;font-weight:400}
@@ -662,6 +662,41 @@ body.focus #tocr{display:none!important}
 #ed h1::before,#ed h2::before,#ed h3::before{content:"";position:absolute;left:-26px;top:calc(.75em - 11px);width:22px;height:22px;border-radius:6px;cursor:pointer;background:var(--mute);opacity:.5;transition:transform .15s,opacity .15s;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/15px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/15px no-repeat}
 #ed h1:hover::before,#ed h2:hover::before,#ed h3:hover::before{opacity:1}
 body.focus #ed h1::before,body.focus #ed h2::before,body.focus #ed h3::before{display:none}
+
+/* ---- รอบล่าสุด: ย้อนกลับ/ทำซ้ำลอยซ้ายบน · แผง Aa · ตาราง ---- */
+#udo{position:absolute;left:12px;z-index:6;display:flex;gap:4px}
+#udo button{width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--page) 86%,transparent);color:var(--mute);display:grid;place-items:center;opacity:.8;box-shadow:0 1px 4px rgba(20,35,50,.12)}
+#udo button:disabled{opacity:.3}
+#udo button:not(:disabled):active{background:var(--accbg);color:var(--acc)}
+#udo .ic{width:16px;height:16px}
+body.focus #udo,body.focus #szp{display:none!important}
+.szg{display:inline-flex;align-items:baseline;gap:1px;line-height:1}
+.szg i{font:700 12px/1 "Sarabun",system-ui,sans-serif;font-style:normal}
+.szg b{font:700 18px/1 "Sarabun",system-ui,sans-serif}
+#pA #bSt{min-width:52px;font-weight:700}
+#szp{position:fixed;z-index:25;display:flex;align-items:center;gap:4px;padding:6px 8px;background:var(--page);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,35,50,.28)}
+#szp .pxl{font-size:12px;color:var(--mute);margin:0}
+#szi{width:34px;height:26px;padding:0 2px;font-size:14px;border-radius:7px}
+#tq .ti{width:36px;padding:0;display:inline-grid;place-items:center}
+#tq .ti .ic{width:20px;height:20px}
+#tq .hexw>input{width:112px;height:30px;padding:0 4px 0 8px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--ink);font:13px ui-monospace,Menlo,monospace;text-transform:uppercase}
+#tq .hexw>input.bad{border-color:var(--danger)}
+#tq .hexw>button.hexbtn{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:26px;height:26px;min-width:0;padding:0;border:0;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center}
+#tq input[type=number]{width:34px;height:26px;padding:0 2px;font-size:14px;-moz-appearance:textfield}
+#tq input[type=number]::-webkit-outer-spin-button,#tq input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* ---- สารบัญปุ่มวงกลม · ปุ่มเยื้องลอย ---- */
+#tocr{display:none!important}
+#tocb{position:absolute;right:12px;z-index:6;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--page) 90%,transparent);color:var(--acc);display:grid;place-items:center;box-shadow:0 1px 6px rgba(20,35,50,.15)}
+#tocb .ic{width:18px;height:18px}
+#ind{position:absolute;right:12px;z-index:7;display:flex;gap:8px}
+#ind button{width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--page);color:var(--acc);display:grid;place-items:center;box-shadow:0 2px 10px rgba(20,35,50,.25)}
+#ind button:disabled{opacity:.35}
+#ind button:not(:disabled):active{background:var(--accbg)}
+#ind .ic{width:20px;height:20px}
+@media (min-width:860px){#ind{display:none!important}}
+body.focus #tocb,body.focus #ind{display:none!important}
+#ind button,#udo button,#tocb{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
 </style>
 <meta name="theme-color" content="#F7DF92">
 <meta name="apple-mobile-web-app-title" content="Maqine">
@@ -718,7 +753,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
 <div id="bv" hidden><div class="card"><div class="ch"><strong id="bvt">บุ๊คมาร์ค</strong><button id="bvx" aria-label="ปิด">✕</button></div><p id="bvn"></p><div id="bvl"></div></div></div><div id="cf" hidden><div role="alertdialog" aria-modal="true" aria-labelledby="cft"><strong id="cft"></strong><p id="cfm"></p><div class="cfa"><button id="cfn">ยกเลิก</button><button id="cfy">ยืนยัน</button></div></div></div>
 <div id="tv" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="tvh"><div class="ch"><button id="tvback" aria-label="ย้อนกลับ" hidden>‹</button><strong id="tvh"></strong><button id="tvx" aria-label="ปิด">✕</button></div><div id="tvb"></div><div id="tvf"></div></div></div>
 <div id="fb"><button id="fm2" aria-label="ลดขนาดตัวอักษร">A−</button><button id="fp2" aria-label="เพิ่มขนาดตัวอักษร">A+</button><button id="fT" aria-label="โทนถนอมสายตา" title="โทนถนอมสายตา">◐</button><button id="fD" aria-label="เน้นย่อหน้าที่กำลังอ่าน" title="เน้นย่อหน้าที่กำลังอ่าน">◉</button><button id="fW" aria-label="เลื่อนหน้าตามบรรทัดที่พิมพ์" title="เลื่อนหน้าตามบรรทัดที่พิมพ์">⇅</button><button id="fS" aria-label="อ่านออกเสียง" title="อ่านออกเสียง"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button id="fx" aria-label="ออกจากโหมดโฟกัส">✕</button></div>
-<div class="scrim" id="scrim"></div><div id="chm" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="chmt"><div class="ch"><strong id="chmt"></strong><button id="chmx" aria-label="ปิด">✕</button></div><div id="chmb"></div></div></div><div id="toast" hidden></div><div id="eym" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="eyt"><div class="ch"><strong id="eyt">ดูดสี</strong><div class="eyg"><button type="button" id="eyf" title="ดูดสีจากรูปภาพ (สกรีนช็อตก็ได้)" aria-label="ดูดสีจากรูปภาพ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button><button type="button" id="eymx" aria-label="ปิด">✕</button></div></div><p class="eyp">สีที่มีอยู่ในโน้ตนี้ แตะเพื่อเลือก หรือกดปุ่มรูปที่มุมขวาบนเพื่อดูดสีจากรูป</p><div id="eyn"></div><input type="file" id="eyi" accept="image/*" hidden><div id="eyw" hidden><div class="eyx"><canvas id="eyc"></canvas><div class="eyk" id="eyk"></div></div><div id="eyr"><i id="eys"></i><span id="eyh"></span><button type="button" class="big pri" id="eyu">ใช้สีนี้</button></div><p class="eyp">แตะหรือลากบนรูปเพื่อเลือกจุดที่ต้องการ</p></div></div></div>
+<div class="scrim" id="scrim"></div><div id="chm" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="chmt"><div class="ch"><strong id="chmt"></strong><button id="chmx" aria-label="ปิด">✕</button></div><div id="chmb"></div></div></div><div id="szp" hidden><input id="szi" type="number" inputmode="decimal" min="6" max="200" step="1" aria-label="ขนาดตัวอักษร (px)" title="ขนาดตัวอักษร (px) พิมพ์แล้วกด Enter"><span class="pxl">px</span></div><div id="toast" hidden></div><div id="eym" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="eyt"><div class="ch"><strong id="eyt">ดูดสี</strong><div class="eyg"><button type="button" id="eyf" title="ดูดสีจากรูปภาพ (สกรีนช็อตก็ได้)" aria-label="ดูดสีจากรูปภาพ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button><button type="button" id="eymx" aria-label="ปิด">✕</button></div></div><p class="eyp">สีที่มีอยู่ในโน้ตนี้ แตะเพื่อเลือก หรือกดปุ่มรูปที่มุมขวาบนเพื่อดูดสีจากรูป</p><div id="eyn"></div><input type="file" id="eyi" accept="image/*" hidden><div id="eyw" hidden><div class="eyx"><canvas id="eyc"></canvas><div class="eyk" id="eyk"></div></div><div id="eyr"><i id="eys"></i><span id="eyh"></span><button type="button" class="big pri" id="eyu">ใช้สีนี้</button></div><p class="eyp">แตะหรือลากบนรูปเพื่อเลือกจุดที่ต้องการ</p></div></div></div>
 <section class="main">
  <div class="top">
   <button class="menu" id="menu" aria-label="เปิดรายการแฟ้ม">☰</button>
@@ -727,9 +762,9 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  </div>
   <div id="ttsb" hidden><button id="ttP" aria-label="ย่อหน้าก่อนหน้า"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5L9 12l10 7z"/></svg></button><button id="ttG" aria-label="เล่น หยุด"></button><button id="ttN" aria-label="ย่อหน้าถัดไป"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button><span id="ttC"></span><select id="ttR" aria-label="ความเร็ว"><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><select id="ttV" aria-label="เสียง"></select><button id="ttD" aria-label="สอนคำอ่าน" title="สอนคำอ่าน">คำอ่าน</button><button id="ttX" aria-label="ปิดการอ่านออกเสียง">✕</button></div>
  <div id="tpan"><div id="tph" title="ลากเพื่อย้าย ดับเบิลคลิกเพื่อรีเซ็ต" aria-hidden="true"></div>
-  <div class="tools" id="tools"><button id="uU" type="button" title="ย้อนกลับ (Ctrl+Z)" aria-label="ย้อนกลับ" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button id="uR" type="button" title="ทำซ้ำ (Ctrl+Shift+Z)" aria-label="ทำซ้ำ" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button data-pop="a" title="ตัวอักษร สี" aria-label="ตัวอักษร สี">Aa</button><button data-pop="c" title="บับเบิล" aria-label="บับเบิลตัวละคร"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg></button><button data-pop="f" title="ค้นหาและแทนที่" aria-label="ค้นหาและแทนที่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button><button data-pop="s" title="คลิปบอร์ดของฉัน" aria-label="คลิปบอร์ดของฉัน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></svg></button><button id="toc" title="สารบัญโน้ต" aria-label="สารบัญโน้ต" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.01M8 6h12M8 12h.01M12 12h8M8 18h.01M12 18h8"/></svg></button><button id="bmk" title="บุ๊คมาร์ค" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button><button id="bV" title="ประวัติการแก้ไข" aria-label="ประวัติการแก้ไข"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button></div>
+  <div class="tools" id="tools"><button data-pop="a" title="ตัวอักษร สี" aria-label="ตัวอักษร สี">Aa</button><button data-pop="c" title="บับเบิล" aria-label="บับเบิลตัวละคร"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg></button><button data-pop="f" title="ค้นหาและแทนที่" aria-label="ค้นหาและแทนที่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button><button data-pop="s" title="คลิปบอร์ดของฉัน" aria-label="คลิปบอร์ดของฉัน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></svg></button><button id="bmk" title="บุ๊คมาร์ค" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button><button id="bV" title="ประวัติการแก้ไข" aria-label="ประวัติการแก้ไข"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button></div>
   <div id="pop" hidden>
-   <div id="pA"><div class="pr"><input id="szi" type="number" inputmode="decimal" min="6" max="200" step="1" aria-label="ขนาดตัวอักษร (px)" title="ขนาดตัวอักษร (px) พิมพ์แล้วกด Enter"><span class="pxl">px</span></div><div class="pr"><button data-c="bold" aria-label="ตัวหนา"><b>B</b></button><button data-c="italic" aria-label="ตัวเอียง"><i>I</i></button><button data-c="underline" aria-label="ขีดเส้นใต้"><u>U</u></button><button id="bL" title="รายการ" aria-label="รายการ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.3h11M9 12.3h11M9 18.3h11"/><g fill="currentColor" stroke="none"><path id="hrt" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 6)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 12)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/></g></svg></button><button id="bAl" title="จัดหน้า: เต็มแนว (กดซ้ำเพื่อเปลี่ยน)" aria-label="จัดหน้า เต็มแนว กดซ้ำเพื่อเปลี่ยน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button><button id="tbt" title="สีตัวอักษรและพื้นหลังข้อความ" aria-label="สีตัวอักษรและพื้นหลังข้อความ"><span class="fa">A</span></button></div><div id="pH"><button id="bB" title="เส้นคั่น (กดซ้ำเพื่อเปลี่ยนแบบ)" aria-label="แทรกเส้นคั่น กดซ้ำเพื่อเปลี่ยนแบบ">─</button><button id="bSt" data-k="p" title="สไตล์ข้อความ: ปกติ (กดซ้ำเพื่อเปลี่ยน)" aria-label="สไตล์ข้อความ ปกติ กดซ้ำเพื่อเปลี่ยน">Aa</button><button id="bTb" title="แทรกตาราง" aria-label="แทรกตาราง"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16M10 10v9"/></svg></button></div></div>
+   <div id="pA"><div class="pr"><button data-c="bold" aria-label="ตัวหนา"><b>B</b></button><button data-c="italic" aria-label="ตัวเอียง"><i>I</i></button><button data-c="underline" aria-label="ขีดเส้นใต้"><u>U</u></button><button id="bAl" title="จัดหน้า: เต็มแนว (กดซ้ำเพื่อเปลี่ยน)" aria-label="จัดหน้า เต็มแนว กดซ้ำเพื่อเปลี่ยน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button><button id="bL" title="รายการ" aria-label="รายการ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.3h11M9 12.3h11M9 18.3h11"/><g fill="currentColor" stroke="none"><path id="hrt" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 6)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 12)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/></g></svg></button><button id="bB" title="เส้นคั่น (กดซ้ำเพื่อเปลี่ยนแบบ)" aria-label="แทรกเส้นคั่น กดซ้ำเพื่อเปลี่ยนแบบ">─</button><button id="szb" type="button" title="ขนาดตัวอักษร" aria-label="ขนาดตัวอักษร"><span class="szg"><i>A</i><b>A</b></span></button><button id="tbt" title="สีตัวอักษรและพื้นหลังข้อความ" aria-label="สีตัวอักษรและพื้นหลังข้อความ"><span class="fa">A</span></button><button id="bSt" data-k="p" title="สไตล์ข้อความ: ปกติ (กดซ้ำเพื่อเปลี่ยน)" aria-label="สไตล์ข้อความ ปกติ กดซ้ำเพื่อเปลี่ยน">Aa</button><button id="bTb" title="แทรกตาราง" aria-label="แทรกตาราง"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16M10 10v9"/></svg></button></div></div>
    <div id="pC" hidden><div class="pr bba"><button id="bgo" title="สร้างบับเบิล" aria-label="สร้างบับเบิล"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M12 7v6M9 10h6"/></svg></button><button id="bcv" title="แปลงย่อหน้านี้เป็นบับเบิล" aria-label="แปลงย่อหน้านี้เป็นบับเบิล">↻</button><button id="bsp" title="สลับคนพูด" aria-label="สลับคนพูด">⇄</button><button id="bfl" title="ย้ายบับเบิลที่แตะอยู่ ซ้าย↔ขวา" aria-label="ย้ายบับเบิลที่แตะอยู่ซ้ายหรือขวา">⇆</button><button id="bun" title="เอาบับเบิลออก" aria-label="เอาบับเบิลออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l9-9 6 6-5 5H7z"/><path d="M13 21h8"/></svg></button><button id="bap" title="ใช้สี/ชื่อกับบับเบิลที่แตะอยู่" aria-label="ใช้สีและชื่อกับบับเบิลที่แตะอยู่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-9 9"/><path d="M11 13l2 2c0 3-2.2 5-5.5 5H4c1.2-1 2-1.8 2-3.2C6 14.6 8.2 13 11 13z"/></svg></button><button id="bnr" title="บรรยายกลางจอ" aria-label="บรรยายกลางจอ">❝</button></div><div class="pr"><button id="bcast" title="ตัวละคร" aria-label="ตัวละคร"></button></div><div class="pr"><input id="bnm" placeholder="ชื่อ (ไม่ใส่ก็ได้)" maxlength="30" aria-label="ชื่อตัวละคร" autocomplete="off"><button id="bsv" title="เก็บตัวละคร" aria-label="เก็บตัวละคร"></button></div><div class="pr"><input id="bhx" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><span id="bpv">ตัวอย่าง</span></div></div>
    <div id="pS" hidden></div>
     <div id="pF" hidden><div class="pr"><input id="fq" placeholder="ค้นหา" aria-label="ค้นหา" autocomplete="off"><input id="fr" placeholder="แทนที่ด้วย" aria-label="แทนที่ด้วย" autocomplete="off"></div><div class="pr"><button id="fP" aria-label="ก่อนหน้า">↑</button><button id="fN" aria-label="ถัดไป">↓</button><button id="fO">แทนที่</button><button id="fA">ทั้งหมด</button><span id="fcnt"></span></div></div>
@@ -743,6 +778,9 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
   <div id="ed" contenteditable="true" spellcheck="false" hidden></div>
   <div id="nvB" class="nv" hidden></div>
  </div></div>
+ <button id="tocb" type="button" title="สารบัญ: หัวข้อในหน้านี้" aria-label="สารบัญ หัวข้อในหน้านี้" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.01M8 6h12M8 12h.01M12 12h8M8 18h.01M12 18h8"/></svg></button>
+ <div id="ind" hidden><button id="indO" type="button" title="เยื้องออก" aria-label="เยื้องออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 12h9M11 18h9M7 9l-3 3 3 3"/></svg></button><button id="indI" type="button" title="เยื้องเข้า" aria-label="เยื้องเข้า"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 12h9M11 18h9M4 9l3 3-3 3"/></svg></button></div>
+ <div id="udo"><button id="uU" type="button" title="ย้อนกลับ (Ctrl+Z)" aria-label="ย้อนกลับ" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button id="uR" type="button" title="ทำซ้ำ (Ctrl+Shift+Z)" aria-label="ทำซ้ำ" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div>
  <nav id="tocr" aria-label="สารบัญโน้ต" hidden><div class="tks"></div><div class="tp"></div></nav>
 </section>
 </div>
@@ -766,7 +804,7 @@ function setOff(o){const w=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT);le
  if(!a){r.selectNodeContents(ed);r.collapse(false)}else{r.setStart(a[0],a[1]);if(b)r.setEnd(b[0],b[1]);else r.collapse(true)}
  ed.focus({preventScroll:true});const s=getSelection();s.removeAllRanges();s.addRange(r);
  try{const e=r.endContainer.nodeType===1?r.endContainer:r.endContainer.parentElement;e&&e.scrollIntoView({block:'nearest'})}catch(x){}}
-function uSync(){const u=$('#uU'),r=$('#uR');if(!u||!r)return;const st=ed.hidden?null:UD[S.sel];
+function uSync(){const w=$('#udo');if(w)w.hidden=ed.hidden;const u=$('#uU'),r=$('#uR');if(!u||!r)return;const st=ed.hidden?null:UD[S.sel];
  u.disabled=!st||!(ut||st.i>0);r.disabled=!st||ut||st.i>=st.s.length-1}
 function uInit(){const id=S.sel,h=ed.innerHTML,st=UD[id];
  if(!st)UD[id]={s:[{h,o:null}],i:0};
@@ -1048,7 +1086,7 @@ $('#tpan').addEventListener('click',e=>{
  else if(b.id==='bL'){restore();listCycle();changed();tsync()}
   else if(b.id==='bAl'){restore();document.execCommand(AL[AL[alState()].nx].cmd);changed();tsync()}
 });
-$('#pH').addEventListener('click',e=>{
+$('#pA').addEventListener('click',e=>{
  const b=e.target.closest('#bSt');if(!b||ed.hidden)return;restore();
  const k=ST[(ST.indexOf(bkey())+1)%ST.length];document.execCommand('formatBlock',false,k==='wh'?'<p>':'<'+k+'>');
  const s=getSelection();if(s.rangeCount){const r=s.getRangeAt(0);[...ed.children].filter(c=>r.intersectsNode(c)&&/^(P|H1|H2|H3|DIV)$/.test(c.tagName)).forEach(c=>c.classList.toggle('wh',k==='wh'))}
@@ -2168,7 +2206,7 @@ addEventListener('pagehide',()=>ss.cancel());
 /* ---------- แท็บสี: พื้นหลัง / สีอักษร / Hex / ดูดสี / สีล่าสุด ---------- */
 function rcAdd(c){const h=bbHex(c);if(!h)return;S.rc=[h,...(S.rc||[]).filter(x=>x!==h)].slice(0,10);store();qDraw()}
 function rgbHex(c){const m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c||'');return m?'#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join('').toUpperCase():''}
-function hexDone(){}
+function hexDone(i){if(window.tqAfter)window.tqAfter(i)}
 function qDraw(){const box=$('#cpR');if(!box)return;box.textContent='';
  const rc=S.rc||[];
  if(!rc.length){const e=document.createElement('span');e.className='qh';e.textContent='สีที่ใช้ล่าสุดจะอยู่ตรงนี้';box.append(e);return}
@@ -2261,11 +2299,11 @@ buMetrics();
 <script>
 /* ---------- สารบัญโน้ต (ดึงจาก H1/H2 ไม่เก็บข้อมูลเพิ่ม ไม่กระทบการซิงค์) ---------- */
 (()=>{
-const R=$('#tocr'),TK=R.querySelector('.tks'),TP=R.querySelector('.tp'),B=$('#toc'),sc=document.querySelector('.scroll'),MIN=3;
+const R=$('#tocr'),TK=R.querySelector('.tks'),TP=R.querySelector('.tp'),B=$('#tocb'),sc=document.querySelector('.scroll'),MIN=2;
 let hs=[],act=-1,sig='',tm=0,raf=0;
 const ttl=h=>h.textContent.replace(/\s+/g,' ').trim();
-const heads=()=>ed.hidden?[]:[...ed.querySelectorAll(':scope>h1,:scope>h2')].filter(h=>ttl(h));
-function place(){if(!R.hidden)R.style.top=(sc.offsetTop+sc.clientHeight/2)+'px'}
+const heads=()=>ed.hidden?[]:[...ed.querySelectorAll(':scope>h1,:scope>h2,:scope>h3')].filter(h=>ttl(h));
+function place(){B.style.top=(sc.offsetTop+6)+'px';if(!R.hidden)R.style.top=(sc.offsetTop+sc.clientHeight/2)+'px'}
 function go(i){const h=hs[i];if(h)h.scrollIntoView({block:'start',behavior:'smooth'})}
 function track(force){
  if(hs.length<MIN)return;
@@ -2289,7 +2327,7 @@ function open(){
  $('#bvt').textContent='สารบัญ';$('#bvn').textContent='แตะหัวข้อเพื่อไปที่นั่น';
  const box=$('#bvl');box.textContent='';track(true);
  hs.forEach((h,i)=>{const w=document.createElement('div'),g=document.createElement('button'),b=document.createElement('b');
-  w.className='bvi'+(i===act?' cur':'');g.className='go';g.style.paddingLeft=(h.tagName==='H2'?30:12)+'px';b.textContent=ttl(h);g.append(b);
+  w.className='bvi'+(i===act?' cur':'');g.className='go';g.style.paddingLeft=(h.tagName==='H3'?48:h.tagName==='H2'?30:12)+'px';b.textContent=ttl(h);g.append(b);
   g.onclick=()=>{$('#bv').hidden=true;go(i)};w.append(g);box.append(w)});
  $('#bv').hidden=false}
 B.onclick=open;
@@ -2311,18 +2349,23 @@ const emptyCell=c=>!c.textContent.replace(/\u200B/g,'').trim();
 
 /* ===== 1) ช่องพิมพ์ขนาดตัวอักษร ===== */
 const szi=$('#szi');
+const szb=$('#szb'),szp=$('#szp');
+function szpClose(){if(szp.hidden)return;if(document.activeElement===szi)szi.blur();szp.hidden=true;szb.classList.remove('on')}
+function szpOpen(){szShow();szp.hidden=false;szb.classList.add('on');const r=szb.getBoundingClientRect(),w=szp.offsetWidth,hh=szp.offsetHeight;let top=r.top-hh-8;if(top<8)top=r.bottom+8;szp.style.top=top+'px';szp.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';szi.focus();szi.select()}
+szb.onclick=()=>{if(ed.hidden){toast('เลือกโน้ตก่อน');return}szp.hidden?szpOpen():szpClose()};
+document.addEventListener('pointerdown',e=>{if(!szp.hidden&&!szp.contains(e.target)&&!(e.target.closest&&e.target.closest('#szb')))szpClose()},true);
 function szShow(){if(!szi||document.activeElement===szi||ed.hidden)return;
  const s=getSelection();let n=null;
  if(s.rangeCount&&ed.contains(s.anchorNode))n=s.anchorNode;else if(range&&ed.contains(range.startContainer))n=range.startContainer;
  if(n&&n.nodeType===3)n=n.parentElement;if(!n||!ed.contains(n))n=ed;
- const v=parseFloat(getComputedStyle(n).fontSize);if(v)szi.value=String(+v.toFixed(1))}
+ const v=parseFloat(getComputedStyle(n).fontSize);if(v)szi.value=String(Math.round(v))}
 function szApply(){const v=parseFloat(szi.value);if(!(v>0)||ed.hidden){szShow();return}
  const px=Math.max(6,Math.min(200,v)),base=parseFloat(getComputedStyle(ed).fontSize);
  restore();const s=getSelection();
  if(s.rangeCount&&!s.isCollapsed&&ed.contains(s.anchorNode)){const o=pend;pend='xxx-large';try{szStep(()=>px/base)}finally{pend=o}}
  else{pend=(px/base).toFixed(3)+'em';document.execCommand('styleWithCSS',false,true);document.execCommand('fontSize',false,'7');changed()}
  szi.value=String(px);setTimeout(szShow,0)}
-if(szi){szi.addEventListener('change',szApply);szi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();szi.blur()}});
+if(szi){szi.addEventListener('change',szApply);szi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();szi.blur();szpClose()}});
  szi.addEventListener('focus',()=>szi.select());
  document.addEventListener('selectionchange',szShow);ed.addEventListener('input',szShow);
  ['#fm','#fp'].forEach(i=>{const b=$(i);if(b)b.addEventListener('click',()=>setTimeout(szShow,50))});
@@ -2398,16 +2441,21 @@ function tColor(t,h){t.style.setProperty('--tc',h);t.style.setProperty('--tt',tI
 
 /* แถบเครื่องมือตาราง */
 const tq=document.createElement('div');tq.id='tq';tq.hidden=true;tq.setAttribute('role','toolbar');tq.setAttribute('aria-label','เครื่องมือตาราง');
-const SWS=['#2F5D8A','#6B4FB3','#C2547E','#2F8A5B','#D9822B','#5A6672'];
-tq.innerHTML='<button data-t="row">＋ แถว</button><button data-t="col">＋ คอลัมน์</button><button data-t="drow">− แถว</button><button data-t="dcol">− คอลัมน์</button><i class="tsp"></i>'
- +'<button data-t="mr">รวมขวา</button><button data-t="md">รวมล่าง</button><button data-t="ms" hidden>รวมที่เลือก</button><button data-t="sp" hidden>แยกเซลล์</button><button data-t="hd">หัวตาราง</button><i class="tsp"></i>'
- +SWS.map(c=>'<button class="tqs" data-t="sw" data-c="'+c+'" style="background:'+c+'" aria-label="สีตาราง '+c+'"></button>').join('')
- +'<input type="color" id="tqc" aria-label="เลือกสีตารางเอง" title="เลือกสีตาราง"><i class="tsp"></i><input type="number" id="tqs" min="6" max="100" step="1" aria-label="ขนาดตัวอักษรในตาราง px" title="ขนาดตัวอักษรในตาราง"><small>px</small><i class="tsp"></i><button data-t="del">ลบตาราง</button>';
+const TI=d=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>',
+ BR='<rect x="3" y="3" width="18" height="6" rx="2"/>',BC='<rect x="3" y="3" width="6" height="18" rx="2"/>',BX='<rect x="3" y="5" width="18" height="14" rx="3"/>',
+ tb=(t,n,d)=>'<button class="ti" data-t="'+t+'" title="'+n+'" aria-label="'+n+'">'+TI(d)+'</button>';
+tq.innerHTML=tb('row','เพิ่มแถว',BR+'<path d="M12 13v8M8 17h8"/>')+tb('col','เพิ่มคอลัมน์',BC+'<path d="M17 8v8M13 12h8"/>')
+ +tb('drow','ลบแถว',BR+'<path d="M8 17h8"/>')+tb('dcol','ลบคอลัมน์',BC+'<path d="M13 12h8"/>')+'<i class="tsp"></i>'
+ +tb('mr','ผสานไปทางขวา',BX+'<path d="M7 12h10M13.5 8.5L17 12l-3.5 3.5"/>')+tb('md','ผสานลงล่าง',BX+'<path d="M12 8v8M8.5 12.5L12 16l3.5-3.5"/>')
+ +tb('ms','ผสานเซลล์ที่เลือก',BX+'<path d="M6.5 12h4M8.5 10l2 2-2 2M17.5 12h-4M15.5 10l-2 2 2 2"/>')+tb('sp','แยกเซลล์',BX+'<path d="M15 8L9 16"/>')
+ +'<button data-t="hd">หัวตาราง</button><i class="tsp"></i>'
+ +'<input id="tqh" class="hexin" placeholder="#RRGGBB" maxlength="7" aria-label="สีตาราง รหัส Hex" title="สีตาราง (กดปุ่มจานสีด้านขวา)" autocomplete="off" spellcheck="false"><i class="tsp"></i>'
+ +'<input type="number" id="tqs" min="6" max="100" step="1" aria-label="ขนาดตัวอักษรในตาราง px" title="ขนาดตัวอักษรในตาราง"><small>px</small><i class="tsp"></i><button data-t="del">ลบตาราง</button>';
 document.body.appendChild(tq);
 tq.addEventListener('mousedown',e=>{if(!/^(INPUT|SELECT)$/.test(e.target.tagName))e.preventDefault()});
 let tCell=null,tSel=[],tRaf=0,armT=0;
 function tqSync(){cancelAnimationFrame(tRaf);tRaf=requestAnimationFrame(()=>{
- const inTq=tq.contains(document.activeElement);let cell=null;
+ const hp0=document.getElementById('hexpop'),inTq=tq.contains(document.activeElement)||!!(hp0&&hp0.inp&&tq.contains(hp0.inp));let cell=null;
  if(!ed.hidden&&document.activeElement===ed){const s=getSelection();
   if(s.rangeCount&&ed.contains(s.anchorNode)){let n=s.anchorNode;if(n.nodeType===3)n=n.parentElement;cell=n&&n.closest?n.closest('td,th'):null;if(cell&&!ed.contains(cell))cell=null;
    if(cell){const r=s.getRangeAt(0);tSel=r.collapsed?[]:[...cell.closest('table').querySelectorAll('td,th')].filter(c=>r.intersectsNode(c))}}}
@@ -2417,8 +2465,8 @@ function tqSync(){cancelAnimationFrame(tRaf);tRaf=requestAnimationFrame(()=>{
  const q=x=>tq.querySelector('[data-t="'+x+'"]');
  q('ms').hidden=tSel.length<2;q('sp').hidden=!((tCell.rowSpan||1)>1||(tCell.colSpan||1)>1);
  const hd=t.rows[0]&&t.rows[0].cells[0]&&t.rows[0].cells[0].tagName==='TH';q('hd').classList.toggle('on',!!hd);
- const cc=$('#tqc'),tc=getComputedStyle(t).getPropertyValue('--tc').trim();if(/^#[0-9a-f]{6}$/i.test(tc)&&document.activeElement!==cc)cc.value=tc.toLowerCase();
- const si=$('#tqs');if(document.activeElement!==si){const v=parseFloat(getComputedStyle(tCell).fontSize);if(v)si.value=String(+v.toFixed(1))}
+ const hq=$('#tqh'),tc=getComputedStyle(t).getPropertyValue('--tc').trim();if(/^#[0-9a-f]{6}$/i.test(tc)&&document.activeElement!==hq&&!(hp0&&hp0.inp===hq))hq.value=tc.toUpperCase();
+ const si=$('#tqs');if(document.activeElement!==si){const v=parseFloat(getComputedStyle(tCell).fontSize);if(v)si.value=String(Math.round(v))}
  const rc=t.getBoundingClientRect(),sc=document.querySelector('.scroll').getBoundingClientRect(),h=tq.offsetHeight;
  let top=rc.top-h-6;if(top<sc.top+4)top=sc.top+4;if(top>sc.bottom-h-4)top=sc.bottom-h-4;
  tq.style.top=top+'px';tq.style.left=Math.max(sc.left+8,Math.min(rc.left,sc.right-tq.offsetWidth-8))+'px'})}
@@ -2431,14 +2479,14 @@ tq.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!tCell
  else if(k==='drow')nc=tDelRow(tCell);else if(k==='dcol')nc=tDelCol(tCell);
  else if(k==='mr')nc=tMergeDir(tCell,'r');else if(k==='md')nc=tMergeDir(tCell,'d');
  else if(k==='ms')nc=tMerge(tSel);else if(k==='sp')nc=tSplit(tCell);else if(k==='hd')nc=tHead(tCell);
- else if(k==='sw'){tColor(t,b.dataset.c);$('#tqc').value=b.dataset.c.toLowerCase();changed();tqSync();return}
  else if(k==='del'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='แตะอีกครั้งเพื่อลบ';clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('arm');b.textContent='ลบตาราง'},2500);return}
   clearTimeout(armT);b.classList.remove('arm');b.textContent='ลบตาราง';nc=tDel(tCell);tCell=null;changed();tqSync();return}
  if(nc===0){tqSync();return}
  if(nc&&nc.isConnected){tCell=nc;caretIn(nc,!emptyCell(nc))}else tCell=null;
  tSel=[];changed();tqSync()});
-$('#tqc').addEventListener('input',e=>{if(tCell&&tCell.isConnected)tColor(tCell.closest('table'),e.target.value.toUpperCase())});
-$('#tqc').addEventListener('change',()=>{changed();tqSync()});
+$('#tqh').addEventListener('input',e=>{const h=bbHex(e.target.value);e.target.classList.toggle('bad',!h&&!!e.target.value.trim());if(h&&tCell&&tCell.isConnected)tColor(tCell.closest('table'),h)});
+$('#tqh').addEventListener('change',e=>{const h=bbHex(e.target.value);if(h){e.target.value=h;rcAdd(h);changed()}tqSync()});
+window.tqAfter=i=>{if(!i||i.id!=='tqh')return;const h=bbHex(i.value);if(h){rcAdd(h);changed()}if(tCell&&tCell.isConnected)caretIn(tCell,!emptyCell(tCell));tqSync()};
 $('#tqs').addEventListener('change',e=>{if(!tCell||!tCell.isConnected)return;const v=Math.max(6,Math.min(100,parseFloat(e.target.value)||0));if(!v)return;
  tCell.closest('table').style.fontSize=(v/parseFloat(getComputedStyle(ed).fontSize)).toFixed(3)+'em';changed();tqSync()});
 $('#tqs').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
@@ -2533,6 +2581,38 @@ function foldGen(){
 ed.addEventListener('click',e=>{const h=e.target;if(lvl(h)&&h.parentNode===ed&&e.clientX<h.getBoundingClientRect().left){folded.has(h)?folded.delete(h):folded.add(h);foldGen()}});
 new MutationObserver(()=>{tEnsure();foldGen();tbHeal();tqSync()}).observe(ed,{childList:true});
 document.addEventListener('selectionchange',()=>{if(folded.size)foldGen()});
+})();
+</script>
+<script>
+(()=>{const u=$('#udo'),sc=document.querySelector('.scroll');
+ const place=()=>{u.style.top=(sc.offsetTop+6)+'px'};place();
+ if(window.ResizeObserver)new ResizeObserver(place).observe(sc);
+ addEventListener('resize',place);
+ u.addEventListener('mousedown',e=>e.preventDefault());})();
+</script>
+<script>
+/* ---------- เยื้องรายการ: ปุ่มลอย (มือถือ) + Tab / Shift+Tab ---------- */
+(()=>{const box=$('#ind'),bi=$('#indI'),bo=$('#indO'),sc=document.querySelector('.scroll');
+ function liOf(){const s=getSelection();if(ed.hidden||!s.rangeCount||!ed.contains(s.anchorNode))return null;let n=s.anchorNode;if(n.nodeType===3)n=n.parentElement;const li=n&&n.closest&&n.closest('li');return li&&ed.contains(li)?li:null}
+ const lst=n=>[...n.children].reverse().find(c=>/^(UL|OL)$/.test(c.nodeName));
+ const mk=ul=>{const s=document.createElement(ul.nodeName.toLowerCase());if(ul.classList.contains('cl'))s.className='cl';return s};
+ const canIn=li=>{const p=li.previousElementSibling;return !!(p&&p.nodeName==='LI')};
+ const canOut=li=>{const p=li.parentElement&&li.parentElement.parentElement;return !!(p&&p.nodeName==='LI')};
+ function doIn(li){if(!canIn(li))return false;const prev=li.previousElementSibling,ul=li.parentElement;let sub=lst(prev);if(!sub){sub=mk(ul);prev.appendChild(sub)}li.removeAttribute('data-o');sub.appendChild(li);return true}
+ function doOut(li){if(!canOut(li))return false;const ul=li.parentElement,par=ul.parentElement,rest=[];for(let n=li.nextElementSibling;n;n=n.nextElementSibling)rest.push(n);
+  if(rest.length){let sub=lst(li);if(!sub){sub=mk(ul);li.appendChild(sub)}rest.forEach(n=>sub.appendChild(n))}
+  li.removeAttribute('data-o');par.after(li);if(!ul.children.length)ul.remove();return true}
+ function place(){box.style.top=Math.max(sc.offsetTop+50,sc.offsetTop+sc.clientHeight-box.offsetHeight-12)+'px'}
+ function upd(){const li=liOf();box.hidden=!li;if(!li)return;bi.disabled=!canIn(li);bo.disabled=!canOut(li);place()}
+ function act(d){const li=liOf();if(!li)return;const off=selOff();if(!(d>0?doIn(li):doOut(li))){upd();return}
+  if(off)try{setOff(off)}catch(e){}changed();tsync();upd()}
+ bi.onclick=()=>act(1);bo.onclick=()=>act(-1);
+ box.addEventListener('mousedown',e=>e.preventDefault());
+ document.addEventListener('selectionchange',upd);ed.addEventListener('input',upd);
+ if(window.ResizeObserver)new ResizeObserver(upd).observe(sc);addEventListener('resize',upd);
+ if(window.visualViewport)visualViewport.addEventListener('resize',upd);
+ ed.addEventListener('keydown',e=>{if(e.key!=='Tab'||e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+  const li=liOf();if(!li)return;e.preventDefault();act(e.shiftKey?-1:1)});
 })();
 </script>
 </body>
