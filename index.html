@@ -538,10 +538,11 @@ body.kbo #toast{bottom:auto;top:calc(var(--vvt,0px) + 64px)}
 .flt input{padding:7px 10px;font-size:14px}
 @media (min-width:860px){.side{width:268px}}
 /* ปุ่มปรับขนาดข้อความที่เลือก (มือถือเท่านั้น) มินิมอล */
-/* ---- บุลเลตดาวสี่แฉก (จัดกึ่งกลางตามฟอนต์จริงด้วย --bty) ---- */
-#ed ul:not(.cl)>li::before,#ed ul:not(.cl) ul:not(.cl)>li::before,#ed ul:not(.cl) ul:not(.cl) ul:not(.cl)>li::before{--bu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1Q13.3 10.7 23 12Q13.3 13.3 12 23Q10.7 13.3 1 12Q10.7 10.7 12 1Z'/%3E%3C/svg%3E");left:.3em;top:var(--bty,.42em);width:.8em;height:.8em;margin:0}
-#ed ul:not(.cl) ul:not(.cl)>li::before{width:.68em;height:.68em;margin:.06em 0 0 .06em}
-#ed ul:not(.cl) ul:not(.cl) ul:not(.cl)>li::before{width:.56em;height:.56em;margin:.12em 0 0 .12em}
+/* ---- บุลเลต: ดาวสี่แฉก 3 แบบ ขนาดเท่ากันทุกชั้น (ทึบ / มีรูกลาง / โปร่งเฉพาะเส้น) ---- */
+#ed ul:not(.cl)>li::before,#ed ul:not(.cl) ul:not(.cl)>li::before,#ed ul:not(.cl) ul:not(.cl) ul:not(.cl)>li::before{left:.3em;top:var(--bty,.42em);width:.8em;height:.8em;margin:0;background:var(--acc)}
+#ed ul:not(.cl)>li::before{--bu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1Q13.3 10.7 23 12Q13.3 13.3 12 23Q10.7 13.3 1 12Q10.7 10.7 12 1Z'/%3E%3C/svg%3E")}
+#ed ul:not(.cl) ul:not(.cl)>li::before{--bu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1Q13.3 10.7 23 12Q13.3 13.3 12 23Q10.7 13.3 1 12Q10.7 10.7 12 1Z M12 9.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 1 0 0-5.4Z'/%3E%3C/svg%3E")}
+#ed ul:not(.cl) ul:not(.cl) ul:not(.cl)>li::before{--bu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='translate(12 12) scale(.88) translate(-12 -12)' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round' d='M12 1Q13.3 10.7 23 12Q13.3 13.3 12 23Q10.7 13.3 1 12Q10.7 10.7 12 1Z'/%3E%3C/svg%3E")}
 /* ---- แถวสีด่วน / สีล่าสุด / ดูดสี ---- */
 .qs{flex:none;width:28px;height:28px;min-width:0!important;padding:0!important;border-radius:50%!important;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent)!important}
 .qs:active{transform:scale(.9)}
@@ -690,44 +691,64 @@ body.focus #tocb,body.focus #ind{display:none!important}
 ::placeholder{color:var(--faint);opacity:1}
 @media (hover:hover){.tools button.on:hover,.top button.on:hover,#addN:hover,#login button:hover,#hres:hover,#fb button.on:hover,#xgo:hover,#pC button.on:hover,#cf #cfy:hover,.tvg2.on:hover,#chm .act button.pri:hover,#hexpop .hpd:hover,#ttsb #ttG:hover,#eym .big.pri:hover,#pA .pr button.on:hover,#pC .bba button.on:hover,#tq button.on:hover{background:var(--acch);border-color:var(--acch)}}
 button:disabled,.sh button:disabled,.acts button:disabled,.tools button:disabled,#udo button:disabled,#ind button:disabled{background:var(--dis)!important;color:var(--faint)!important;border-color:var(--line)!important;opacity:1!important}
-/* ---- รายการแฟ้ม/โน้ต แบบเรียบ ---- */
-#tree .fold{--fk:var(--acc);margin:8px 0 2px;border-radius:12px;background:none}
-#tree .fcol{--fk:var(--fc)}
+/* ---- รายการแฟ้ม/ตอน: ทุกตอนมีพื้นหลังและกรอบมนของตัวเอง แยกกันชัดเวลาเรียงยาว ---- */
+#tree .fold{margin:8px 0 2px}
 #tree .fbody .fold{margin:6px 0 2px}
-#tree .row.f,#tree .row.n{--ink:var(--ink0);--mute:var(--ink0);color:var(--ink0)}
-#tree .row.f{background:color-mix(in srgb,var(--fk) 16%,var(--page));box-shadow:inset 4px 0 0 var(--fk);border:1px solid transparent;border-radius:12px;padding:8px 10px 8px 14px;font-size:15px;font-weight:700}
-#tree .row.f:hover{background:color-mix(in srgb,var(--fk) 26%,var(--page))}
-#tree .row.f.on{background:color-mix(in srgb,var(--fk) 30%,var(--page));border-color:var(--fk)}
-#tree .row.f .gl{background:var(--page);color:var(--ink0);border:1px solid var(--line);border-radius:999px;min-width:26px;text-align:center}
-#tree .fbody{background:none;border-radius:0;margin-left:8px;padding:2px 0 2px 8px;border-left:2px solid color-mix(in srgb,var(--fk) 45%,transparent)}
-#tree .row.n{background:none;border:1px solid transparent;border-radius:10px;margin:2px 0;padding:6px 10px;box-shadow:none;font-weight:400}
-#tree .row.n:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
-#tree .row.n.on{background:var(--accbg);border-color:var(--acc);font-weight:700}
-#tree .row.n .gl{border-color:currentColor;opacity:.65;background:linear-gradient(currentColor,currentColor) 2px 3px/4px 1.5px no-repeat,linear-gradient(currentColor,currentColor) 2px 6.5px/4px 1.5px no-repeat}
-#tree .row.n.on .gl{opacity:1}
-#tree .row small{color:var(--ink0);opacity:.7}
-#tree .row .rm:hover{background:var(--page);color:var(--ink0)}
-#tree .sbody{margin:0 0 2px 14px;padding-left:6px;border-left:2px solid color-mix(in srgb,var(--acc) 30%,transparent)}
+#tree .fbody{margin-left:6px;padding:3px 0 3px 8px;border-left:2px solid color-mix(in srgb,var(--fc) 70%,transparent)}
+#tree .row.n{margin:5px 0;padding:7px 12px 7px 8px;border-width:1.5px;font-weight:500;box-shadow:0 1px 0 color-mix(in srgb,var(--pc) 75%,transparent)}
+#tree .row.n.on{font-weight:700}
+#tree .row small{opacity:.75}
+#tree .sbody{margin:0 0 3px 14px;padding-left:6px;border-left:2px dashed color-mix(in srgb,var(--pc,#888) 60%,transparent)}
 /* ---- สารบัญหัวข้อ ---- */
 #tocb{width:42px;height:42px;background:var(--acc);color:var(--onacc);border-color:var(--acc);box-shadow:0 2px 10px rgba(20,35,50,.28)}
 #tocb:active{transform:scale(.94)}
-#bvl.toc{gap:4px;padding:2px}
-.toc .bvi{position:relative}
-.toc .bvi.l2{margin-left:16px}
-.toc .bvi.l3{margin-left:32px}
-.toc .bvi.l2::before,.toc .bvi.l3::before{content:"";position:absolute;left:-9px;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--line)}
-.toc .bvi .go{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border-radius:12px;transition:background .12s,transform .08s}
+#bvl.toc{gap:2px;padding:2px 0}
+.toc .bvi{position:relative;gap:2px;align-items:stretch}
+.toc .bvi.l2{margin-left:20px}
+.toc .bvi.l3{margin-left:40px}
+.toc .fd{flex:none;width:30px;border:0;border-radius:10px;background:none;color:var(--mute);display:grid;place-items:center}
+.toc .fd:hover{background:var(--accbg)}
+.toc .fd i{display:block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
+.toc .bvi.shut .fd i{transform:rotate(-45deg);margin-top:0}
+.toc .fd.nn{visibility:hidden;pointer-events:none}
+.toc .bvi .go{display:flex;align-items:center;gap:10px;min-height:42px;padding:7px 10px;border:0;border-radius:12px;background:none;transition:background .12s,transform .08s}
 .toc .bvi .go:active{transform:scale(.98)}
 .toc .bvi .go:hover{background:var(--accbg)}
-.toc .bvi .go b{flex:1;min-width:0}
-.toc .l1 .go b{font-size:17px;font-weight:700;color:var(--ink)}
-.toc .l2 .go b{font-size:15px;font-weight:600;color:var(--ink)}
+.toc .go .mk{flex:none;width:12px;display:grid;place-items:center}
+.toc .go .mk::before{content:"";display:block;border-radius:50%}
+.toc .l1 .mk::before{width:10px;height:10px;background:var(--acc)}
+.toc .l2 .mk::before{width:8px;height:8px;border:2px solid var(--acc)}
+.toc .l3 .mk::before{width:5px;height:5px;background:var(--mute);opacity:.75}
+.toc .bvi .go b{flex:1;min-width:0;display:block;white-space:normal;overflow:visible;line-height:1.35}
+.toc .l1 .go b{font-size:18px;font-weight:700;color:var(--head)}
+.toc .l2 .go b{font-size:15.5px;font-weight:600;color:var(--ink)}
 .toc .l3 .go b{font-size:14px;font-weight:400;color:var(--mute)}
-.toc .tg{flex:none;width:32px;padding:5px 0;border-radius:8px;text-align:center;font:700 12px/1 system-ui,sans-serif;letter-spacing:.02em}
-.toc .l1 .tg{background:var(--acc);color:var(--onacc)}
-.toc .l2 .tg{background:var(--accbg);color:var(--ink);border:1px solid var(--acc)}
-.toc .l3 .tg{background:none;color:var(--mute);border:1px dashed var(--mute)}
-.toc .bvi.cur .go{background:var(--accbg);border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.toc .go .cnt{flex:none;font-size:12px;color:var(--mute);padding:1px 8px;border-radius:999px;background:var(--side);border:1px solid var(--line)}
+.toc .bvi.cur .go{background:var(--accbg);box-shadow:inset 3px 0 0 var(--acc)}
+/* ---- แผงบับเบิล: ปุ่มมีป้ายชื่อ จัดเป็นตาราง (ทับกฎแถบเลื่อนแถวเดียวของมือถือ/เดสก์ท็อป) ---- */
+body #tpan #pop #pC{display:grid;gap:8px;padding:2px 0;overflow:visible;align-items:stretch}
+body #tpan #pop #pC[hidden]{display:none}
+body #tpan #pop #pC .bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+body #tpan #pop #pC .bgrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px;min-width:0;width:auto;padding:4px 2px;border:1px solid var(--line);border-radius:12px;background:var(--page);color:var(--ink);font-size:12px;font-weight:600;line-height:1.1;white-space:nowrap}
+body #tpan #pop #pC .bgrid button .ic{width:22px;height:22px}
+body #tpan #pop #pC .bgrid button .qm{font:700 26px/18px "Noto Serif Thai",Georgia,serif;height:22px;display:block}
+body #tpan #pop #pC .bgrid #bgo{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+body #tpan #pop #pC .bgrid button:active{background:var(--accbg);color:var(--ink)}
+body #tpan #pop #pC .bhr{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px;width:100%}
+body #tpan #pop #pC .bhr input{width:136px;height:40px}
+#bpv{flex:none;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;font:700 16px/1 "Sarabun",system-ui,sans-serif;border:2.5px solid var(--line)}
+body #tpan #pop #pC .bhint{margin:0;font-size:12px;line-height:1.4;color:var(--mute);white-space:normal}
+/* ตัวอย่างตัวละคร: บับเบิลเล็ก สัดส่วน 2:1 ตัวอักษรเล็ก */
+.chb{aspect-ratio:2/1;height:auto!important;border-width:2px;border-style:solid;border-radius:14px!important;padding:2px 8px!important;font-size:11px!important;font-weight:600;line-height:1.2;text-align:center}
+.chb.sl{border-bottom-left-radius:4px!important}
+.chb.sr{border-bottom-right-radius:4px!important}
+.chb .t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#chv .chb{width:80px!important;min-width:0!important;max-width:none!important;flex:none}
+#chm .chg .chb{width:100%}
+#chm .chg{grid-template-columns:repeat(3,minmax(0,1fr))}
+#chm .pv{border-width:2px}
+#chm .act button.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+#chm .act button.on{background:var(--accbg);border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc);font-weight:700}
 </style>
 <meta name="theme-color" content="#F7DF92">
 <meta name="apple-mobile-web-app-title" content="Maqine">
@@ -795,7 +816,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
   <div class="tools" id="tools"><button data-pop="a" title="ตัวอักษร สี" aria-label="ตัวอักษร สี">Aa</button><button data-pop="c" title="บับเบิล" aria-label="บับเบิลตัวละคร"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg></button><button data-pop="f" title="ค้นหาและแทนที่" aria-label="ค้นหาและแทนที่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button><button data-pop="s" title="คลิปบอร์ดของฉัน" aria-label="คลิปบอร์ดของฉัน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></svg></button><button id="bmk" title="บุ๊คมาร์ค" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button><button id="bV" title="ประวัติการแก้ไข" aria-label="ประวัติการแก้ไข"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></button></div>
   <div id="pop" hidden>
    <div id="pA"><div class="pr"><button data-c="bold" aria-label="ตัวหนา"><b>B</b></button><button data-c="italic" aria-label="ตัวเอียง"><i>I</i></button><button data-c="underline" aria-label="ขีดเส้นใต้"><u>U</u></button><button id="bAl" title="จัดหน้า: เต็มแนว (กดซ้ำเพื่อเปลี่ยน)" aria-label="จัดหน้า เต็มแนว กดซ้ำเพื่อเปลี่ยน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button><button id="bL" title="รายการ" aria-label="รายการ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.3h11M9 12.3h11M9 18.3h11"/><g fill="currentColor" stroke="none"><path id="hrt" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 6)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/><path transform="translate(0 12)" d="M4.5 8.2S2.6 7 2.6 5.5a1.2 1.2 0 0 1 1.9-.9 1.2 1.2 0 0 1 1.9.9C6.4 7 4.5 8.2 4.5 8.2z"/></g></svg></button><button id="bB" title="เส้นคั่น (กดซ้ำเพื่อเปลี่ยนแบบ)" aria-label="แทรกเส้นคั่น กดซ้ำเพื่อเปลี่ยนแบบ">─</button><button id="szb" type="button" title="ขนาดตัวอักษร" aria-label="ขนาดตัวอักษร"><span class="szg"><i>A</i><b>A</b></span></button><button id="tbt" title="สีตัวอักษรและพื้นหลังข้อความ" aria-label="สีตัวอักษรและพื้นหลังข้อความ"><span class="fa">A</span></button><button id="bSt" data-k="p" title="สไตล์ข้อความ: ปกติ (กดซ้ำเพื่อเปลี่ยน)" aria-label="สไตล์ข้อความ ปกติ กดซ้ำเพื่อเปลี่ยน">Aa</button><button id="bTb" title="แทรกตาราง" aria-label="แทรกตาราง"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16M10 10v9"/></svg></button></div></div>
-   <div id="pC" hidden><div class="pr bba"><button id="bgo" title="สร้างบับเบิล" aria-label="สร้างบับเบิล"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M12 7v6M9 10h6"/></svg></button><button id="bcv" title="แปลงย่อหน้านี้เป็นบับเบิล" aria-label="แปลงย่อหน้านี้เป็นบับเบิล">↻</button><button id="bsp" title="สลับคนพูด" aria-label="สลับคนพูด">⇄</button><button id="bfl" title="ย้ายบับเบิลที่แตะอยู่ ซ้าย↔ขวา" aria-label="ย้ายบับเบิลที่แตะอยู่ซ้ายหรือขวา">⇆</button><button id="bun" title="เอาบับเบิลออก" aria-label="เอาบับเบิลออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l9-9 6 6-5 5H7z"/><path d="M13 21h8"/></svg></button><button id="bap" title="ใช้สี/ชื่อกับบับเบิลที่แตะอยู่" aria-label="ใช้สีและชื่อกับบับเบิลที่แตะอยู่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-9 9"/><path d="M11 13l2 2c0 3-2.2 5-5.5 5H4c1.2-1 2-1.8 2-3.2C6 14.6 8.2 13 11 13z"/></svg></button><button id="bnr" title="บรรยายกลางจอ" aria-label="บรรยายกลางจอ">❝</button></div><div class="pr"><button id="bcast" title="ตัวละคร" aria-label="ตัวละคร"></button></div><div class="pr"><input id="bnm" placeholder="ชื่อ (ไม่ใส่ก็ได้)" maxlength="30" aria-label="ชื่อตัวละคร" autocomplete="off"><button id="bsv" title="เก็บตัวละคร" aria-label="เก็บตัวละคร"></button></div><div class="pr"><input id="bhx" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><span id="bpv">ตัวอย่าง</span></div></div>
+   <div id="pC" hidden><div class="bgrid"><button id="bgo" type="button" title="เพิ่มบับเบิลใหม่" aria-label="เพิ่มบับเบิล"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M12 7v6M9 10h6"/></svg><span>เพิ่ม</span></button><button id="bfl" type="button" title="สลับฝั่งซ้าย/ขวาของบับเบิลที่แตะอยู่" aria-label="สลับฝั่งซ้ายขวา"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span>สลับฝั่ง</span></button><button id="bsp" type="button" title="เปลี่ยนตัวละครของบับเบิลที่แตะอยู่ทันที (วนตามรายชื่อในตอนนี้)" aria-label="เปลี่ยนตัวละครทันที"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4M6 3v4h4M4 13a8 8 0 0 0 14 4M18 21v-4h-4"/></svg><span>เปลี่ยนคน</span></button><button id="bun" type="button" title="เอารูปแบบบับเบิลออก" aria-label="ลบรูปแบบบับเบิล"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l9-9 6 6-5 5H7z"/><path d="M13 21h8"/></svg><span>ลบรูปแบบ</span></button><button id="bnr" type="button" title="เพิ่มข้อความบรรยายกลางจอ" aria-label="เพิ่มบรรยาย"><span class="qm" aria-hidden="true">“</span><span>บรรยาย</span></button><button id="bcast" type="button" title="ตัวละคร (กดค้างเพื่อจัดการ)" aria-label="ตัวละคร กดค้างเพื่อจัดการ"></button><button id="bap" type="button" title="ทาสีที่เลือกใส่บับเบิลที่แตะอยู่" aria-label="ทาสีบับเบิล"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-9 9"/><path d="M11 13l2 2c0 3-2.2 5-5.5 5H4c1.2-1 2-1.8 2-3.2C6 14.6 8.2 13 11 13z"/></svg><span>ทาสี</span></button></div><div class="pr bhr"><input id="bhx" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><span id="bpv" aria-hidden="true">Aa</span></div><input id="bnm" type="text" hidden maxlength="30" aria-hidden="true" tabindex="-1"><p class="bhint">กดค้างที่ปุ่ม “ตัวละคร” เพื่อเพิ่ม แก้ไข ลบ หรือเลือกว่าใครอยู่ในตอนนี้</p></div>
    <div id="pS" hidden></div>
     <div id="pF" hidden><div class="pr"><input id="fq" placeholder="ค้นหา" aria-label="ค้นหา" autocomplete="off"><input id="fr" placeholder="แทนที่ด้วย" aria-label="แทนที่ด้วย" autocomplete="off"></div><div class="pr"><button id="fP" aria-label="ก่อนหน้า">↑</button><button id="fN" aria-label="ถัดไป">↓</button><button id="fO">แทนที่</button><button id="fA">ทั้งหมด</button><span id="fcnt"></span></div></div>
   </div>
@@ -1639,14 +1660,14 @@ function bbPull(){$('#bap').disabled=!bbIs(bbBlk());if(document.activeElement===
 function bbSet(v){bbShow(v);const h=bbHex(v);if(!h)return;S.bbc[bbSide]=h;store()}
 document.querySelectorAll('#pC [data-bs]').forEach(b=>b.onclick=()=>{bbSide=b.dataset.bs;if(chEd){bbShow($('#bhx').value);return}$('#bnm').value=S.bbn[bbSide];bbShow(S.bbc[bbSide])});
 $('#bap').onclick=()=>{const t=bbBlk(),h=bbHex($('#bhx').value);if(!bbIs(t)){toast('แตะในบับเบิลที่ต้องการก่อน');return}if(!h){toast('ใส่รหัสสีให้ถูกต้อง');return}
- bbApply(t,bbSide,h,bbName());S.bbc[bbSide]=h;S.bbn[bbSide]=bbName();rcAdd(h);store();changed();toast('เปลี่ยนบับเบิลแล้ว')};
+ bbApply(t,t.classList.contains('r')?'r':'l',h,t.getAttribute('data-n')||'');rcAdd(h);store();changed();toast('ทาสีบับเบิลแล้ว')};
 $('#bhx').oninput=e=>bbSet(e.target.value);
 function bbCreate(conv){if(ed.hidden)return;const h=bbHex($('#bhx').value);if(!h){toast('ใส่รหัสสีให้ถูกต้อง เช่น #2F5D8A');return}
  const nm=bbName();S.bbc[bbSide]=h;S.bbn[bbSide]=nm;rcAdd(h);store();restore();const t=bbBlk();
   if(t&&t.tagName==='P'&&(conv||!t.textContent.trim())){bbApply(t,bbSide,h,nm);if(!conv)bbCaret(t)}
  else{const p=newP();bbApply(p,bbSide,h,nm);if(t)t.after(p);else ed.append(p);bbCaret(p)}
  popv();changed()}
-$('#bgo').onclick=()=>bbCreate(false);$('#bcv').onclick=()=>bbCreate(true);
+$('#bgo').onclick=()=>bbCreate(false);
 $('#bfl').onclick=()=>{const t=bbBlk();if(!bbIs(t)){toast('แตะในบับเบิลที่ต้องการก่อน');return}const s=t.classList.contains('r')?'l':'r';t.classList.remove('l','r');t.classList.add(s);bbSide=s;changed();bbShow(S.bbc[bbSide])};
 $('#bun').onclick=()=>{const t=bbBlk();if(bbIs(t)){bbOff(t);changed();bbShow(S.bbc[bbSide]);toast('เอาบับเบิลออกแล้ว')}else toast('แตะในบับเบิลก่อน')};
 ed.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing)return;let n=getSelection().anchorNode;n=topOf(n);
@@ -1657,8 +1678,19 @@ const bbCaret=p=>{const r=document.createRange();r.setStart(p,0);r.collapse(true
 /* ตัวละครที่บันทึกไว้ (ซิงค์ข้ามเครื่อง) */
 /* แต่ละตอนเลือกได้ว่ามีใครบ้าง (ยังไม่เลือก = แสดงทุกคน) */
 const chNote=()=>{const n=node(S.sel);return n&&n.t==='n'?n:null};
+/* ตัวละครแยกตามกิ่ง: กิ่ง = แฟ้มบนสุดที่ตอนนั้นอยู่ ตัวละครของกิ่งหนึ่งไม่ข้ามไปอีกกิ่ง */
+const chRoot=n=>{while(n&&n.p&&node(n.p))n=node(n.p);return n?n.id:''};
+const chBr=()=>chRoot(chNote());
 const chAll=()=>S.chars.filter(c=>!c.del);
-function chCast(){const n=chNote(),all=chAll(),a=n&&n.cast?n.cast.map(id=>all.find(c=>c.id===id)).filter(Boolean):[];return a.length?a:all}
+const chHere=()=>{const b=chBr();return b?chAll().filter(c=>(c.br||[]).includes(b)):[]};
+function chCast(){const n=chNote(),all=chHere(),a=n&&n.cast?n.cast.map(id=>all.find(c=>c.id===id)).filter(Boolean):[];return a.length?a:all}
+/* ตัวละครเก่าที่ยังไม่มีกิ่ง: ผูกกับกิ่งที่เคยมีบับเบิลชื่อนี้อยู่ */
+function chMig(){const loose=chAll().filter(c=>!c.br||!c.br.length);if(!loose.length)return;
+ const rid=n=>chRoot(n),esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const ns=S.nodes.filter(n=>!n.del&&n.t==='n'&&n.html&&n.html.includes('data-n='));let k=0;
+ loose.forEach(c=>{const key='data-n="'+esc(c.name)+'"',hit=new Set();ns.forEach(n=>{if(n.html.includes(key))hit.add(rid(n))});if(hit.size){c.br=[...hit];c.v=Date.now();k++}});
+ if(k){store();flush()}}
+function bbPaint(el,raw){const h=bbHex(raw);if(!h)return;const l=bbLight(h);el.style.background=l;el.style.borderColor=bbDark(h);el.style.color=bbText(l)}
 function chSetCast(ids){const n=chNote();if(!n)return;if(ids.length)n.cast=ids;else delete n.cast;n.ts=Date.now();save()}
 const chSort=l=>[...l].sort((x,y)=>x.name.localeCompare(y.name,'th'));
 /* กดค้าง (ค่าเริ่มต้น 2 วินาที) */
@@ -1670,14 +1702,13 @@ function lpress(el,fn,ms){let t=null,x=0,y=0;
  ['pointerup','pointercancel','pointerleave'].forEach(k=>el.addEventListener(k,stop));
  el.addEventListener('contextmenu',e=>e.preventDefault());
  el.addEventListener('click',e=>{if(el._lp){e.preventDefault();e.stopImmediatePropagation();el._lp=false}},true)}
-function chBtn(c,tap,hold){const b=document.createElement('button');b.className='chb';b.type='button';
+function chBtn(c,tap,hold){const b=document.createElement('button');b.className='chb s'+(c.side==='r'?'r':'l');b.type='button';
  const t=document.createElement('span');t.className='t';t.textContent=c.name;b.append(t);b.title=c.name;
- b.style.background=c.color;b.style.color=bbText(c.color);b.onclick=tap;if(hold)lpress(b,hold);return b}
+ bbPaint(b,c.color);b.onclick=tap;if(hold)lpress(b,hold,800);return b}
 function chDraw(){
  const bc=$('#bcast');
- bc.innerHTML=IC_PPL;
+ bc.innerHTML=IC_PPL+'<span>ตัวละคร</span>';
  bc.classList.toggle('on',!$('#chv').hidden);
- {const sv=$('#bsv'),tt='เก็บตัวละคร';sv.innerHTML=IC_SAVE;sv.title=tt;sv.setAttribute('aria-label',tt);sv.classList.remove('on')}
  if(!$('#chv').hidden)chvDraw();
  if(!$('#chm').hidden&&chmMode==='cast')chmGrid()}
 /* แผงเลือกตัวละคร แทรกทับแถบเครื่องมือ: แตะเลือก = สร้างบับเบิลแล้วปิดเอง */
@@ -1686,7 +1717,7 @@ function chvClose(){const v=$('#chv');if(v)v.hidden=true;const b=$('#bcast');if(
 function chvDraw(){const box=$('#chv');box.textContent='';
  const x=document.createElement('button');x.type='button';x.className='chx';x.textContent='✕';x.setAttribute('aria-label','ปิด');x.onclick=chvClose;box.append(x);
  const list=chCast();
- if(!list.length){const e=document.createElement('div');e.className='che';e.textContent='ยังไม่มีตัวละคร';box.append(e);return}
+ if(!list.length){const e=document.createElement('div');e.className='che';e.textContent='ยังไม่มีตัวละครในกิ่งนี้';box.append(e);return}
  list.forEach(c=>box.append(chBtn(c,()=>{chvClose();bbSide=c.side;$('#bnm').value=c.name;bbShow(c.color);bbCreate(false)},()=>chmMenu(c))))}
 /* หน้าต่างกลาง: เมนูแก้ไข/ลบ, แก้ไข, เลือกตัวละครในโน้ต */
 let chmMode='',chmAt=0,chmQ='';
@@ -1696,59 +1727,75 @@ $('#chmx').onclick=chmClose;
 $('#chm').addEventListener('click',e=>{if(e.target===$('#chm')&&Date.now()-chmAt>500)chmClose()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#chm').hidden&&$('#cf').hidden)chmClose()});
 function chmMenu(c){chmOpen(c.name,'menu');const box=$('#chmb');
- const pv=document.createElement('span');pv.className='pv';pv.textContent=c.name;pv.style.background=c.color;pv.style.color=bbText(c.color);
+ const pv=document.createElement('span');pv.className='pv';pv.textContent=c.name;bbPaint(pv,c.color);
  const e=document.createElement('button');e.type='button';e.className='mb';e.textContent='✎ แก้ไขชื่อและสี';e.onclick=()=>chmEdit(c);
  const d=document.createElement('button');d.type='button';d.className='mb del';d.textContent='🗑 ลบตัวละคร';
- d.onclick=()=>askOk('ลบตัวละคร','ลบ “'+c.name+'”? บับเบิลที่เขียนไว้แล้วยังอยู่','ลบ',()=>{c.del=true;c.v=Date.now();store();chmClose();chDraw();flush();toast('ลบตัวละครแล้ว')});
+ d.onclick=()=>askOk('ลบตัวละคร','ลบ “'+c.name+'” ออกจากกิ่งนี้? บับเบิลที่เขียนไว้แล้วยังอยู่','ลบ',()=>{const br=chBr();c.br=(c.br||[]).filter(x=>x!==br);if(!c.br.length)c.del=true;c.v=Date.now();store();chmClose();chDraw();flush();toast('ลบตัวละครแล้ว')});
  const k=document.createElement('button');k.type='button';k.className='mb';k.textContent='ยกเลิก';k.onclick=chmClose;
  box.append(pv,e,d,k)}
-function chmEdit(c){chmOpen('แก้ไข “'+c.name+'”','edit');const box=$('#chmb');
+function chmEdit(c){const isNew=!!c._new;chmOpen(isNew?'เพิ่มตัวละคร':'แก้ไข “'+c.name+'”','edit');const box=$('#chmb');
+ let side=c.side==='r'?'r':'l';
  const nm=document.createElement('input');nm.placeholder='ชื่อตัวละคร';nm.maxLength=30;nm.value=c.name;nm.setAttribute('aria-label','ชื่อตัวละคร');
- const hx=document.createElement('input');hx.className='hx hexin';hx.placeholder='#RRGGBB';hx.maxLength=7;hx.value=c.color;hx.setAttribute('aria-label','สีพื้นหลัง รหัส Hex');hx.autocomplete='off';hx.spellcheck=false;
- const pv=document.createElement('span');pv.className='pv';pv.textContent='ตัวอย่าง';
- const sh=()=>{const k=bbHex(hx.value);hx.classList.toggle('bad',!k);if(k){pv.style.background=k;pv.style.color=bbText(k)}pv.textContent=nm.value.trim()||'ตัวอย่าง'};
+ const hx=document.createElement('input');hx.className='hx hexin';hx.placeholder='#RRGGBB';hx.maxLength=7;hx.value=c.color;hx.setAttribute('aria-label','สีบับเบิล รหัส Hex');hx.autocomplete='off';hx.spellcheck=false;
+ const pv=document.createElement('span');pv.className='pv';
+ const sl=document.createElement('button'),sr=document.createElement('button'),sd=document.createElement('div');sd.className='act';
+ [[sl,'l','◀ ฝั่งซ้าย'],[sr,'r','ฝั่งขวา ▶']].forEach(([b,k,t])=>{b.type='button';b.textContent=t;b._k=k;b.onclick=()=>{side=k;sh()};sd.append(b)});
+ const sh=()=>{const k=bbHex(hx.value);hx.classList.toggle('bad',!k);if(k)bbPaint(pv,k);pv.textContent=nm.value.trim()||'ตัวอย่าง';pv.style.alignSelf=side==='r'?'flex-end':'flex-start';[sl,sr].forEach(b=>b.classList.toggle('on',b._k===side))};
  nm.oninput=sh;hx.oninput=sh;sh();
  const ok=document.createElement('button');ok.type='button';ok.className='pri';ok.textContent='บันทึก';
  const no=document.createElement('button');no.type='button';no.textContent='ยกเลิก';no.onclick=chmClose;
  ok.onclick=()=>{const name=nm.value.trim().slice(0,30),h=bbHex(hx.value);
   if(!name){toast('ใส่ชื่อตัวละครก่อน');nm.focus();return}
   if(!h){toast('ใส่รหัสสีให้ถูกต้อง');hx.focus();return}
-  if(chAll().some(x=>x!==c&&x.name===name)){toast('มีตัวละครชื่อนี้แล้ว');return}
-  const was={name:c.name,color:c.color};Object.assign(c,{name,color:h,v:Date.now()});
-  if(S.bbn[c.side]===was.name){S.bbn[c.side]=name;S.bbc[c.side]=h}
+  if(chHere().some(x=>x!==c&&x.name===name)){toast('มีตัวละครชื่อนี้ในกิ่งนี้แล้ว');return}
+  if(isNew){const nc={id:uid(),name,color:h,side,br:[chBr()],v:Date.now()};S.chars.push(nc);const m=chNote();if(m&&m.cast)chSetCast([...m.cast,nc.id]);store();chmClose();chDraw();flush();toast('เพิ่มตัวละครแล้ว');return}
+  const was={name:c.name,color:c.color,side:c.side};Object.assign(c,{name,color:h,side,v:Date.now()});
+  ['l','r'].forEach(k=>{if(S.bbn[k]===was.name){S.bbn[k]=name;S.bbc[k]=h}});
   store();chmClose();chDraw();flush();
-  const k=(was.name!==name||was.color!==h)?chRetell(was.name,c):0;
+  const k=(was.name!==name||was.color!==h||was.side!==side)?chRetell(was.name,c):0;
   toast(k?'อัปเดตตัวละครและ '+k+' บับเบิลแล้ว':'อัปเดตตัวละครแล้ว')};
  const row=document.createElement('div');row.className='act';row.append(no,ok);
- box.append(nm,hx,pv,row);nm.focus()}
-function chmCast(){const n=chNote();if(!n){toast('เลือกโน้ตก่อน');return}if(!chAll().length){toast('ยังไม่มีตัวละคร บันทึกตัวละครก่อน');return}
- chvClose();chmOpen('ตัวละครในโน้ตนี้','cast');chmQ='';const box=$('#chmb');
+ box.append(nm,hx,pv,sd,row);nm.focus()}
+/* จัดการตัวละคร (กดค้างปุ่มตัวละคร): เพิ่ม / แก้ไข-ลบ / เลือกคนที่จะแสดงในตอนนี้ */
+function chmManage(){if(!chNote()){toast('เลือกโน้ตก่อน');return}chvClose();chMig();chmOpen('จัดการตัวละคร','manage');const box=$('#chmb');
+ const mk=(t,f)=>{const b=document.createElement('button');b.type='button';b.className='mb';b.textContent=t;b.onclick=f;box.append(b)};
+ mk('＋ เพิ่มตัวละคร',()=>chmEdit({name:'',color:'#E5E8EC',side:'l',_new:1}));
+ mk('✎ แก้ไข / ลบตัวละคร',chmPick);
+ mk('☑ เลือกตัวละครที่จะแสดงในตอนนี้',chmCast);
+ const br=node(chBr()),p=document.createElement('p');p.className='chn';
+ p.textContent='ตัวละครแยกตามกิ่ง ตอนนี้อยู่ในกิ่ง “'+(br&&br.name||'ไม่มีชื่อ')+'” ('+chHere().length+' คน) ตัวละครของกิ่งอื่นจะไม่ปนมา';box.append(p)}
+function chmPick(){chmOpen('แก้ไข / ลบตัวละคร','pick');const box=$('#chmb');const list=chSort(chHere());
+ const hint=document.createElement('p');hint.className='chn';hint.textContent='กดค้างที่ตัวละครที่ต้องการ แล้วเลือกแก้ไขหรือลบ';
+ const g=document.createElement('div');g.className='chg';
+ if(!list.length){const e=document.createElement('div');e.className='che';e.style.gridColumn='1/-1';e.textContent='ยังไม่มีตัวละครในกิ่งนี้';g.append(e)}
+ list.forEach(c=>g.append(chBtn(c,()=>toast('กดค้างที่ตัวละครเพื่อเลือก แก้ไขหรือลบ'),()=>chmMenu(c))));
+ const bk=document.createElement('button');bk.type='button';bk.className='mb';bk.textContent='‹ กลับ';bk.onclick=chmManage;
+ box.append(hint,g,bk)}
+function chmCast(){const n=chNote();if(!n){toast('เลือกโน้ตก่อน');return}chMig();
+ chmOpen('ตัวละครที่แสดงในตอนนี้','cast');chmQ='';const box=$('#chmb');
  const q=document.createElement('input');q.type='search';q.placeholder='ค้นหาชื่อ';q.setAttribute('aria-label','ค้นหาชื่อตัวละคร');q.autocomplete='off';q.id='chmq';
  q.oninput=()=>{chmQ=q.value.trim().toLowerCase();chmGrid()};
  const g=document.createElement('div');g.className='chg';g.id='chmg';
- const hint=document.createElement('p');hint.className='chn';hint.textContent='แตะเพื่อเลือกคนที่อยู่ในโน้ตนี้ (ไม่เลือกเลย = แสดงทุกคน)';
+ const hint=document.createElement('p');hint.className='chn';hint.textContent='แตะเพื่อเลือกคนที่จะขึ้นในแถวรายชื่อของตอนนี้ (ไม่เลือกเลย = แสดงทุกคนในกิ่ง)';
  const all=document.createElement('button');all.type='button';all.textContent='แสดงทั้งหมด';all.onclick=()=>{chSetCast([]);chDraw()};
  const done=document.createElement('button');done.type='button';done.className='pri';done.textContent='เสร็จ';done.onclick=chmClose;
  const row=document.createElement('div');row.className='act';row.append(all,done);
- box.append(q,hint,g,row);chmGrid()}
+ box.append(q,hint,g);
+ const old=chAll().filter(c=>!c.br||!c.br.length);
+ if(old.length){const h2=document.createElement('p');h2.className='chn';h2.textContent='ตัวละครเก่าที่ยังไม่ได้ผูกกับกิ่งไหน แตะเพื่อนำมาใช้ในกิ่งนี้';
+  const g2=document.createElement('div');g2.className='chg';
+  old.forEach(c=>g2.append(chBtn(c,()=>{c.br=[chBr()];c.v=Date.now();store();flush();chmCast()})));box.append(h2,g2)}
+ box.append(row);chmGrid()}
 function chmGrid(){const g=$('#chmg');if(!g)return;const n=chNote();g.textContent='';if(!n)return;
- const mine=(n.cast||[]).filter(id=>chAll().some(c=>c.id===id)),list=chSort(chAll()).filter(c=>!chmQ||c.name.toLowerCase().includes(chmQ));
- if(!list.length){const e=document.createElement('div');e.className='che';e.style.gridColumn='1/-1';e.textContent='ไม่พบตัวละคร';g.append(e);return}
+ const here=chHere(),mine=(n.cast||[]).filter(id=>here.some(c=>c.id===id)),list=chSort(here).filter(c=>!chmQ||c.name.toLowerCase().includes(chmQ));
+ if(!list.length){const e=document.createElement('div');e.className='che';e.style.gridColumn='1/-1';e.textContent='ยังไม่มีตัวละครในกิ่งนี้';g.append(e);return}
  list.forEach(c=>{const on=mine.includes(c.id),b=chBtn(c,()=>{chSetCast(on?mine.filter(i=>i!==c.id):[...mine,c.id]);chDraw()});
   b.classList.toggle('sel',on);b.classList.toggle('dim',!on&&mine.length>0);b.setAttribute('aria-pressed',on);g.append(b)})}
-$('#bcast').onclick=()=>{if(!chNote()){toast('เลือกโน้ตก่อน');return}if(!chAll().length){toast('ยังไม่มีตัวละคร ใส่ชื่อกับสี แล้วกดปุ่มเก็บตัวละคร');return}$('#chv').hidden?chvOpen():chvClose()};
-lpress($('#bcast'),chmCast);
-$('#bsv').onclick=()=>{const name=bbName(),color=bbHex($('#bhx').value),side=bbSide;if(!name){toast('ใส่ชื่อตัวละครก่อน');$('#bnm').focus();return}if(!color){toast('ใส่รหัสสีให้ถูกต้อง');return}
- const live=S.chars.filter(x=>!x.del);let c=live.find(x=>x.id===chEd);
- if(c&&live.some(x=>x!==c&&x.name===name)){toast('มีตัวละครชื่อนี้แล้ว');return}
- if(!c)c=live.find(x=>x.name===name);
- const was=c&&{name:c.name,color:c.color,side:c.side};if(!c){c={id:uid(),name};S.chars.push(c)}
- Object.assign(c,{name,color,side,v:Date.now()});S.bbn[side]=name;S.bbc[side]=color;chEd=null;const m=chNote();if(m&&m.cast&&!m.cast.includes(c.id))chSetCast([...m.cast,c.id]);store();chDraw();flush();
- const k=was&&(was.name!==name||was.color!==color||was.side!==side)?chRetell(was.name,c):0;
- toast(k?'อัปเดตตัวละครและ '+k+' บับเบิลแล้ว':was?'อัปเดตตัวละครแล้ว':'บันทึกตัวละครแล้ว')};
+$('#bcast').onclick=()=>{if(!chNote()){toast('เลือกโน้ตก่อน');return}if(!chHere().length){toast('ยังไม่มีตัวละครในกิ่งนี้ เพิ่มได้เลย');chmManage();return}$('#chv').hidden?chvOpen():chvClose()};
+lpress($('#bcast'),chmManage,700);
 /* เปลี่ยนบับเบิลเดิมของตัวละครในทุกโน้ต (เก็บฉบับก่อนแก้ไว้ในประวัติ) */
 function chRetell(old,c){commit();const hit=[];let k=0;
- S.nodes.forEach(n=>{if(n.del||n.t!=='n'||(n.cast&&!n.cast.includes(c.id)))return;const d=document.createElement('div');d.innerHTML=sani(n.html||'');
+ S.nodes.forEach(n=>{if(n.del||n.t!=='n'||(n.cast&&!n.cast.includes(c.id))||!(c.br||[]).includes(chRoot(n)))return;const d=document.createElement('div');d.innerHTML=sani(n.html||'');
   const a=[...d.children].filter(p=>bbIs(p)&&p.getAttribute('data-n')===old);if(!a.length)return;
   a.forEach(p=>bbApply(p,c.side,c.color,c.name));bbRuns(d);k+=a.length;hit.push([n,d.innerHTML])});
  if(!k||!confirm('เปลี่ยนบับเบิลที่เขียนไว้แล้ว '+k+' อัน ใน '+hit.length+' โน้ต ด้วยไหม?'))return 0;
@@ -1772,20 +1819,18 @@ ed.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing)
  if(r.toString())return;
  e.preventDefault();const p=newP();n.after(p);bbCaret(p);changed()});
 
-/* สลับคนพูด: หาคนพูดอีกคนจากบทสนทนาก่อนหน้า ถ้าไม่มีใช้ตัวละครที่บันทึกไว้ หรืออีกฝั่ง */
-const bbWho=p=>({side:p.classList.contains('r')?'r':'l',name:p.getAttribute('data-n')||'',color:bbHex(p.style.getPropertyValue('--bb'))||BBD.l});
-const bbSame=(a,b)=>a.side===b.side&&a.name===b.name&&a.color===b.color;
-function bbSwap(){if(ed.hidden)return;restore();const t=bbBlk(),all=[...ed.children],at=t?all.indexOf(t):all.length-1,
-  empty=bbIs(t)&&!t.textContent.trim(),before=all.slice(0,empty?at:at+1).filter(bbIs);
- const me=empty?bbWho(t):before.length?bbWho(before[before.length-1]):null;
- let o=null;
- if(me){o=before.map(bbWho).reverse().find(w=>!bbSame(w,me))||chCast().find(c=>c.name!==me.name)}
- if(!o){const side=(me?me.side:bbSide)==='l'?'r':'l';o={side,name:S.bbn[side],color:S.bbc[side]};if(me&&o.name===me.name)o.name=''}
- let p=t;
- if(!(t&&t.tagName==='P'&&!t.textContent.trim())){p=newP();if(t)t.after(p);else ed.append(p)}
- bbApply(p,o.side,o.color,o.name);bbSide=o.side;S.bbc[o.side]=o.color;S.bbn[o.side]=o.name;store();
- popv();bbCaret(p);changed();p.scrollIntoView({block:'nearest'})}
-$('#bsp').addEventListener('mousedown',e=>e.preventDefault());$('#bsp').onclick=bbSwap;
+/* เปลี่ยนตัวละครของบับเบิลที่แตะอยู่ทันที: วนตามรายชื่อของตอนนี้ (เฉพาะกิ่งเดียวกัน) คงฝั่งเดิม */
+function bbSwitch(){if(ed.hidden)return;restore();const t=bbBlk();
+ if(!bbIs(t)){toast('แตะในบับเบิลที่ต้องการก่อน');return}
+ const list=chCast();
+ if(!list.length){toast('ยังไม่มีตัวละครในกิ่งนี้ กดค้างที่ปุ่มตัวละครเพื่อเพิ่ม');return}
+ const nm=t.getAttribute('data-n')||'',i=list.findIndex(c=>c.name===nm);
+ if(list.length===1&&i===0){toast('ตอนนี้มีตัวละครคนเดียว');return}
+ const c=list[(i+1)%list.length],side=t.classList.contains('r')?'r':'l';
+ bbApply(t,side,c.color,c.name);bbSide=side;$('#bnm').value=c.name;bbShow(c.color);S.bbc[side]=c.color;S.bbn[side]=c.name;store();changed();toast('เปลี่ยนเป็น '+c.name)}
+document.querySelectorAll('#pC .bgrid button').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+$('#bsp').onclick=bbSwitch;
+chMig();
 chDraw();
 
 /* ---------- ซิงค์ผ่าน Supabase (คีย์ publishable ใส่ในเว็บได้ ข้อมูลป้องกันด้วย RLS) ---------- */
@@ -1808,7 +1853,7 @@ function merge(a,b){
  const chars=[...ch.values()].sort((x,y)=>x.id<y.id?-1:1),tp=new Map();[...(b.utpl||[]),...(a.utpl||[])].forEach(x=>{const r=tp.get(x.id);if(!r||x.v>r.v)tp.set(x.id,x)});const utpl=[...tp.values()].sort((x,y)=>x.id<y.id?-1:1),cm=new Map();[...(b.clips||[]),...(a.clips||[])].forEach(x=>{const r=cm.get(x.id);if(!r||x.v>r.v)cm.set(x.id,x)});const clips=[...cm.values()].sort((x,y)=>x.id<y.id?-1:1);
  return{chars,utpl,clips,nodes,tomb,fs:c.fs,num:c.num,oAt:Math.max(a.oAt,b.oAt),cAt:Math.max(a.cAt,b.cAt)};
 }
-function clean(d){d=d||{};return{clips:(d.clips||[]).filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string').map(x=>({id:x.id,name:x.name.slice(0,30),html:sani(String(x.html||'')),v:+x.v||0,...(x.del?{del:true}:{})})),utpl:(d.utpl||[]).filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string').map(x=>({id:x.id,name:x.name.slice(0,40),html:sani(String(x.html||'')),v:+x.v||0,...(x.del?{del:true}:{})})),chars:(d.chars||[]).filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&bbHex(x.color)).map(x=>({id:x.id,name:x.name.slice(0,30),color:bbHex(x.color),side:x.side==='r'?'r':'l',v:+x.v||0,...(x.del?{del:true}:{})})),tomb:d.tomb||{},fs:+d.fs||19,num:d.num!==false,oAt:+d.oAt||0,cAt:+d.cAt||0,
+function clean(d){d=d||{};return{clips:(d.clips||[]).filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string').map(x=>({id:x.id,name:x.name.slice(0,30),html:sani(String(x.html||'')),v:+x.v||0,...(x.del?{del:true}:{})})),utpl:(d.utpl||[]).filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string').map(x=>({id:x.id,name:x.name.slice(0,40),html:sani(String(x.html||'')),v:+x.v||0,...(x.del?{del:true}:{})})),chars:(d.chars||[]).filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&bbHex(x.color)).map(x=>({id:x.id,name:x.name.slice(0,30),color:bbHex(x.color),side:x.side==='r'?'r':'l',...(Array.isArray(x.br)?{br:x.br.filter(t=>typeof t==='string').slice(0,300)}:{}),v:+x.v||0,...(x.del?{del:true}:{})})),tomb:d.tomb||{},fs:+d.fs||19,num:d.num!==false,oAt:+d.oAt||0,cAt:+d.cAt||0,
  nodes:(d.nodes||[]).filter(n=>n&&typeof n.id==='string'&&/^[fn]$/.test(n.t)).map(n=>({...n,html:sani(String(n.html||''))}))}}
 function apply(d){
  const old=node(S.sel),before=old?old.html+'\u0000'+old.name+'\u0000'+!!old.del:'';
@@ -2309,12 +2354,23 @@ function build(){
    TK.append(k);TP.append(p)});
   TK.style.height=Math.max(60,Math.min(innerHeight*.6,hs.length*13))+'px'}
  place();track(true)}
+const tf={};
 function open(){
- $('#bvt').textContent='สารบัญ';$('#bvn').textContent='แตะหัวข้อเพื่อไปที่นั่น';
- const box=$('#bvl');box.textContent='';box.classList.add('toc');track(true);
- hs.forEach((h,i)=>{const lv=h.tagName==='H1'?1:h.tagName==='H2'?2:3,w=document.createElement('div'),g=document.createElement('button'),tg=document.createElement('span'),b=document.createElement('b');
-  w.className='bvi l'+lv+(i===act?' cur':'');g.className='go';tg.className='tg';tg.textContent='H'+lv;b.textContent=ttl(h);g.append(tg,b);
-  g.onclick=()=>{sfx('toc',false,lv-1);$('#bv').hidden=true;go(i)};w.append(g);box.append(w)});
+ $('#bvt').textContent='สารบัญ';$('#bvn').textContent='แตะหัวข้อเพื่อไปที่นั่น · แตะลูกศรเพื่อพับ/กางหัวข้อ';
+ const box=$('#bvl'),st=box.scrollTop;box.textContent='';box.classList.add('toc');track(true);
+ const lvs=hs.map(h=>h.tagName==='H1'?1:h.tagName==='H2'?2:3),key=i=>S.sel+'|'+lvs[i]+'|'+ttl(hs[i]);
+ const kidsN=i=>{let n=0;for(let j=i+1;j<hs.length&&lvs[j]>lvs[i];j++)n++;return n};
+ let skip=0;
+ hs.forEach((h,i)=>{const lv=lvs[i];if(skip){if(lv>skip)return;skip=0}
+  const nk=kidsN(i),shut=nk>0&&!!tf[key(i)],w=document.createElement('div'),fd=document.createElement('button'),g=document.createElement('button'),mk=document.createElement('span'),b=document.createElement('b');
+  w.className='bvi l'+lv+(i===act?' cur':'')+(shut?' shut':'');
+  fd.type='button';fd.className='fd'+(nk?'':' nn');fd.append(document.createElement('i'));
+  if(nk){fd.setAttribute('aria-label',(shut?'กางหัวข้อ ':'พับหัวข้อ ')+ttl(h));fd.setAttribute('aria-expanded',String(!shut));fd.onclick=()=>{tf[key(i)]=!tf[key(i)];open()}}else fd.tabIndex=-1;
+  g.className='go';mk.className='mk';b.textContent=ttl(h);g.append(mk,b);
+  if(shut){const c=document.createElement('small');c.className='cnt';c.textContent='+'+nk;g.append(c)}
+  g.onclick=()=>{sfx('toc',false,lv-1);$('#bv').hidden=true;go(i)};
+  w.append(fd,g);box.append(w);if(shut)skip=lv});
+ box.scrollTop=st;
  $('#bv').hidden=false}
 B.onclick=()=>{sfx('tab');open()};
 sc.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;track()})},{passive:true});
@@ -2590,8 +2646,10 @@ document.addEventListener('selectionchange',()=>{if(folded.size)foldGen()});
   li.removeAttribute('data-o');par.after(li);if(!ul.children.length)ul.remove();return true}
  function place(){box.style.top=Math.max(sc.offsetTop+50,sc.offsetTop+sc.clientHeight-box.offsetHeight-12)+'px'}
  function upd(){const li=liOf();box.hidden=!li;if(!li)return;bi.disabled=!canIn(li);bo.disabled=!canOut(li);place()}
- function act(d){const li=liOf();if(!li)return;const off=selOff();if(!(d>0?doIn(li):doOut(li))){upd();return}
-  if(off)try{setOff(off)}catch(e){}changed();tsync();upd()}
+ function selSv(){const s=getSelection();if(!s.rangeCount)return null;const r=s.getRangeAt(0);return[r.startContainer,r.startOffset,r.endContainer,r.endOffset]}
+  function selRs(a){if(!a)return;try{ed.focus({preventScroll:true});const r=document.createRange();r.setStart(a[0],a[1]);r.setEnd(a[2],a[3]);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
+  function act(d){const li=liOf();if(!li)return;const sv=selSv();if(!(d>0?doIn(li):doOut(li))){upd();return}
+   selRs(sv);changed();tsync();upd()}
  bi.onclick=()=>act(1);bo.onclick=()=>act(-1);
  box.addEventListener('mousedown',e=>e.preventDefault());
  document.addEventListener('selectionchange',upd);ed.addEventListener('input',upd);
