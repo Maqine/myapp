@@ -79,10 +79,7 @@ body.open .scrim{display:block}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;align-self:center}
 .row small{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%;flex:none}
 .acts button:disabled{opacity:.35}
-#pop .pr,#pH{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#pH button{height:38px;min-width:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--page)}
-#pH button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
-#pH #bSt{min-width:52px;font-weight:700}
+#pop .pr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #ed p.wh{font-size:.8em;color:var(--mute);text-indent:0;line-height:1.7}
 #ed ul.cl{list-style:none;padding-left:2.3em}
 #ed ul.cl>li::before{content:"";position:absolute;left:-2.05em;top:.15em;width:1.35em;height:1.35em;box-sizing:border-box;border:2px solid color-mix(in srgb,var(--acc) 60%,transparent);border-radius:.45em;background:color-mix(in srgb,var(--acc) 9%,var(--page));cursor:pointer;display:grid;place-items:center;line-height:1;text-indent:0;text-decoration:none;transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
@@ -257,7 +254,7 @@ body.focus.warm{--bg:#F4ECD8;--page:#F4ECD8;--ink:#3B3226;--mute:#6A5C46;--faint
 @media (max-width:480px){.top{gap:4px;padding-left:6px;padding-right:6px}.top button{min-width:36px;padding:0 7px}}
 #tph{display:none}
 @media (min-width:860px){#tph{display:block;height:16px;cursor:grab;touch-action:none;position:relative}#tph::after{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}#tph:hover::after{background:var(--mute)}#tph.drag{cursor:grabbing}}
-@media (max-width:859px){.app{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%)}body #tpan{position:static;order:3;flex:none;width:auto;max-height:none;overflow:visible;margin:0 8px 6px;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(20,35,50,.14)}body:not(.kbo) #tpan{margin-bottom:calc(6px + env(safe-area-inset-bottom,0px))}body #tpan .tools{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px}body #tpan .tools button{height:34px;font-size:15px}body #tpan #pop{padding:4px 6px 6px;border-top:1px solid var(--line)}body #pA,body #pC{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}body #pA .pr:not([hidden]),body #pA #pH,body #pC .pr{display:contents}body #tpan #pop button{flex:none;height:34px;min-width:36px;padding:0 9px;font-size:15px;white-space:nowrap}body #tpan #pop select{flex:none;width:118px;height:34px;min-width:0}body #tpan #pop input{flex:none;width:112px;height:34px;min-width:0;padding:4px 8px;font-size:15px}body #tpan #pop input[type=color]{width:40px;padding:0}body #tpan #pop #pF input{flex:1 1 0;width:0;min-width:0}body #tpan #pop #pF .pr{flex-wrap:nowrap}body #size,body #fsv{display:none}}
+@media (max-width:859px){.app{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%)}body #tpan{position:static;order:3;flex:none;width:auto;max-height:none;overflow:visible;margin:0 8px 6px;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(20,35,50,.14)}body:not(.kbo) #tpan{margin-bottom:calc(6px + env(safe-area-inset-bottom,0px))}body #tpan .tools{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px}body #tpan .tools button{height:34px;font-size:15px}body #tpan #pop{padding:4px 6px 6px;border-top:1px solid var(--line)}body #pA,body #pC{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}body #pA .pr:not([hidden]),body #pC .pr{display:contents}body #tpan #pop button{flex:none;height:34px;min-width:36px;padding:0 9px;font-size:15px;white-space:nowrap}body #tpan #pop select{flex:none;width:118px;height:34px;min-width:0}body #tpan #pop input{flex:none;width:112px;height:34px;min-width:0;padding:4px 8px;font-size:15px}body #tpan #pop input[type=color]{width:40px;padding:0}body #tpan #pop #pF input{flex:1 1 0;width:0;min-width:0}body #tpan #pop #pF .pr{flex-wrap:nowrap}body #size,body #fsv{display:none}}
 #tpan{position:fixed;z-index:12;right:calc(10px + env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 120px);width:min(calc(100vw - 20px),440px);max-height:calc(100vh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;background:var(--side);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 32px rgba(20,35,50,.28)}
 #tpan .tools{display:grid;gap:6px;padding:8px;overflow:visible;border-bottom:0;background:none}
 #tpan .tools button{min-width:0;height:42px;padding:0 4px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
@@ -543,8 +540,6 @@ body.kbo #toast{bottom:auto;top:calc(var(--vvt,0px) + 64px)}
 .flt input{padding:7px 10px;font-size:14px}
 @media (min-width:860px){.side{width:268px}}
 /* ปุ่มปรับขนาดข้อความที่เลือก (มือถือเท่านั้น) มินิมอล */
-@media (min-width:860px){#pA #szc{display:none}}
-@media (max-width:859px){body #tpan #pop #szc{min-width:34px;width:34px;height:30px;padding:0;font-size:13px;font-weight:600;border-radius:8px}}
 /* ---- บุลเลตดาวสี่แฉก (จัดกึ่งกลางตามฟอนต์จริงด้วย --bty) ---- */
 #ed ul:not(.cl)>li::before,#ed ul:not(.cl) ul:not(.cl)>li::before,#ed ul:not(.cl) ul:not(.cl) ul:not(.cl)>li::before{--bu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1Q13.3 10.7 23 12Q13.3 13.3 12 23Q10.7 13.3 1 12Q10.7 10.7 12 1Z'/%3E%3C/svg%3E");left:.3em;top:var(--bty,.42em);width:.8em;height:.8em;margin:0}
 #ed ul:not(.cl) ul:not(.cl)>li::before{width:.68em;height:.68em;margin:.06em 0 0 .06em}
@@ -695,7 +690,7 @@ body.focus #tocb,body.focus #ind{display:none!important}
 #ind button,#udo button,#tocb{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
 ::selection{background:var(--sel);color:var(--ink)}
 ::placeholder{color:var(--faint);opacity:1}
-@media (hover:hover){.tools button.on:hover,.top button.on:hover,#pH button.on:hover,#addN:hover,#login button:hover,#hres:hover,#fb button.on:hover,#xgo:hover,#pC button.on:hover,#cf #cfy:hover,.tvg2.on:hover,#chm .act button.pri:hover,#hexpop .hpd:hover,#ttsb #ttG:hover,#eym .big.pri:hover,#pA .pr button.on:hover,#pC .bba button.on:hover,#tq button.on:hover{background:var(--acch);border-color:var(--acch)}}
+@media (hover:hover){.tools button.on:hover,.top button.on:hover,#addN:hover,#login button:hover,#hres:hover,#fb button.on:hover,#xgo:hover,#pC button.on:hover,#cf #cfy:hover,.tvg2.on:hover,#chm .act button.pri:hover,#hexpop .hpd:hover,#ttsb #ttG:hover,#eym .big.pri:hover,#pA .pr button.on:hover,#pC .bba button.on:hover,#tq button.on:hover{background:var(--acch);border-color:var(--acch)}}
 button:disabled,.sh button:disabled,.acts button:disabled,.tools button:disabled,#udo button:disabled,#ind button:disabled{background:var(--dis)!important;color:var(--faint)!important;border-color:var(--line)!important;opacity:1!important}
 /* ---- แถบนำทาง: แฟ้มคนละโทน โน้ตเป็นแถบมนมีแถบสีด้านซ้ายตามระดับ ---- */
 :root{--tn:22%;--th:30%;--ts:42%;--fb:32%;--fbh:40%}
@@ -928,8 +923,6 @@ function startRename(n,b){
  inp.onkeydown=e=>{if(e.key==='Enter')end(true);else if(e.key==='Escape')end(false)};
  inp.onblur=()=>end(true);inp.onclick=e=>e.stopPropagation();inp.ondblclick=e=>e.stopPropagation();
 }
-function seq(p,o){kids(p).forEach(c=>{if(c.t==='n')o.push(c);seq(c.id,o)})}
-function seqBranch(n,o){let r=n;for(let p=node(r.p);p&&p.t==='n';p=node(r.p))r=p;o.push(r);seq(r.id,o)}
 function nav(){
  const n=node(S.sel),T=$('#nvT'),B=$('#nvB');
  if(!n||n.t!=='n'){T.hidden=B.hidden=true;return}
@@ -1030,8 +1023,7 @@ function load(){
  ed.hidden=!isN;$('#dt').hidden=!isN;$('#empty').hidden=isN;
  if(isN){ed.innerHTML=sani(n.html||'')||'<p><br></p>';ed.querySelectorAll('.dd,.hr').forEach(x=>x.contentEditable='false');bbRuns(ed);markDue();wc();bmChip();uInit()}else uSync();chPick=false;chEd=null;chvClose();chDraw();
  $('#wc').hidden=!isN;if(!isN)bmChip();
- if(isN);
- else $('#empty').textContent=n?'แฟ้มนี้ยังไม่ได้เลือกโน้ต กด “+ โน้ต” เพื่อเพิ่มโน้ตในแฟ้ม':'เลือกโน้ตจากรายการ หรือกด “+ โน้ต” เพื่อเริ่มเขียน';
+if(!isN)$('#empty').textContent=n?'แฟ้มนี้ยังไม่ได้เลือกโน้ต กด “+ โน้ต” เพื่อเพิ่มโน้ตในแฟ้ม':'เลือกโน้ตจากรายการ หรือกด “+ โน้ต” เพื่อเริ่มเขียน';
 }
 function pick(id){
  commit();
@@ -1181,9 +1173,6 @@ function tbClear(){
  if(!fr.length){let n=r.startContainer;while(n&&n!==ed){if(n.nodeType===1&&n.classList.contains('tbx')){fr=[n];break}n=n.parentNode}}
  if(!fr.length){toast('เลือกข้อความที่มีกรอบ หรือแตะในกรอบก่อน');return}
  fr.forEach(tbUnwrap);changed()}
-function tbHas(){if(ed.hidden)return false;restore();const sel=getSelection();if(!sel.rangeCount||!ed.contains(sel.anchorNode))return false;
- const r=sel.getRangeAt(0);if([...ed.querySelectorAll('.tbx')].some(x=>r.intersectsNode(x)))return true;
- let n=r.startContainer;while(n&&n!==ed){if(n.nodeType===1&&n.classList.contains('tbx'))return true;n=n.parentNode}return false}
 $('#tbh').value=bbHex(S.tbc)||'#FFE08A';tbShow($('#tbh').value);
 $('#tbh').oninput=()=>tbShow($('#tbh').value);
 $('#tbh').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};
@@ -1215,34 +1204,6 @@ function szStep(f){
  ed.querySelectorAll('span').forEach(x=>{const v=x.style.fontSize;if(v==='xxx-large'||v==='-webkit-xxx-large'||v==='48px'){x.style.fontSize=(r*base/pxOf(x)).toFixed(3)+'em';k++}});
  if(!k){toast('ปรับขนาดไม่สำเร็จ ลองเลือกข้อความใหม่');return}
  changed()}
-const SZL=[['เล็กมาก',.8],['เล็ก',.9],['ปกติ',1],['ใหญ่',1.12],['ใหญ่มาก',1.25],['ใหญ่ที่สุด',1.55]];
-function szWrap(){
- if(ed.hidden)return;
- const s=getSelection();let r=null;
- if(s.rangeCount&&!s.isCollapsed&&ed.contains(s.anchorNode))r=s.getRangeAt(0);
- else if(selKeep&&!selKeep.collapsed&&ed.contains(selKeep.commonAncestorContainer))r=selKeep;
- if(!r){toast('ลากเลือกข้อความที่ต้องการปรับขนาดก่อน');return}
- r=r.cloneRange();
- const base=parseFloat(getComputedStyle(ed).fontSize),cc=r.commonAncestorContainer,all=[];
- if(cc.nodeType===3)all.push(cc);
- else{const w=document.createTreeWalker(cc,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(r.intersectsNode(t))all.push(t)}
- const use=[];
- all.forEach(n=>{const p=n.parentElement;if(!p||p===ed||p.closest('.hr,.dd')||/^(UL|OL)$/.test(p.tagName))return;
-  const a=n===r.startContainer?r.startOffset:0,z=n===r.endContainer?r.endOffset:n.data.length;
-  if(z>a&&n.data.slice(a,z).trim())use.push({n,a,z})});
- if(!use.length){toast('เลือกข้อความก่อน');return}
- const cur=parseFloat(getComputedStyle(use[0].n.parentElement).fontSize)/base;
- let b=0;SZL.forEach((l,i)=>{if(Math.abs(l[1]-cur)<Math.abs(SZL[b][1]-cur))b=i});
- const lv=SZL[(b+1)%SZL.length],mids=[];
- use.forEach(({n,a,z})=>{
-  let mid=n;if(z<n.data.length)n.splitText(z);if(a>0)mid=n.splitText(a);
-  const p=mid.parentNode;
-  if(p.nodeName==='SPAN'&&p.childNodes.length===1&&p.style.fontSize){const pp=parseFloat(getComputedStyle(p.parentElement).fontSize)||base;p.style.fontSize=(lv[1]*base/pp).toFixed(3)+'em'}
-  else{const pp=parseFloat(getComputedStyle(p).fontSize)||base,sp=document.createElement('span');sp.style.fontSize=(lv[1]*base/pp).toFixed(3)+'em';p.insertBefore(sp,mid);sp.appendChild(mid)}
-  mids.push(mid)});
- const nr=document.createRange(),L=mids[mids.length-1];nr.setStart(mids[0],0);nr.setEnd(L,L.data.length);
- s.removeAllRanges();s.addRange(nr);selKeep=nr.cloneRange();range=nr.cloneRange();
- toast('ขนาด: '+lv[0]);changed()}
 function fgSet(c){if(ed.hidden){toast('เลือกโน้ตก่อน');return}restore();document.execCommand('foreColor',false,c||getComputedStyle(ed).color);if(c)rcAdd(c);changed()}
 function tbar(){S.tb=true;$('#tpan').hidden=false;if(!pp&&innerWidth>=860)pp='a';popv()}
 $('#tpan').addEventListener('mousedown',e=>{if(!/^(SELECT|INPUT)$/.test(e.target.tagName))e.preventDefault()});
@@ -1485,7 +1446,6 @@ function kbUpd(){const v=window.visualViewport;if(!v)return;const r=document.doc
  if(innerWidth<860){if(window.scrollY)scrollTo(0,0);setTimeout(caretVis,60)}}
 if(window.visualViewport){visualViewport.addEventListener('resize',kbUpd);visualViewport.addEventListener('scroll',kbUpd);kbUpd()}
 ed.addEventListener('focus',()=>setTimeout(caretVis,300));
-function tpos(){}function tbpos(){}
 
 
 /* ---------- โหมดโฟกัส ---------- */
