@@ -766,12 +766,13 @@ body #tpan #pop #pC .bhr input{flex:none;width:104px;height:34px}
 :root[data-skin="sakura"]{--tl:#D4D2E6}
 :root[data-skin="forest"]{--tl:#CEDBCC}
 :root[data-skin="cocoa"]{--tl:#E9DEB9}
-.row{--gs:158%}
-.row[data-dp="1"]{--gs:132%}
-.row[data-dp="2"]{--gs:108%}
-.row[data-dp="3"]{--gs:86%}
-.row[data-dp="4"]{--gs:66%}
-.row[data-dp="5"]{--gs:51%}
+/* ไล่จากสีตอน (--pc) ไปสีขอบ (--bd) แนวเฉียง: --ga = ทิศทาง, --gs = จุดที่ไล่ถึงสีขอบ (ยิ่งลึกยิ่งถึงเร็ว) */
+.row{--ga:118deg;--gs:100%}
+.row[data-dp="1"]{--gs:92%}
+.row[data-dp="2"]{--gs:84%}
+.row[data-dp="3"]{--gs:76%}
+.row[data-dp="4"]{--gs:68%}
+.row[data-dp="5"]{--gs:60%}
 /* สีขอบตามสีตอน (ไม่ได้ตั้งสี = ตามขั้นของธีม) */
 .row.n[data-c="r"]{--b0:#ED9D9D;--b1:#E88787}
 .row.n[data-c="o"]{--b0:#F8BA8F;--b1:#F6AC78}
@@ -787,8 +788,8 @@ body #tpan #pop #pC .bhr input{flex:none;width:104px;height:34px}
 .row.n:not([data-c])[data-lv="3"]{--b0:#F8BA8F;--b1:#F6AC78}
 .row.n:not([data-c])[data-lv="4"]{--b0:#F0A5CA;--b1:#ED91BD}
 .row.n:not([data-c])[data-lv="5"]{--b0:#BAA4EA;--b1:#AA90E6}
-#tree .row.n{--bd:var(--b0);position:relative;border:2px solid var(--bd);border-radius:14px;margin:3px 0;padding:1px 10px 1px 6px;box-shadow:none;background:radial-gradient(ellipse var(--gs) 160% at 0% 50%,var(--pc) 0,var(--pc) 75%,color-mix(in srgb,var(--pc) 0%,transparent) 100%),var(--tl)}
-#tree .row.n:hover{background:radial-gradient(ellipse calc(var(--gs) + 14%) 160% at 0% 50%,var(--pc) 0,var(--pc) 80%,color-mix(in srgb,var(--pc) 0%,transparent) 100%),var(--tl)}
+#tree .row.n{--bd:var(--b0);position:relative;border:2px solid var(--bd);border-radius:14px;margin:3px 0;padding:1px 10px 1px 6px;box-shadow:none;background:linear-gradient(var(--ga),var(--pc) 0,var(--pc) calc(var(--gs)*.25),var(--bd) var(--gs))}
+#tree .row.n:hover{background:linear-gradient(var(--ga),var(--pc) 0,var(--pc) calc(var(--gs)*.25 + 7%),var(--bd) calc(var(--gs) + 14%))}
 #tree .row.f{background:radial-gradient(ellipse var(--gs) 160% at 0% 50%,var(--fc) 0,var(--fc) 75%,color-mix(in srgb,var(--fc) 0%,transparent) 100%),var(--tl)}
 #tree .row.f:hover{background:radial-gradient(ellipse calc(var(--gs) + 14%) 160% at 0% 50%,var(--fc) 0,var(--fc) 80%,color-mix(in srgb,var(--fc) 0%,transparent) 100%),var(--tl)}
 #tree .row.f.on{background:var(--fc)}
