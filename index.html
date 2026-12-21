@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>Maqine</title>
+<title>Note</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -838,7 +838,7 @@ body #tpan #pop #pC .bhr input{flex:none;width:104px;height:34px}
 #tabs button.on::after{right:-10px;background:radial-gradient(circle at 100% 0,transparent 10px,var(--accbg) 10.5px)}
 </style>
 <meta name="theme-color" content="#86B4D6">
-<meta name="apple-mobile-web-app-title" content="Maqine">
+<meta name="apple-mobile-web-app-title" content="Note">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="manifest" href="manifest.json">
@@ -859,16 +859,16 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
 </script>
 </head>
 <body>
-<div id="splash" role="status" aria-label="กำลังโหลด"><img alt="" src="splash.webp" width="320" height="320" fetchpriority="high"><strong>Maqine</strong><span class="dots"><i></i><i></i><i></i></span></div>
+<div id="splash" role="status" aria-label="กำลังโหลด"><img alt="" src="splash.webp" width="320" height="320" fetchpriority="high"><strong>Note</strong><span class="dots"><i></i><i></i><i></i></span></div>
 <div id="login" hidden><form id="lf">
- <img src="icon-192.png" alt=""><strong>Maqine</strong>
+ <img src="icon-192.png" alt=""><strong>Note</strong>
  <input id="em" type="email" placeholder="อีเมล" autocomplete="username" required>
  <input id="pw" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" required>
  <button>เข้าสู่ระบบ</button><button type="button" id="lcx">ใช้งานแบบไม่ล็อกอินก่อน</button><p id="lerr" role="alert"></p>
 </form></div>
 <div class="app">
 <aside class="side" id="side">
- <div class="brand"><strong>Maqine</strong><button class="ib" id="mm" aria-label="เมนู">⋯<i id="mb" hidden></i></button></div>
+ <div class="brand"><strong>Note</strong><button class="ib" id="mm" aria-label="เมนู">⋯<i id="mb" hidden></i></button></div>
  <div class="sh"><button id="addF">+ แฟ้ม</button><button id="addN">+ โน้ต</button></div>
  <div class="sh2"><button id="bkl" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg> บุ๊คมาร์ค</button></div>
  <div class="mn" id="mn" hidden><b>โน้ต</b><button id="saveT">แม่แบบ</button><button id="du" hidden>🔔 ครบกำหนด</button><button id="tr">🗑 ถังขยะ</button><b>แอปและข้อมูล</b><div class="mnr"><button id="fm" aria-label="ลดขนาดตัวอักษร" title="ลดขนาดตัวอักษร">A−</button><button id="fp" aria-label="เพิ่มขนาดตัวอักษร" title="เพิ่มขนาดตัวอักษร">A+</button><button id="snd"></button><span id="fsv" hidden>19</span></div><div class="mns" id="thr"><button type="button" data-sk="fox" title="Main" aria-label="ธีม Main" style="--a:#5F656E;--b:#E9E9E8"></button><button type="button" data-sk="sakura" title="Indigo" aria-label="ธีม Indigo" style="--a:#6C6B92;--b:#E9E8F0"></button><button type="button" data-sk="forest" title="Sage" aria-label="ธีม Sage" style="--a:#5F7562;--b:#E8EDE6"></button><button type="button" data-sk="cocoa" title="Butter" aria-label="ธีม Butter" style="--a:#836D3A;--b:#F0EDE2"></button><button type="button" data-sk="classic" title="Mist Blue" aria-label="ธีม Mist Blue" style="--a:#557387;--b:#E7ECF0"></button></div><div class="mnr"><button id="imp" title="นำเข้า Word (.docx)" aria-label="นำเข้าไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4"/></svg></button><button id="bX" title="ส่งออกโน้ตนี้เป็น Word" aria-label="ส่งออกโน้ตนี้เป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg></button><button id="xm" title="ส่งออกหลายโน้ตเป็น Word" aria-label="ส่งออกหลายโน้ตเป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l3 3v11H9z"/><path d="M6 7v14h9"/><path d="M13.5 8v5M11.5 11l2 2 2-2"/></svg></button></div><button id="bk">⬇ สำรองข้อมูล</button><button id="li" hidden>เข้าสู่ระบบ</button><button id="lo" hidden>ออกจากระบบ</button></div>
