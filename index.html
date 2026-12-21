@@ -825,14 +825,14 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  <img src="icon-192.png" alt=""><strong>Maqine</strong>
  <input id="em" type="email" placeholder="อีเมล" autocomplete="username" required>
  <input id="pw" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" required>
- <button>เข้าสู่ระบบ</button><p id="lerr" role="alert"></p>
+ <button>เข้าสู่ระบบ</button><button type="button" id="lcx">ใช้งานแบบไม่ล็อกอินก่อน</button><p id="lerr" role="alert"></p>
 </form></div>
 <div class="app">
 <aside class="side" id="side">
  <div class="brand"><strong>Maqine</strong><button class="ib" id="mm" aria-label="เมนู">⋯<i id="mb" hidden></i></button></div>
  <div class="sh"><button id="addF">+ แฟ้ม</button><button id="addN">+ โน้ต</button></div>
  <div class="sh2"><button id="bkl" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg> บุ๊คมาร์ค</button></div>
- <div class="mn" id="mn" hidden><b>โน้ต</b><button id="saveT">แม่แบบ</button><button id="du" hidden>🔔 ครบกำหนด</button><button id="tr">🗑 ถังขยะ</button><b>แอปและข้อมูล</b><div class="mnr"><button id="fm" aria-label="ลดขนาดตัวอักษร" title="ลดขนาดตัวอักษร">A−</button><button id="fp" aria-label="เพิ่มขนาดตัวอักษร" title="เพิ่มขนาดตัวอักษร">A+</button><button id="snd"></button><span id="fsv" hidden>19</span></div><div class="mns" id="thr"><button type="button" data-sk="fox" title="Main" aria-label="ธีม Main" style="--a:#5F656E;--b:#E9E9E8"></button><button type="button" data-sk="sakura" title="Indigo" aria-label="ธีม Indigo" style="--a:#6C6B92;--b:#E9E8F0"></button><button type="button" data-sk="forest" title="Sage" aria-label="ธีม Sage" style="--a:#5F7562;--b:#E8EDE6"></button><button type="button" data-sk="cocoa" title="Butter" aria-label="ธีม Butter" style="--a:#836D3A;--b:#F0EDE2"></button><button type="button" data-sk="classic" title="Mist Blue" aria-label="ธีม Mist Blue" style="--a:#557387;--b:#E7ECF0"></button></div><div class="mnr"><button id="imp" title="นำเข้า Word (.docx)" aria-label="นำเข้าไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4"/></svg></button><button id="bX" title="ส่งออกโน้ตนี้เป็น Word" aria-label="ส่งออกโน้ตนี้เป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg></button><button id="xm" title="ส่งออกหลายโน้ตเป็น Word" aria-label="ส่งออกหลายโน้ตเป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l3 3v11H9z"/><path d="M6 7v14h9"/><path d="M13.5 8v5M11.5 11l2 2 2-2"/></svg></button></div><button id="bk">⬇ สำรองข้อมูล</button><button id="lo">ออกจากระบบ</button></div>
+ <div class="mn" id="mn" hidden><b>โน้ต</b><button id="saveT">แม่แบบ</button><button id="du" hidden>🔔 ครบกำหนด</button><button id="tr">🗑 ถังขยะ</button><b>แอปและข้อมูล</b><div class="mnr"><button id="fm" aria-label="ลดขนาดตัวอักษร" title="ลดขนาดตัวอักษร">A−</button><button id="fp" aria-label="เพิ่มขนาดตัวอักษร" title="เพิ่มขนาดตัวอักษร">A+</button><button id="snd"></button><span id="fsv" hidden>19</span></div><div class="mns" id="thr"><button type="button" data-sk="fox" title="Main" aria-label="ธีม Main" style="--a:#5F656E;--b:#E9E9E8"></button><button type="button" data-sk="sakura" title="Indigo" aria-label="ธีม Indigo" style="--a:#6C6B92;--b:#E9E8F0"></button><button type="button" data-sk="forest" title="Sage" aria-label="ธีม Sage" style="--a:#5F7562;--b:#E8EDE6"></button><button type="button" data-sk="cocoa" title="Butter" aria-label="ธีม Butter" style="--a:#836D3A;--b:#F0EDE2"></button><button type="button" data-sk="classic" title="Mist Blue" aria-label="ธีม Mist Blue" style="--a:#557387;--b:#E7ECF0"></button></div><div class="mnr"><button id="imp" title="นำเข้า Word (.docx)" aria-label="นำเข้าไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4"/></svg></button><button id="bX" title="ส่งออกโน้ตนี้เป็น Word" aria-label="ส่งออกโน้ตนี้เป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg></button><button id="xm" title="ส่งออกหลายโน้ตเป็น Word" aria-label="ส่งออกหลายโน้ตเป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l3 3v11H9z"/><path d="M6 7v14h9"/><path d="M13.5 8v5M11.5 11l2 2 2-2"/></svg></button></div><button id="bk">⬇ สำรองข้อมูล</button><button id="li" hidden>เข้าสู่ระบบ</button><button id="lo" hidden>ออกจากระบบ</button></div>
   <input type="file" id="impf" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
  <div class="flt"><input id="q" placeholder="ค้นหา ชื่อ / แท็ก" aria-label="ค้นหา"><button class="ib" id="ft" aria-label="เรียงและกรอง" title="เรียงและกรอง"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button></div>
  <div class="flt2" id="flt2" hidden><select id="srt" aria-label="เรียงลำดับ"><option value="man">เรียงเอง</option><option value="name">ชื่อ ก–ฮ</option><option value="new">แก้ไขล่าสุด</option><option value="color">ตามสี</option><option value="tag">ตามแท็ก</option></select><select id="fl" aria-label="กรอง"></select></div>
@@ -1943,10 +1943,17 @@ function sync(){
  return busy;
 }
 const showLogin=v=>{$('#login').hidden=!v};
+function authUI(){$('#lo').hidden=!user;$('#li').hidden=!!user}
+$('#li').onclick=()=>{$('#mn').hidden=true;showLogin(true)};
+$('#lcx').onclick=()=>showLogin(false);
 function signedIn(id){
  const owner=localStorage.getItem('nb1_owner');
- if(owner&&owner!==id){localStorage.removeItem('nb1');localStorage.removeItem(HK);localStorage.setItem('nb1_owner',id);location.reload();return}
- localStorage.setItem('nb1_owner',id);user=id;showLogin(false);sync();
+ if(owner!==id){
+  commit();
+  /* โน้ตที่เขียนตอนยังไม่ล็อกอิน พักไว้แยก ไม่ปนเข้าบัญชี */
+  if(!owner&&localStorage.getItem('nb1'))localStorage.setItem('nb1_guest',localStorage.getItem('nb1'));
+  localStorage.removeItem('nb1');localStorage.removeItem(HK);localStorage.setItem('nb1_owner',id);location.reload();return}
+ user=id;showLogin(false);authUI();sync();
 }
 $('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
  if(!sb){$('#lerr').textContent='ต้องต่ออินเทอร์เน็ตแล้วเปิดใหม่';return}
@@ -1958,14 +1965,15 @@ $('#lo').onclick=async()=>{
  commit();
  if(!await sync()&&!confirm('ยังซิงค์ไม่สำเร็จ ถ้าออกตอนนี้ ข้อมูลที่ยังไม่ขึ้นคลาวด์จะหาย ออกจากระบบ?'))return;
  user=null;clearTimeout(ft);await sb?.auth.signOut({scope:'local'});
- localStorage.removeItem('nb1');localStorage.removeItem(HK);localStorage.removeItem('nb1_owner');location.reload();
+ localStorage.removeItem('nb1');localStorage.removeItem(HK);localStorage.removeItem('nb1_owner');
+ const g=localStorage.getItem('nb1_guest');if(g)localStorage.setItem('nb1',g);
+ location.reload();
 };
 async function cloud(){
- const known=localStorage.getItem('nb1_owner');
- if(!known)showLogin(true);
+ authUI();
  if(!sb){stat('off');return}
  const {data}=await sb.auth.getSession();
- if(data.session)signedIn(data.session.user.id);else if(navigator.onLine)showLogin(true);else stat('off');
+ if(data.session)signedIn(data.session.user.id);else stat(navigator.onLine?'local':'off');
 }
 const wake=async()=>{if(document.visibilityState!=='visible')return;if(user)sync();else if(sb){const {data}=await sb.auth.getSession();if(data.session)signedIn(data.session.user.id)}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){commit();if(user)sync()}else wake()});
