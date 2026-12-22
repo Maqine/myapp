@@ -1093,7 +1093,7 @@ function buildPdfHTML(p,x,relURL){
   const multi=isMulti(p),has=t=>lines(t).length>0,rich=t=>paraHTML(t),toc=[];let n=0,out='';
   const box=(t,v,c='')=>has(v)?`<div class="pbox ${c} ${plain(v).length<600?'keep':''}">${t?`<h3>${E(t)}</h3>`:''}<div>${rich(v)}</div></div>`:'';
   const sec=(label,title,body,o={})=>{const id='pdf-s'+(++n);toc.push({id,t:label===title?title:label+' · '+title});
-    out+=`<table class="psec" id="${id}"><thead><tr><td>${E(label===title?label:label+' · '+title)}</td></tr></thead><tbody><tr><td><div class="phead">${o.photo?`<img src="${E(o.photo)}" alt="">`:''}<div>${o.kicker?`<span>${E(o.kicker)}</span>`:''}<h2>${E(title)}</h2>${o.sub?`<span>${E(o.sub)}</span>`:''}</div></div>${body}</td></tr></tbody></table>`};
+    out+=`<table class="psec" id="${id}"><thead><tr><td>${E(label===title?label:label+' · '+title)}</td></tr></thead><tfoot><tr><td></td></tr></tfoot><tbody><tr><td><div class="phead">${o.photo?`<img src="${E(o.photo)}" alt="">`:''}<div>${o.kicker?`<span>${E(o.kicker)}</span>`:''}<h2>${E(title)}</h2>${o.sub?`<span>${E(o.sub)}</span>`:''}</div></div>${body}</td></tr></tbody></table>`};
   if(x.set)p.settings.forEach(s=>{const walk=L=>L.map(u=>`<div class="pbox soft ${plain(u.body).length<600?'keep':''}"><h3>${E(u.t||'(ไม่มีชื่อ)')}</h3><div>${has(u.body)?rich(u.body):''}</div></div>`+walk(u.subs||[])).join('');
     sec('เซตติ้งโลก',s.title||'(ไม่มีชื่อ)',box('',s.body)+walk(s.subs||[]))});
   if(x.plot&&has(p.plot))sec('พล็อตของเรื่อง','พล็อตของเรื่อง',box('ภาพรวม',p.plot));
@@ -1115,17 +1115,16 @@ function buildPdfHTML(p,x,relURL){
   if(x.fb&&p.feedback.length)sec('ฟีดแบ็ก','ฟีดแบ็ก',p.feedback.map(f=>box([f.date,f.ep?'ตอนที่ '+f.ep:'ทั้งเรื่อง',f.done?'จัดการแล้ว':'รอจัดการ'].filter(Boolean).join('  ·  '),f.text)).join(''));
   const gen=genreChips(p.genres).join('  ·  ');
   const cover=`<div class="pcover"><h1>${E(p.name)}</h1>${gen?`<p>${E(gen)}</p>`:''}${x.info?`<div class="pbox"><div>${E(p.owner==='me'?'Maqine':'จัดทำสำหรับ '+(p.client||'ลูกค้า'))}</div><div>${E(p.status+'  ·  '+p.episodes.length+' ตอน'+(multi?'  ·  '+p.volumes.length+' เล่ม':''))}</div><div>${new Date().toLocaleDateString('th-TH',{dateStyle:'long'})}</div></div>`:''}</div>`;
-  return cover+(toc.length?`<div class="ptoc"><h2>สารบัญ</h2>${toc.map(t=>`<a href="#${t.id}">${E(t.t)}</a>`).join('')}</div>`:'')+out}
+  return cover+(toc.length?`<table class="psec ptoc"><thead><tr><td></td></tr></thead><tfoot><tr><td></td></tr></tfoot><tbody><tr><td><h2>สารบัญ</h2>${toc.map(t=>`<a href="#${t.id}">${E(t.t)}</a>`).join('')}</td></tr></tbody></table>`:'')+out}
 function pdfCSS(T){const R='#pdfRoot';return `
-@page{size:A4;margin:12mm 14mm 16mm;background:#${T.paper};@bottom-center{content:counter(page);color:#${T.mute};font:10pt Sarabun,sans-serif}}
-@page:first{@bottom-center{content:none}}
-${R}{position:absolute;left:-10000px;top:0;width:182mm;color:#${T.ink};font:12pt/1.75 Sarabun,"Noto Sans Thai",sans-serif;text-align:left;overflow-wrap:anywhere}
+@page{size:A4;margin:0;background:#${T.paper}}
+${R}{position:absolute;left:-10000px;top:0;width:210mm;color:#${T.ink};font:12pt/1.75 Sarabun,"Noto Sans Thai",sans-serif;text-align:left;overflow-wrap:anywhere}
 ${R} h1,${R} h2,${R} h3{font-family:Sarabun,"Noto Sans Thai",sans-serif;color:#${T.head};margin:0;line-height:1.5;break-after:avoid}
 ${R} h1{font-size:30pt}${R} h2{font-size:19pt}${R} h3{font-size:12pt}${R} p{margin:0 0 4px;text-indent:2em}${R} p.li,${R} p.hd{text-indent:0}${R} p.li{display:list-item;margin-left:1.5em}${R} p.hd{font-weight:700}
-${R} .pcover{height:255mm;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
-${R} .ptoc{break-before:page}${R} .ptoc a{display:block;color:#${T.ink};text-decoration:none;border-bottom:1px solid #${T.line};padding:5px 2px}
+${R} .pcover{height:290mm;padding:0 14mm;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+${R} .ptoc a{display:block;color:#${T.ink};text-decoration:none;border-bottom:1px solid #${T.line};padding:5px 2px}
 ${R} .psec{break-before:page;width:100%;table-layout:fixed;border-collapse:collapse;border:0}
-${R} .psec td{padding:0;border:0}${R} thead td{color:#${T.mute};font-size:9.5pt;padding-bottom:8px}
+${R} .psec td{padding:0 14mm;border:0}${R} .psec thead td{color:#${T.mute};font-size:9.5pt;padding-top:9mm;padding-bottom:8px}${R} .psec tfoot td{height:14mm}
 ${R} .phead{display:flex;gap:16px;align-items:center;background:#${T.soft};border-left:8px solid #${T.accent};border-radius:14px;padding:12px 18px;margin-bottom:12px;break-inside:avoid}
 ${R} .phead img{width:30mm;height:30mm;border-radius:50%;object-fit:cover}
 ${R} .pbox{background:#${T.card};border:1.5px solid #${T.line};border-radius:12px;padding:9px 15px;margin-bottom:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -1146,7 +1145,7 @@ async function exportPdf(){
     root.id='pdfRoot';root.innerHTML=buildPdfHTML(p,x,relURL);document.head.appendChild(st);document.body.appendChild(root);
     await Promise.all([...root.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
     if(document.fonts){await Promise.all(['400','700'].map(w=>document.fonts.load(w+' 12pt Sarabun','กขค').catch(()=>{})));await document.fonts.ready}
-    const page=root.querySelector('.pcover').offsetWidth/182*269;   // ความสูงพื้นที่พิมพ์ 1 หน้า
+    const page=root.querySelector('.pcover').offsetWidth/210*297;   // ความสูงพื้นที่พิมพ์ 1 หน้า
     root.querySelectorAll('.psec').forEach(t=>{const h=t.offsetHeight;if(h>page&&h<page*1.1)t.style.zoom=.9});  // ล้นนิดเดียว → ย่อให้จบในหน้า
     const title=document.title;document.title=p.name.replace(/[\\/:*?"<>|]/g,'')+'-'+today();
     addEventListener('afterprint',()=>{document.title=title;root.remove();st.remove()},{once:true});
