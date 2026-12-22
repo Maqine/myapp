@@ -1429,9 +1429,6 @@ function restoreUI(){try{const u=JSON.parse(store.get(UIKEY)||'{}'),p=S.projects
 load();try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}restoreUI();render();if(restoreSY)scrollTo(0,restoreSY);
 </script>
 <style>
-.bsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none}
-.bsw a,.bsw b{padding:3px 8px;border-radius:999px;font-size:13px;text-decoration:none;color:var(--head)}
-.bsw b{background:var(--deep);color:#eee}
 #bsMore{display:none}
 #kbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:1px;padding:5px 6px;overflow-x:auto;background:var(--card);border-top:1px solid var(--line)}
 #kbar[hidden]{display:none}
@@ -1470,11 +1467,13 @@ load();try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){
  body.typing main,body.typing #drawer .db,body.typing .mbody{padding-bottom:60px!important}
 }
 </style>
+<style>.bsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none;margin-right:auto}.bsw a,.bsw b{display:grid;place-items:center;width:40px;height:30px;padding:0;border-radius:999px;color:var(--mute,var(--muted));text-decoration:none}.bsw b{background:var(--deep);color:#eee}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 (()=>{
 const h=document.querySelector('header'),br=h.querySelector('.brand');
-br.insertAdjacentHTML('afterend','<span class="bsw"><a href="index.html">Note</a><b>Book shelf</b></span>');
+br.innerHTML='<span class="bsw"><a href="index.html" aria-label="ไป Note" title="Note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg></a><b aria-current="page" aria-label="Book shelf" title="Book shelf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM8 6h4v14H8zM13.5 6.5l3.8-1 3.5 14-3.8 1zM3 20h18"/></svg></b></span>';
+addEventListener('pagehide',()=>store.set(KEY,JSON.stringify(S)));
 h.insertAdjacentHTML('beforeend','<button id="bsMore" type="button" aria-label="ค้นหาและเมนู">⋯</button>');
 document.getElementById('bsMore').onclick=()=>h.classList.toggle('open');
 
