@@ -341,7 +341,6 @@ img.ph{width:1.5em;height:1.5em;padding:0;border-radius:50%;object-fit:cover;ver
 .shut.on{background:var(--btn);color:var(--btn-ink)}
 button.shut{cursor:pointer}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/docx@9.8.1/dist/index.iife.js"></script>
 </head>
 <body>
 <header>
@@ -362,7 +361,7 @@ button.shut{cursor:pointer}
 /* ==========================================================================
    Book shelf — single-file writer project hub
    โครงไฟล์:  0 UTIL · 1 CONSTANTS · 2 STATE/STORAGE · 3 SELECTORS · 4 ACTIONS
-              5 RENDER · 6 RELATION MAP · 7 SEARCH · 8 EXPORT DOCX · 9 BOOT
+              5 RENDER · 6 RELATION MAP · 7 SEARCH · 8 EXPORT PDF · 9 BOOT
    แก้ต่อกับ AI: ข้อมูลทั้งหมดอยู่ในตัวแปร S (บันทึกลง localStorage key "writerHub_data")
    สถานะหน้าจอ (ไม่บันทึก) อยู่ใน V.   ทุกปุ่มใช้ data-a="ชื่อฟังก์ชันใน A", ทุกช่องกรอกใช้ data-k="path"
    ========================================================================== */
@@ -620,7 +619,7 @@ const A={
   closeModal(){V.modal=null},
   exOpen(){V.modal={type:'export'}},
   exOpt(d){V.ex[d.t]=V.ex[d.t]?0:1},
-  exRun(){exportDocx();return false},
+  exRun(){exportPdf();return false},
   hideDone(){V.hideDone=!V.hideDone},
   /* ---- สำรอง / นำเข้า ---- */
   bk(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));
@@ -805,7 +804,7 @@ pg:p=>{const rw=p.type==='rw',multi=isMulti(p),pr=prog(p),w=words(p),wl=[...p.lo
 
 fb:p=>{let l=p.feedback.filter(f=>!(V.hideDone&&f.done));if(V.fbSort==='ep')l=[...l].sort((a,b)=>(parseFloat(a.ep)||9999)-(parseFloat(b.ep)||9999));
  return `<datalist id="epl">${ordEps(p).map((e,i)=>`<option value="${i+1}">${E(e.title)}</option>`).join('')}</datalist>
- <div class="row"><button class="btn y" data-a="add" data-l="feedback">+ เพิ่มโน้ต</button><button class="btn g s" data-a="hideDone">${V.hideDone?'แสดงที่จัดการแล้ว':'ซ่อนที่จัดการแล้ว'}</button><button class="btn g s" data-a="fbSort">${V.fbSort==='ep'?'เรียงตามที่เพิ่ม':'เรียงตามตอน'}</button><span class="sp"></span><span class="hint">ไม่ถูกรวมใน Docx เว้นแต่ติ๊กเลือกตอนส่งออก</span></div>
+ <div class="row"><button class="btn y" data-a="add" data-l="feedback">+ เพิ่มโน้ต</button><button class="btn g s" data-a="hideDone">${V.hideDone?'แสดงที่จัดการแล้ว':'ซ่อนที่จัดการแล้ว'}</button><button class="btn g s" data-a="fbSort">${V.fbSort==='ep'?'เรียงตามที่เพิ่ม':'เรียงตามตอน'}</button><span class="sp"></span><span class="hint">ไม่ถูกรวมใน PDF เว้นแต่ติ๊กเลือกตอนส่งออก</span></div>
  ${l.map(f=>`<div class="card" style="${f.done?'opacity:.65':''}"><div class="row"><div style="max-width:170px">${fld('วันที่','feedback.'+f.id+'.date',f.date,{type:'date'})}</div><div style="max-width:190px">${fld('ของตอนที่ (ว่าง = ทั้งเรื่อง)','feedback.'+f.id+'.ep',f.ep,{list:'epl',ph:'เช่น 3 หรือ 3-4'})}</div><label class="swt" style="color:var(--head);margin-top:20px"><input type="checkbox" data-k="feedback.${f.id}.done" data-r ${f.done?'checked':''}> จัดการแล้ว</label><span class="sp"></span>${delb('feedback',f.id)}</div>
   ${fld('ข้อความ','feedback.'+f.id+'.text',f.text,{rows:3,ph:'เช่น ลูกค้าไม่ชอบฉากนี้ / ข้อตกลงเรื่องการแก้'})}</div>`).join('')||emptyBox(ICON.fb,'ยังไม่มีโน้ต — จดข้อตกลงกับลูกค้า หรือสิ่งที่ต้องแก้ไว้ที่นี่')}`}
 };
@@ -895,10 +894,10 @@ RIGHT.info=p=>{const multi=isMulti(p),rw=p.type==='rw',tt=(t,id)=>`<div class="s
   return `${srow({id:'basic',bg:'#675976',t:p.name,chips:`<span class="chip">${p.status}</span>`,act:frmB('basic'),body:`<div class="chips">${genreChips(p.genres).map(g=>`<span class="chip">${E(g)}</span>`).join('')||'<small>ยังไม่ระบุแนว</small>'}</div><p>เจ้าของ: <b>${p.owner==='me'?'ฉันเอง':E(p.client||'ลูกค้า')}</b><br>ประเภท: <b>${rw?'รีไรท์':'เขียนใหม่'}</b><br>สถานะ: <b>${p.status}</b></p>`})}
   ${tt(ICON.vol+' เล่ม / จำนวนตอน','vols')}${vols}
   ${p.modules.plot?`${tt('≡ พล็อตของเรื่อง','plot')}${p.plot?srow({id:'plotmain',bg:'#675976',t:'เรื่องย่อ / แกนเรื่อง',body:`<div class="rt-view">${bodyV(p.plot)}</div>`}):'<p class="hint">ยังไม่มีเรื่องย่อ</p>'}${p.acts.map(a=>srow({id:a.id,t:a.title||'องก์',body:`<div class="rt-view">${bodyV(a.body)}</div>`})).join('')}`:''}`};
-TAB.info=p=>infoTop(p)+`<div class="card"><h3>▦ เปิด/ปิดหมวด</h3><p class="hint">หมวดที่ปิดจะไม่แสดงในเมนู และไม่ถูกรวมในไฟล์ Docx (ข้อมูลที่กรอกไว้ยังอยู่ครบ)</p>
+TAB.info=p=>infoTop(p)+`<div class="card"><h3>▦ เปิด/ปิดหมวด</h3><p class="hint">หมวดที่ปิดจะไม่แสดงในเมนู และไม่ถูกรวมในไฟล์ PDF (ข้อมูลที่กรอกไว้ยังอยู่ครบ)</p>
   <div class="chips">${[...TABS_ALL.map(x=>[x[0],x[1]+' '+x[2]]),['fb',ICON.fb+' ฟีดแบ็ก/โน้ตลับ']].map(([k,n])=>`<button class="chip ${p.modules[k]?'on':'o'}" data-a="mod" data-t="${k}">${p.modules[k]?'●':'○'} ${n}</button>`).join('')}</div></div>
  <div class="card"><h3>${ICON.exp} ส่งออกและจัดการ</h3><div class="row">
-  <button class="btn y" data-a="exOpen">${ICON.exp} .docx</button>
+  <button class="btn y" data-a="exOpen">${ICON.exp} PDF</button>
   ${p.status==='จบแล้ว'?'<button class="btn g" data-a="reopen">↶ เปิดกลับมาทำต่อ</button>':'<button class="btn g" data-a="close">'+ICON.arc+' ปิดเรื่อง · เก็บเข้าคลัง</button>'}
   <span class="sp"></span><button class="btn g" data-a="delp">✕ ลบโปรเจกต์</button></div></div>`;
 function epFormBody(p,e,b){return `${fld('สรุปภาพรวมตอน (ไม่บังคับ)',b+'.summary',e.summary,{rows:2,ph:'สรุปสั้น ๆ ของตอนนี้'})}
@@ -969,15 +968,15 @@ function modalHTML(){const m=V.modal;if(!m)return'';const p=P();
   if(m.type==='plot'&&p)return `<div class="mbox cardpop" style="width:min(720px,100%)"><div class="mhead" style="background:#675976;color:#E8E8E8;border-radius:22px 22px 0 0"><h3 style="margin:0;flex:1;color:#E8E8E8">≡ พล็อต — ${E(p.name)}</h3><button class="btn g s" data-a="closeModal">✕</button></div><div class="mbody"><div class="rt-view" style="padding-top:10px">${bodyV(p.plot)}</div></div><div class="mfoot"><button class="btn g" data-a="frm" data-id="plot">✎ แก้ไขพล็อต</button><span class="sp"></span></div></div>`;
   if(m.type==='export'&&p){const has={info:1,tl:p.modules.tl&&p.timeline.length,set:p.modules.set&&p.settings.length,chr:p.modules.chr&&p.chars.length,rel:p.modules.rel&&p.rel.links.length>0&&p.chars.length>1,plot:p.modules.plot&&(p.plot||p.acts.length),tr:p.modules.tr&&p.episodes.length,fb:p.modules.fb&&p.feedback.length};
     const it=[['info','หน้าปก (เจ้าของ · สถานะ · จำนวน/ความยาวตอน)'],['set','เซตติ้งโลก'],['plot','พล็อต'],['chr','ตัวละคร'],['tr','ทรีตเม้นรายตอน (พร้อมความยาวรายตอน)'],['rel','ภาคผนวก: ภาพแผนผังความสัมพันธ์'],['tl','ภาคผนวก: ไทม์ไลน์เหตุการณ์'],['fb','ภาคผนวก: ฟีดแบ็ก / โน้ตลับ (ลับ — ไม่ติ๊กไว้ให้)']];
-    return `<div class="mbox" style="width:min(520px,100%)"><div class="mhead"><h3 style="margin:0;flex:1">${ICON.exp} .docx</h3><button class="btn g s" data-a="closeModal">✕</button></div>
+    return `<div class="mbox" style="width:min(520px,100%)"><div class="mhead"><h3 style="margin:0;flex:1">${ICON.exp} PDF</h3><button class="btn g s" data-a="closeModal">✕</button></div>
     <div class="mbody"><p class="hint">เลือกส่วนที่จะรวมในไฟล์ · ลำดับ: หน้าปก → สารบัญ → เซตติ้ง → พล็อต → ตัวละคร → ทรีตเม้น (ส่วนภาคผนวกจะต่อท้าย)</p>
     ${it.map(([k,n])=>`<p style="margin:6px 0"><button class="chip ${has[k]&&V.ex[k]?'on':'o'}" ${has[k]?'':'disabled style="opacity:.45"'} data-a="exOpt" data-t="${k}">${has[k]&&V.ex[k]?'■':'□'} ${n}</button>${has[k]?'':' <small>(ไม่มีข้อมูล / ปิดหมวดไว้)</small>'}</p>`).join('')}
-    <h4 class="h" style="margin:12px 0 4px">◑ สีของเอกสาร</h4>
-    <div class="row" style="gap:12px;flex-wrap:wrap">${[['p','Primary','พื้นหลังหน้า · แถบหัวกล่อง'],['s','Secondary','พื้นกล่องเนื้อหา'],['l','Loud','สีเน้น เส้น ป้ายสถานะ']].map(([k,n,h])=>`<label class="f" style="min-width:140px"><span>${n}</span><input type="color" value="${thGet()[k]}" oninput="thSet('${k}',this.value)" style="width:100%;height:38px;padding:2px"><small class="hint">${h}</small></label>`).join('')}</div>
+    <h4 class="h" style="margin:12px 0 4px">◑ สีของเอกสาร PDF</h4>
+    <div class="row" style="gap:12px;flex-wrap:wrap">${[['p','Primary','สีชื่อหัวข้อ'],['s','Secondary','พื้นกระดาษและกล่อง'],['l','Loud','แถบข้างและเส้นกรอบ']].map(([k,n,h])=>`<label class="f" style="min-width:140px"><span>${n}</span><input type="color" value="${thGet()[k]}" oninput="thSet('${k}',this.value)" style="width:100%;height:38px;padding:2px"><small class="hint">${h}</small></label>`).join('')}</div>
     <div class="chips" style="margin:8px 0">${TH_PRE.map(([n],i)=>`<button class="chip o" onclick="thPreset(${i})">${n}</button>`).join('')}</div>
-    <div id="thPrev">${thPrevHTML()}</div><p class="hint">พื้นเข้ม → ตัวอักษรอ่อน · พื้นอ่อน → ตัวอักษรเข้ม ให้อัตโนมัติ</p>
-    <p class="hint">ไฟล์: ${E(p.name)}-${today()}.docx · ต้องต่ออินเทอร์เน็ตตอนส่งออก (โหลดไลบรารี docx)</p><p id="exmsg" class="muted"></p></div>
-    <div class="mfoot"><button class="btn y" id="exgo" data-a="exRun">${ICON.exp} .docx</button></div></div>`}
+    <div id="thPrev">${thPrevHTML()}</div><p class="hint">ระบบปรับพื้นให้อ่อนและตัวอักษรให้เข้มพอ เพื่อให้อ่านง่าย</p>
+    <p class="hint">ไฟล์: ${E(p.name)}-${today()}.pdf · กดส่งออกแล้วเลือก “บันทึกเป็น PDF” ในหน้าต่างพิมพ์</p><p id="exmsg" class="muted"></p></div>
+    <div class="mfoot"><button class="btn y" id="exgo" data-a="exRun">${ICON.exp} PDF</button></div></div>`}
   if(m.type==='import')return `<div class="mbox" style="width:min(480px,100%)"><div class="mhead"><h3 style="margin:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5"/></svg> นำเข้าข้อมูล</h3><span class="sp"></span><button class="btn g s" data-a="closeModal" aria-label="ปิด">✕</button></div>
     <div class="mbody"><p>พบ <b>${m.data.projects.length} โปรเจกต์</b> ในไฟล์ (schemaVersion ${m.data.schemaVersion})</p><ul>${m.data.projects.slice(0,8).map(p=>`<li>${E(p.name)}</li>`).join('')}</ul>
     <p class="hint">“รวมเข้ากับที่มี” ปลอดภัยที่สุด (id ซ้ำจะถูกสร้างใหม่ให้อัตโนมัติ) · “แทนที่ทั้งหมด” จะเขียนทับข้อมูลปัจจุบัน (เลิกทำได้ชั่วคราวหลังนำเข้า)</p></div>
@@ -1065,128 +1064,84 @@ function searchHTML(){const q=V.q.trim(),hits=runSearch(q),order=['โปรเ�
    ${V.pid?`<label class="swt" style="color:var(--head)"><input type="checkbox" ${V.qAll?'':'checked'} onchange="V.qAll=!this.checked;render()"> เฉพาะโปรเจกต์นี้</label>`:''}</div>
   ${order.map(g=>{const l=hits.filter(h=>h.g===g);return l.length?`<div class="sg"><h3 style="margin:0">${g}</h3><span class="chip">${l.length}</span></div>${l.map(h=>`<div class="card hit" data-a="go" data-id="${h.p.id}" data-t="${h.tab}" data-ch="${h.ch}"><b>${hl(h.title,q)}</b> <small>· ${E(h.p.name)}</small><br><span class="muted">${snip(h.text,q)}</span></div>`).join('')}`:''}).join('')||emptyBox('⌕','ไม่พบสิ่งที่ค้นหา ✧')}`}
 
-/* ---------- 8. EXPORT DOCX (ดีไซน์ใหม่: พื้นหลังเข้ม · กล่องอ่อนขอบมน) ---------- */
-/* ธีมสี Docx: ผู้ใช้เลือก 3 สี → คำนวณสีอื่นและสีตัวอักษร (อ่อน/เข้ม) ให้อัตโนมัติ */
+/* ---------- 8. EXPORT PDF (พื้นกระดาษนวล · กล่องมน · หนึ่งหัวข้อต่อหน้า) ---------- */
+/* ผู้ใช้เลือก 3 สี → ปรับให้พื้นอ่อนและตัวอักษรเข้มพอเสมอ */
 const TH_DEF={p:'#554D68',s:'#E3DFE8',l:'#BCB0D0'};
 const TH_PRE=[['ม่วงหมอก',TH_DEF],['ฟ้าหมอก',{p:'#43586A',s:'#DCE3E8',l:'#A9BFCD'}],['เขียวเสจ',{p:'#495E4F',s:'#DEE5DB',l:'#B0C2AA'}],['กุหลาบหม่น',{p:'#684C55',s:'#E8DEE0',l:'#CDAFB5'}],['ทรายอุ่น',{p:'#62543F',s:'#E6E1D7',l:'#C8B899'}]];
 const hx=h=>String(h).replace('#','').toUpperCase();
 const mixc=(a,b,t)=>{a=hx(a);b=hx(b);return[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('').toUpperCase()};
 const onC=bg=>cr(hx(bg),'E8E8E8')>=cr(hx(bg),'272235')?'E8E8E8':'272235'; // พื้นเข้ม → ตัวอักษรอ่อน · พื้นอ่อน → ตัวอักษรเข้ม
-function makeTheme(P,S,L){P=hx(softC('#'+hx(P)));S=hx(softC('#'+hx(S)));L=hx(softC('#'+hx(L)));
-  const pg=mixc(P,'232227',.72),lt=mixc(onC(pg),pg,.06),pl=mixc(lt,pg,.3),onP=onC(P),plP=mixc(onP,P,.25),
-    ink=mixc(onC(S),S,.12),mut=mixc(ink,S,.22),lav=mixc(S,P,.14),lav2=mixc(S,P,.28),dn=mixc(P,S,.7);
-  let lab=P,t=0;while(cr(lab,lav2)<4.5&&t<1){t+=.1;lab=mixc(P,ink,t)}
-  return{pg,lt,pl,plP,cream:S,lav,lav2,ink,mut,lab,deep:P,onP,but:cr(L,pg)>=3?L:lt,butP:cr(L,P)>=3?L:onP,onL:onC(L),pu:P,dn,onDn:onC(dn),sage:L,pink:lav2}}
+function makeTheme(p,s,l){p=hx(softC('#'+hx(p)));s=hx(softC('#'+hx(s)));l=hx(softC('#'+hx(l)));
+  const ink='3A3741',light=(c,min)=>{let t=0,o=c;while(cr(o,ink)<min&&t<1){t+=.05;o=mixc(c,'FFFFFF',t)}return o};
+  let head=p,t=0;const soft=light(s,8);while(cr(head,soft)<5&&t<1){t+=.05;head=mixc(p,'1F1D24',t)}
+  return{ink,head,soft,paper:light(mixc(s,'FBF9F4',.8),10),card:'FFFDF9',pale:light(mixc(s,'FFFFFF',.45),9),line:mixc(l,'FFFFFF',.35),accent:l,mute:'625D69'}}
 const thGet=()=>{if(!V.th){let t=null;try{t=JSON.parse(store.get('mq_th3')||'null')}catch(e){}V.th=t&&t.p&&t.s&&t.l?t:{...TH_DEF}}return V.th};
-function thPrevHTML(){const t=thGet(),T=makeTheme(t.p,t.s,t.l),c=h=>'#'+h;
-  return `<div style="background:${c(T.pg)};padding:10px;border-radius:12px"><div style="color:${c(T.but)};font-weight:700;border-bottom:2px solid ${c(T.but)};padding-bottom:3px;margin-bottom:8px">03 &nbsp;<span style="color:${c(T.lt)}">หัวข้อใหญ่</span></div>
-  <div style="background:${c(T.deep)};color:${c(T.onP)};padding:6px 10px;border-radius:10px 10px 0 0;font-weight:700">แถบหัวกล่อง <span style="color:${c(T.butP)}">ตอนที่ 1</span></div>
-  <div style="background:${c(T.cream)};color:${c(T.ink)};padding:8px 10px;border-radius:0 0 10px 10px"><b style="color:${c(T.lab)}">เป้าหมาย</b><br>ข้อความตัวอย่างในกล่อง <span style="background:${c(T.but)};color:${c(T.onL)};padding:0 8px;border-radius:8px;font-size:12px">เขียนแล้ว</span>
-  <div style="background:${c(T.lav)};color:${c(T.ink)};padding:5px 8px;border-radius:8px;margin-top:6px"><b style="color:${c(T.lab)}">ผม</b> สี เงิน</div></div></div>`}
+function thPrevHTML(){const t=thGet(),T=makeTheme(t.p,t.s,t.l);
+  return `<div style="background:#${T.paper};color:#${T.ink};padding:12px;border-radius:12px"><div style="background:#${T.soft};border-left:8px solid #${T.accent};border-radius:10px;padding:8px 12px;color:#${T.head};font-weight:700">ชื่อหัวข้อ</div><div style="background:#${T.card};border:1.5px solid #${T.line};border-radius:10px;padding:6px 12px;margin-top:8px"><b style="color:#${T.head}">เป้าหมาย</b><br>ข้อความตัวอย่างในกล่อง</div></div>`}
 function thSet(k,v){const t=thGet();t[k]=v;store.set('mq_th3',JSON.stringify(t));const e=document.getElementById('thPrev');if(e)e.innerHTML=thPrevHTML()}
 function thPreset(i){V.th={...TH_PRE[i][1]};store.set('mq_th3',JSON.stringify(V.th));render()}
 const DX={pg:'282235',lt:'E7E1EF',pl:'DED6EA',cream:'E7E1EF',lav:'E8E1EF',lav2:'DAD1E8',pu:'AE9CC5',deep:'675976',but:'D6CDAE',sage:'DDE5DB',pink:'EEDEE4',ink:'3F384B',mut:'716681'};
-async function cornerPngs(){ // มุมโค้ง: สี่เหลี่ยมสีของ "พื้นหลังด้านนอก" เจาะวงกลมให้โปร่งใส วางทับเซลล์สีกล่อง
-  const out={},R=16,K=4,S=R*K;
-  for(const par of [DX.pg,DX.cream,DX.lav])for(const pos of['tl','tr','bl','br']){
-    const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
-    g.fillStyle='#'+par;g.fillRect(0,0,S,S);g.globalCompositeOperation='destination-out';
-    g.beginPath();g.arc(pos[1]==='l'?S:0,pos[0]==='t'?S:0,S,0,Math.PI*2);g.fill();
-    const b=await new Promise(r=>c.toBlob(r,'image/png'));out[par+'-'+pos]=new Uint8Array(await b.arrayBuffer())}
-  return out}
-/* ---- ฝังภาษา + ปิดตรวจคำ ใน Docx (กันเส้นหยักแดงตอนลูกค้าเปิดไฟล์) ---- */
-const PF={noProof:true,language:{value:'th-TH',eastAsia:'th-TH',bidirectional:'th-TH'}};
-async function patchProofing(blob){
-  /* เพิ่มชั้นที่ 2: สั่งที่ตัวไฟล์ (settings.xml) ให้ซ่อนเส้นตรวจคำ/ไวยากรณ์ — ถ้าโหลดไม่ได้ก็ใช้ไฟล์เดิม (ชั้นแรกยังทำงานอยู่) */
-  try{
-    if(!window.JSZip)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)});
-    const z=await JSZip.loadAsync(blob);let st=await z.file('word/settings.xml').async('string');
-    if(!st.includes('hideSpellingErrors')){st=st.replace(/<w:evenAndOddHeaders|<w:compat>/,m=>'<w:hideSpellingErrors/><w:hideGrammaticalErrors/>'+m);z.file('word/settings.xml',st)}
-    // สีเริ่มต้นของ Word (หัวข้อ ลิงก์ ชุดสีธีม) → โทนนุ่ม
-    for(const n of ['word/styles.xml','word/theme/theme1.xml']){const f=z.file(n);if(!f)continue;
-      let t=await f.async('string');
-      t=t.replace(/<a:sysClr val="\w+" lastClr="(\w{6})"\s*\/>/g,'<a:srgbClr val="$1"/>')
-        .replace(/((?:w:color w:val|w:color|w:fill|srgbClr val)=")([0-9A-Fa-f]{6})"/g,(m,a,c)=>a+softC('#'+c).slice(1)+'"');
-      z.file(n,t)}
-    return await z.generateAsync({type:'blob',mimeType:blob.type||'application/vnd.openxmlformats-officedocument.wordprocessingml.document',compression:'DEFLATE'});
-  }catch(e){return blob}
-}
-function buildDocx(p,x,rel){
-  const{Document,Paragraph,TextRun,HeadingLevel,AlignmentType,Header,Footer,PageNumber,ImageRun,InternalHyperlink,Bookmark,LevelFormat}=docx;
-  const FN='Angsana New',font={ascii:FN,hAnsi:FN,cs:FN,eastAsia:FN},INK='222222',MUT='777777',C=AlignmentType.CENTER,multi=isMulti(p);
-  const run=(t,o={})=>new TextRun({text:String(t??'').replace(/\n/g,' '),font,size:o.size||32,bold:o.b,italics:o.i,color:o.c||INK,...PF});
-  const para=(k,o={})=>new Paragraph({children:[].concat(k),heading:o.h,alignment:o.al,keepNext:o.kn,pageBreakBefore:o.pb,indent:o.ind,spacing:{before:o.bf||0,after:o.af??60,line:o.ln||264,lineRule:'auto'}});
-  const has=t=>lines(t).length>0;
-  const prose=(t,o={})=>lines(t).map(z=>para(run(z,o),{ind:{firstLine:720}}));
-  const rule=()=>para(run('⁂',{c:MUT}),{al:C,bf:240,af:240});
-  const sub=(t,o={})=>para(run(t,{size:36,b:1}),{h:HeadingLevel.HEADING_2,kn:1,bf:o.bf??360,af:160,al:o.al,pb:o.pb});
-  const label=(l,t)=>has(t)?[para(run(l,{b:1}),{kn:1,bf:200}),...prose(t)]:[];
-  const fact=(l,v)=>para([run(l+'  ',{c:MUT}),run(v)],{af:20});
-  const nm=id=>(chById(p,id)||{}).name||'';
-  const toc=[],B=[];let n=0;
-  const chapter=(t,lvl=1,kicker)=>{const id='s'+(++n);toc.push({id,lvl,t:(kicker?kicker+'  ':'')+t});
-    B.push(para(run(kicker||'✦',{c:MUT}),{pb:1,al:C,bf:720,af:80}),
-      new Paragraph({heading:HeadingLevel.HEADING_1,alignment:C,keepNext:true,spacing:{before:0,after:600},children:[new Bookmark({id,children:[run(t,{size:48,b:1})]})]}))};
-
-  if(x.set&&p.settings.length){chapter('เซตติ้งโลก');
-    p.settings.forEach(s=>{B.push(sub(s.title||'(ไม่มีชื่อ)'),...prose(s.body));
-      const walk=L=>L.forEach(u=>{B.push(para(run(u.t||'(ไม่มีชื่อ)',{b:1}),{kn:1,bf:200}),...prose(u.body));walk(u.subs||[])});walk(s.subs||[])})}
-  if(x.plot&&(p.plot||p.acts.length)){chapter('พล็อตของเรื่อง');B.push(...prose(p.plot));
-    p.acts.forEach(a=>B.push(sub(a.title||'องก์'),...prose(a.body)))}
-  if(x.chr&&p.chars.length){chapter('ตัวละคร');
-    const fid=c=>p.factions.some(f=>f.id===c.faction)?c.faction:'';let first=true;
+function buildPdfHTML(p,x,relURL){
+  const multi=isMulti(p),has=t=>lines(t).length>0,rich=t=>clean(toHtml(t)),toc=[];let n=0,out='';
+  const box=(t,v,c='')=>has(v)?`<div class="pbox ${c} ${plain(v).length<600?'keep':''}">${t?`<h3>${E(t)}</h3>`:''}<div>${rich(v)}</div></div>`:'';
+  const sec=(label,title,body,o={})=>{const id='pdf-s'+(++n);toc.push({id,t:label===title?title:label+' · '+title});
+    out+=`<table class="psec" id="${id}"><thead><tr><td>${E(label===title?label:label+' · '+title)}</td></tr></thead><tbody><tr><td><div class="phead">${o.photo?`<img src="${E(o.photo)}" alt="">`:''}<div>${o.kicker?`<span>${E(o.kicker)}</span>`:''}<h2>${E(title)}</h2>${o.sub?`<span>${E(o.sub)}</span>`:''}</div></div>${body}</td></tr></tbody></table>`};
+  if(x.set)p.settings.forEach(s=>{const walk=L=>L.map(u=>`<div class="pbox soft ${plain(u.body).length<600?'keep':''}"><h3>${E(u.t||'(ไม่มีชื่อ)')}</h3><div>${has(u.body)?rich(u.body):''}</div></div>`+walk(u.subs||[])).join('');
+    sec('เซตติ้งโลก',s.title||'(ไม่มีชื่อ)',box('',s.body)+walk(s.subs||[]))});
+  if(x.plot&&(has(p.plot)||p.acts.length))sec('พล็อตของเรื่อง','พล็อตของเรื่อง',box('ภาพรวม',p.plot)+p.acts.map(a=>box(a.title||'องก์',a.body)).join(''));
+  if(x.chr){const fid=c=>p.factions.some(f=>f.id===c.faction)?c.faction:'';
     [...p.factions,{id:'',name:''}].forEach(g=>p.chars.filter(c=>fid(c)===g.id).sort((a,b)=>!!b.main-!!a.main).forEach(c=>{
-      if(!first)B.push(rule());first=false;
-      if(c.photo)B.push(para(new ImageRun({type:'jpg',data:Uint8Array.from(atob(c.photo.split(',')[1]),z=>z.charCodeAt(0)),transformation:{width:110,height:110},altText:{name:'photo',title:'photo',description:c.name||'photo'}}),{al:C,kn:1}));
-      B.push(sub((c.name||'?')+(c.nick?' ('+c.nick+')':''),{al:C,bf:120}),
-        para(run([c.role,c.main?'ตัวหลัก':'ตัวละครเสริม',g.name].filter(Boolean).join('  ·  '),{c:MUT}),{al:C,kn:1,af:200}));
-      [['อายุ',c.age],['เพศ',c.sex],['เผ่าพันธุ์',c.race],['ส่วนสูง',c.height&&c.height+' ซม.']].forEach(([l,v])=>{if(v)B.push(fact(l,v))});
-      [['ผม',c.hairC,c.hairD],['ตา',c.eyeC,c.eyeD]].forEach(([l,a,d])=>{const v=[...lines(a),...lines(d)].join(' ');if(v)B.push(fact(l,v))});
-      [['ร่างกาย',c.body],['เครื่องแต่งกาย',c.cost],['เป้าหมาย',c.goal],['นิสัย',c.pers],['ประวัติ',c.hist],['หมายเหตุ',c.other]].forEach(([l,t])=>B.push(...label(l,t)));
-    }))}
-  if(x.tr&&p.episodes.length){
-    p.volumes.forEach((v,vi)=>p.episodes.filter(e=>e.vol===v.id).forEach(e=>{
-      chapter(e.title||'(ยังไม่มีชื่อตอน)',2,(multi?(v.name||'เล่ม '+(vi+1))+' · ':'')+'ตอนที่ '+epNo(p,e.id));
-      B.push(...lines(e.summary).map(z=>para(run(z,{i:1,c:MUT}),{al:C,ind:{left:720,right:720}})));
-      e.scenes.forEach((s,j)=>{const meta=[s.place,s.chars.map(nm).filter(Boolean).join(', ')].filter(Boolean).join('  ·  ');
-        if(j||has(e.summary))B.push(rule());
-        if(meta)B.push(para(run(meta,{c:MUT,i:1}),{kn:1,af:160}));
-        B.push(...prose(s.detail))})}))}
-  if(x.rel&&rel){chapter('แผนผังความสัมพันธ์');B.push(para(new ImageRun({type:'png',data:rel.data,transformation:{width:520,height:Math.round(520*rel.h/rel.w)},altText:{name:'map',title:'map',description:'แผนผังความสัมพันธ์ตัวละคร'}}),{al:C}))}
-  if(x.tl&&p.timeline.length){chapter('ไทม์ไลน์เหตุการณ์');
-    p.timeline.forEach(e=>B.push(para([run((e.when||'-')+'   ',{c:MUT}),run(e.title||'-',{b:1})],{bf:280,kn:1}),...prose(e.detail)))}
-  if(x.fb&&p.feedback.length){chapter('ฟีดแบ็ก');
-    p.feedback.forEach(f=>B.push(para(run([f.date,f.ep?'ตอนที่ '+f.ep:'ทั้งเรื่อง',f.done?'จัดการแล้ว':'รอจัดการ'].join('  ·  '),{c:MUT}),{bf:280,kn:1}),...prose(f.text)))}
-
+      const facts=[['อายุ',c.age],['เพศ',c.sex],['เผ่าพันธุ์',c.race],['ส่วนสูง',c.height&&c.height+' ซม.']].filter(f=>f[1]).map(([l,v])=>`<div><b>${l}</b>${E(v)}</div>`).join('');
+      const join=(a,b)=>[a,b].filter(has).map(rich).join('<br>');
+      const look=[['ผม',join(c.hairC,c.hairD)],['ตา',join(c.eyeC,c.eyeD)]].filter(f=>f[1]).map(([l,v])=>`<div><b>${l}</b> ${v}</div>`).join('');
+      sec('ตัวละคร',(c.name||'?')+(c.nick?' ('+c.nick+')':''),(facts?`<div class="facts">${facts}</div>`:'')+(look?`<div class="pbox keep">${look}</div>`:'')+
+        [['ร่างกาย',c.body],['เครื่องแต่งกาย',c.cost],['เป้าหมาย',c.goal],['นิสัย',c.pers],['ประวัติ',c.hist],['หมายเหตุ',c.other]].map(([l,t])=>box(l,t)).join(''),
+        {photo:c.photo,sub:[c.role,c.main?'ตัวหลัก':'ตัวละครเสริม',g.name].filter(Boolean).join('  ·  ')})}))}
+  if(x.tr)p.volumes.forEach((v,vi)=>p.episodes.filter(e=>e.vol===v.id).forEach(e=>{
+    sec('ตอนที่ '+epNo(p,e.id),e.title||'(ยังไม่มีชื่อตอน)',box('สรุปตอน',e.summary,'soft')+
+      e.scenes.map((s,j)=>box(['ฉาก '+(j+1),s.place,s.chars.map(id=>(chById(p,id)||{}).name).filter(Boolean).join(', ')].filter(Boolean).join('  ·  '),s.detail)).join(''),
+      {kicker:(multi?(v.name||'เล่ม '+(vi+1))+' · ':'')+'ตอนที่ '+epNo(p,e.id)})}));
+  if(x.rel&&relURL)sec('แผนผังความสัมพันธ์','แผนผังความสัมพันธ์',`<img class="map" src="${relURL}" alt="แผนผังความสัมพันธ์ตัวละคร">`);
+  if(x.tl&&p.timeline.length)sec('ไทม์ไลน์เหตุการณ์','ไทม์ไลน์เหตุการณ์',p.timeline.map(e=>`<div class="pbox keep"><h3>${E((e.when||'-')+'  ·  '+(e.title||'-'))}</h3><div>${has(e.detail)?rich(e.detail):''}</div></div>`).join(''));
+  if(x.fb&&p.feedback.length)sec('ฟีดแบ็ก','ฟีดแบ็ก',p.feedback.map(f=>box([f.date,f.ep?'ตอนที่ '+f.ep:'ทั้งเรื่อง',f.done?'จัดการแล้ว':'รอจัดการ'].filter(Boolean).join('  ·  '),f.text)).join(''));
   const gen=genreChips(p.genres).join('  ·  ');
-  const cover=[para(run('✦',{size:36,c:MUT}),{al:C,bf:3600,af:480}),para(run(p.name,{size:72,b:1}),{al:C,af:240}),
-    ...(gen?[para(run(gen,{c:MUT}),{al:C})]:[])];
-  if(x.info)cover.push(para(run(p.owner==='me'?'Maqine':'จัดทำสำหรับ '+(p.client||'ลูกค้า')),{al:C,bf:3600}),
-    para(run(p.status+'  ·  '+p.episodes.length+' ตอน'+(multi?'  ·  '+p.volumes.length+' เล่ม':''),{c:MUT}),{al:C}),
-    para(run(new Date().toLocaleDateString('th-TH',{dateStyle:'long'}),{c:MUT}),{al:C}));
-  const T=[para(run('สารบัญ',{size:48,b:1}),{al:C,bf:720,af:480}),...toc.map(t=>para(new InternalHyperlink({anchor:t.id,children:[run(t.t,{b:t.lvl===1})]}),{af:80,ind:{left:t.lvl===2?480:0}}))];
-  const page={size:{width:11906,height:16838},margin:{top:1700,bottom:1700,left:1900,right:1900}};
-  const hs=(id,name,size)=>({id,name,basedOn:'Normal',next:'Normal',quickFormat:true,run:{font,size,bold:true,color:INK}});
-  const small=k=>new Paragraph({alignment:C,children:[new TextRun({font,size:24,color:MUT,...k})]});
-  return new Document({creator:'Book shelf',title:p.name,
-    styles:{default:{document:{run:{font,size:32,color:INK,...PF}}},paragraphStyles:[hs('Heading1','Heading 1',48),hs('Heading2','Heading 2',36)]},
-    numbering:{config:[{reference:'bul',levels:[{level:0,format:LevelFormat.BULLET,text:'•',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:720,hanging:260}}}}]}]},
-    sections:[{properties:{page},children:cover},
-      {properties:{page:{...page,pageNumbers:{start:1}}},headers:{default:new Header({children:[small({text:p.name})]})},
-       footers:{default:new Footer({children:[small({children:[PageNumber.CURRENT]})]})},children:[...T,...B]}]});
-}
-function relThemed(o){const c='#'+DX.cream,i='#'+DX.ink;
-  return{...o,svg:o.svg.replace(/(fill|stroke)="#E7E1EF"/g,`$1="${c}"`).replace(/(font-size="1[35]"[^>]*?)fill="#3F384B"/g,`$1fill="${i}"`)}}
-async function exportDocx(){
+  const cover=`<div class="pcover"><h1>${E(p.name)}</h1>${gen?`<p>${E(gen)}</p>`:''}${x.info?`<div class="pbox"><div>${E(p.owner==='me'?'Maqine':'จัดทำสำหรับ '+(p.client||'ลูกค้า'))}</div><div>${E(p.status+'  ·  '+p.episodes.length+' ตอน'+(multi?'  ·  '+p.volumes.length+' เล่ม':''))}</div><div>${new Date().toLocaleDateString('th-TH',{dateStyle:'long'})}</div></div>`:''}</div>`;
+  return cover+(toc.length?`<div class="ptoc"><h2>สารบัญ</h2>${toc.map(t=>`<a href="#${t.id}">${E(t.t)}</a>`).join('')}</div>`:'')+out}
+function pdfCSS(T){const R='#pdfRoot';return `
+@page{size:A4;margin:12mm 14mm 16mm;background:#${T.paper};@bottom-center{content:counter(page);color:#${T.mute};font:10pt Sarabun,sans-serif}}
+@page:first{@bottom-center{content:none}}
+${R}{position:absolute;left:-10000px;top:0;width:182mm;color:#${T.ink};font:12pt/1.75 Sarabun,"Noto Sans Thai",sans-serif;text-align:left;overflow-wrap:anywhere}
+${R} h1,${R} h2,${R} h3{font-family:Sarabun,"Noto Sans Thai",sans-serif;color:#${T.head};margin:0;line-height:1.5;break-after:avoid}
+${R} h1{font-size:30pt}${R} h2{font-size:19pt}${R} h3{font-size:12pt}${R} p{margin:0 0 4px}
+${R} .pcover{height:255mm;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+${R} .ptoc{break-before:page}${R} .ptoc a{display:block;color:#${T.ink};text-decoration:none;border-bottom:1px solid #${T.line};padding:5px 2px}
+${R} .psec{break-before:page;width:100%;table-layout:fixed;border-collapse:collapse;border:0}
+${R} .psec td{padding:0;border:0}${R} thead td{color:#${T.mute};font-size:9.5pt;padding-bottom:8px}
+${R} .phead{display:flex;gap:16px;align-items:center;background:#${T.soft};border-left:8px solid #${T.accent};border-radius:14px;padding:12px 18px;margin-bottom:12px;break-inside:avoid}
+${R} .phead img{width:30mm;height:30mm;border-radius:50%;object-fit:cover}
+${R} .pbox{background:#${T.card};border:1.5px solid #${T.line};border-radius:12px;padding:9px 15px;margin-bottom:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+${R} .soft,${R} .facts>div{background:#${T.pale}}${R} .keep{break-inside:avoid}
+${R} .facts{display:flex;gap:8px;margin-bottom:10px}${R} .facts>div{flex:1;border-radius:10px;text-align:center;padding:5px}${R} .facts b{display:block;color:#${T.head};font-size:10pt}
+${R} img.map{display:block;max-width:100%;max-height:200mm;margin:auto}
+@media print{html,body{background:#${T.paper}!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important;overflow:visible!important}
+body>*:not(#pdfRoot){display:none!important}${R}{position:static;width:auto}
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}`}
+async function exportPdf(){
   const p=P(),msg=$('#exmsg'),btn=$('#exgo'),say=t=>{if(msg)msg.textContent=t;else alert(t)};
-  if(!window.docx){say('ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อส่งออก Docx');return}
-  try{if(btn)btn.disabled=true;say('กำลังสร้างไฟล์…');
-    const m=p.modules,x={info:V.ex.info,set:V.ex.set&&m.set,chr:V.ex.chr&&m.chr,rel:V.ex.rel&&m.rel,plot:V.ex.plot&&m.plot,tl:V.ex.tl&&m.tl,tr:V.ex.tr&&m.tr,fb:V.ex.fb&&m.fb};
-    Object.assign(DX,makeTheme(thGet().p,thGet().s,thGet().l));
-    const rel=(x.rel&&p.rel.links.length&&p.chars.length>1)?await svgToPng(relThemed(relSvgString(p,0))):null;
-    const blob=await patchProofing(await docx.Packer.toBlob(buildDocx(p,x,rel))),a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);a.download=p.name.replace(/[\\/:*?"<>|]/g,'')+'-'+today()+'.docx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    say('ส่งออกแล้ว ✓')}
+  try{if(btn)btn.disabled=true;say('กำลังจัดหน้า…');
+    const m=p.modules,x={info:V.ex.info};['set','chr','rel','plot','tl','tr','fb'].forEach(k=>x[k]=V.ex[k]&&m[k]);
+    let relURL='';if(x.rel&&p.rel.links.length&&p.chars.length>1){const r=await svgToPng(relSvgString(p,0));
+      relURL=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(new Blob([r.data],{type:'image/png'}))})}
+    document.querySelectorAll('#pdfRoot,#pdfCSS').forEach(n=>n.remove());
+    const st=document.createElement('style'),root=document.createElement('div');st.id='pdfCSS';st.textContent=pdfCSS(makeTheme(thGet().p,thGet().s,thGet().l));
+    root.id='pdfRoot';root.innerHTML=buildPdfHTML(p,x,relURL);document.head.appendChild(st);document.body.appendChild(root);
+    await Promise.all([...root.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+    if(document.fonts){await Promise.all(['400','700'].map(w=>document.fonts.load(w+' 12pt Sarabun','กขค').catch(()=>{})));await document.fonts.ready}
+    const page=root.querySelector('.pcover').offsetWidth/182*269;   // ความสูงพื้นที่พิมพ์ 1 หน้า
+    root.querySelectorAll('.psec').forEach(t=>{const h=t.offsetHeight;if(h>page&&h<page*1.1)t.style.zoom=.9});  // ล้นนิดเดียว → ย่อให้จบในหน้า
+    const title=document.title;document.title=p.name.replace(/[\\/:*?"<>|]/g,'')+'-'+today();
+    addEventListener('afterprint',()=>{document.title=title;root.remove();st.remove()},{once:true});
+    say('ในหน้าต่างพิมพ์ ให้เลือก “บันทึกเป็น PDF”');window.print()}
   catch(e){say('ส่งออกไม่สำเร็จ: '+e.message)}finally{const b=$('#exgo');if(b)b.disabled=false}
 }
 
