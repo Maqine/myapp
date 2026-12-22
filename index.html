@@ -836,6 +836,12 @@ body #tpan #pop #pC .bhr input{flex:none;width:104px;height:34px}
 #tabs button.on::before,#tabs button.on::after{content:"";position:absolute;bottom:0;width:10px;height:10px;pointer-events:none}
 #tabs button.on::before{left:-10px;background:radial-gradient(circle at 0 0,transparent 10px,var(--accbg) 10.5px)}
 #tabs button.on::after{right:-10px;background:radial-gradient(circle at 100% 0,transparent 10px,var(--accbg) 10.5px)}
+.trz{position:fixed;z-index:13;width:28px;height:28px;transform:translate(-50%,-50%);touch-action:none;display:grid;place-items:center}
+.trz[hidden]{display:none}
+.trz::after{content:"";width:6px;height:20px;border-radius:4px;background:var(--acc);box-shadow:0 0 0 2px var(--page)}
+.trz-r::after{width:20px;height:6px}
+.trz-t::after{width:14px;height:14px;border-radius:50%}
+#tq button[data-t="del"],#tq button[data-t="rs"]{font-size:12px;padding:0 8px}
 </style>
 <meta name="theme-color" content="#86B4D6">
 <meta name="apple-mobile-web-app-title" content="Note">
@@ -898,7 +904,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  <div class="top">
   <button class="menu" id="menu" aria-label="เปิดรายการแฟ้ม">☰</button>
   <h1 id="ttl">สมุดโน้ต</h1><button id="ed2" aria-label="แก้ไขชื่อ สี แท็ก จัดลำดับ ลบ" hidden>⋯</button>
-  <button id="dm" aria-label="สลับโหมดสว่าง มืด"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button><button id="fc" aria-label="โหมดโฟกัส อ่านลื่น" title="โหมดโฟกัส"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.5"/><path d="M3 6v12M21 6v12" style="stroke-width:1.5;opacity:.4"/></svg></button><button id="tts" aria-label="อ่านออกเสียง" title="อ่านออกเสียง" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button id="sv" aria-label="บันทึก">💾 บันทึก</button>
+  <a href="bookshelf.html" aria-label="ไป Book shelf" title="Book shelf" style="text-decoration:none;flex:none;padding:6px 8px;font-size:18px">📚</a><button id="dm" aria-label="สลับโหมดสว่าง มืด"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button><button id="fc" aria-label="โหมดโฟกัส อ่านลื่น" title="โหมดโฟกัส"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.5"/><path d="M3 6v12M21 6v12" style="stroke-width:1.5;opacity:.4"/></svg></button><button id="tts" aria-label="อ่านออกเสียง" title="อ่านออกเสียง" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button id="sv" aria-label="บันทึก">💾 บันทึก</button>
  </div>
   <div id="ttsb" hidden><button id="ttP" aria-label="ย่อหน้าก่อนหน้า"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5L9 12l10 7z"/></svg></button><button id="ttG" aria-label="เล่น หยุด"></button><button id="ttN" aria-label="ย่อหน้าถัดไป"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button><span id="ttC"></span><select id="ttR" aria-label="ความเร็ว"><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><select id="ttV" aria-label="เสียง"></select><button id="ttD" aria-label="สอนคำอ่าน" title="สอนคำอ่าน">คำอ่าน</button><button id="ttX" aria-label="ปิดการอ่านออกเสียง">✕</button></div>
  <div id="tpan"><div id="tph" title="ลากเพื่อย้าย ดับเบิลคลิกเพื่อรีเซ็ต" aria-hidden="true"></div>
@@ -992,7 +998,7 @@ function save(){
 function store(){try{localStorage.setItem('nb1',JSON.stringify(S))}catch(e){toast('พื้นที่ในเครื่องเต็ม')}}
 function flush(now){clearTimeout(ft);ft=setTimeout(sync,now?0:900)}
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2400)}
-const OK=/^(P|H1|H2|H3|UL|OL|LI|B|I|U|STRONG|EM|SPAN|BR|DIV|FONT|TABLE|TBODY|THEAD|TR|TD|TH)$/;
+const OK=/^(P|H1|H2|H3|UL|OL|LI|B|I|U|STRONG|EM|SPAN|BR|DIV|FONT|TABLE|TBODY|THEAD|TR|TD|TH|COLGROUP|COL)$/;
 function sani(h){const d=hdoc(h).body;
  (function w(p){[...p.children].forEach(c=>{if(c.tagName==='A'){lkClean(c);return}if(!OK.test(c.tagName)){c.remove();return}
   [...c.attributes].forEach(a=>{const k=a.name;if(!(k==='class'||k==='style'||k==='data-d'||(k==='data-n'&&c.tagName==='P')||(k==='data-o'&&c.tagName==='LI')||((k==='colspan'||k==='rowspan')&&/^(TD|TH)$/.test(c.tagName)))||(k==='style'&&/url|expression|@import/i.test(a.value)))c.removeAttribute(k)});if(c.style&&c.style.fontFamily){c.style.removeProperty('font-family');if(!c.getAttribute('style'))c.removeAttribute('style')}w(c)})})(d);
@@ -1200,7 +1206,51 @@ function listEl(){let n=getSelection().anchorNode;while(n&&n!==ed){if(/^(UL|OL)$
 function lst(){const l=listEl();return !l?'':l.nodeName==='OL'?'o':l.classList.contains('cl')?'c':'u'}
 /* ปุ่มสไตล์เดียว: H1 → H2 → H3 → Aa → aa → วนกลับ */
 const ST=['h1','h2','h3','p','wh'],STN={h1:'H1',h2:'H2',h3:'H3',p:'Aa',wh:'aa'},STT={h1:'หัวข้อใหญ่',h2:'หัวข้อรอง',h3:'หัวข้อย่อย',p:'ปกติ',wh:'กระซิบ'};
-function bkey(){let n=getSelection().anchorNode;n=topOf(n);
+const BLK=/^(P|H1|H2|H3|DIV|UL|OL|TABLE)$/;
+/* จัดโครงสร้างให้เรียบ: ไม่ให้บล็อกซ้อนบล็อก และข้อความลอยต้องอยู่ใน <p> เสมอ */
+function normBlocks(){
+ const plain=e=>e.tagName==='DIV'&&[...e.classList].every(c=>c==='wh'||c==='bm');
+ const nested=e=>/^(P|H1|H2|H3|DIV)$/.test(e.tagName)&&[...e.children].some(c=>BLK.test(c.tagName));
+ const loose=n=>n.nodeType===3?!!n.data.trim():n.nodeType===1&&/^(SPAN|B|I|U|S|STRONG|EM|FONT|A|BR|SUB|SUP|MARK)$/.test(n.tagName);
+ if(![...ed.childNodes].some(n=>loose(n)||(n.nodeType===1&&(plain(n)||nested(n)))))return;
+ const s=getSelection(),had=s.rangeCount&&ed.contains(s.anchorNode),a=had?s.anchorNode:null,o=had?s.anchorOffset:0,
+  mark=had&&a.nodeType===1?(a.childNodes[o]||a.lastChild):null;
+ const move=(from,to)=>{while(from.firstChild)to.appendChild(from.firstChild)};
+ const asP=e=>{const p=document.createElement('p');[...e.attributes].forEach(x=>p.setAttribute(x.name,x.value));move(e,p);e.replaceWith(p);return p};
+ for(let k=0;k<8;k++){let again=false;
+  [...ed.children].forEach(e=>{
+   if(nested(e)){let run=null;[...e.childNodes].forEach(c=>{
+      if(c.nodeType===1&&BLK.test(c.tagName)){run=null;e.before(c)}
+      else if(c.nodeName!=='BR'&&(c.nodeType!==3||c.data.trim())){if(!run){run=e.cloneNode(false);e.before(run)}run.appendChild(c)}
+      else if(run)run.appendChild(c)});e.remove();again=true}
+   else if(plain(e)){asP(e);again=true}});
+  if(!again)break}
+ let run=null;[...ed.childNodes].forEach(n=>{if(loose(n)){if(!run){run=document.createElement('p');n.before(run)}run.appendChild(n)}else run=null});
+ ed.querySelectorAll(':scope>p,:scope>h1,:scope>h2,:scope>h3').forEach(p=>{p.style.removeProperty('text-indent');if(!p.getAttribute('style'))p.removeAttribute('style');if(!p.firstChild)p.appendChild(document.createElement('br'))});
+ if(had){let n=a,off=o;if(mark&&mark.isConnected){n=mark.parentNode;off=[...n.childNodes].indexOf(mark)}
+  if(n&&n.isConnected&&n!==ed){const r=document.createRange();r.setStart(n,Math.min(off,n.nodeType===3?n.length:n.childNodes.length));r.collapse(true);s.removeAllRanges();s.addRange(r);range=r.cloneRange()}}}
+/* เปลี่ยนสไตล์โดยสลับแท็กของบล็อกตรงๆ ไม่ใช้ formatBlock (ต้นเหตุของการซ้อนกัน) */
+function setStyle(k){
+ normBlocks();const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))return;
+ const r=s.getRangeAt(0),a=r.startContainer,ao=r.startOffset,b=r.endContainer,bo=r.endOffset,tag=k==='wh'?'p':k;
+ const el=a.nodeType===1?a:a.parentElement,cell=el.closest('td,th');let list;
+ if(cell&&ed.contains(cell)){list=[...cell.children].filter(c=>/^(P|H1|H2|H3|DIV)$/.test(c.tagName));
+  if(!list.length){const w=document.createElement('p');while(cell.firstChild)w.appendChild(cell.firstChild);cell.appendChild(w);list=[w]}}
+ else{if(el.closest('li')){toast('เอารายการจุดออกก่อน แล้วค่อยเปลี่ยนสไตล์');return}
+  list=[...ed.children].filter(c=>/^(P|H1|H2|H3)$/.test(c.tagName)&&!c.matches('.bb,.nr')&&(r.intersectsNode(c)||c===a))}
+ if(!list.length){toast('บล็อกนี้เปลี่ยนสไตล์ไม่ได้');return}
+ const map=new Map();
+ list.forEach(x=>{const n=document.createElement(tag);[...x.attributes].forEach(t=>n.setAttribute(t.name,t.value));
+  n.classList.toggle('wh',k==='wh');if(!n.getAttribute('class'))n.removeAttribute('class');
+  while(x.firstChild)n.appendChild(x.firstChild);
+  n.querySelectorAll('[style]').forEach(y=>{['font-size','font-weight','line-height'].forEach(q=>y.style.removeProperty(q));if(!y.getAttribute('style'))y.removeAttribute('style')});
+  if(!n.firstChild)n.appendChild(document.createElement('br'));x.replaceWith(n);map.set(x,n)});
+ const fix=(n,o)=>{n=map.get(n)||n;if(!n.isConnected||n===cell){n=map.values().next().value;o=0}return[n,Math.min(o,n.nodeType===3?n.length:n.childNodes.length)]};
+ const q=document.createRange();q.setStart(...fix(a,ao));q.setEnd(...fix(b,bo));s.removeAllRanges();s.addRange(q);range=q.cloneRange()}
+function bkey(){let n=getSelection().anchorNode;
+ let c=n&&(n.nodeType===3?n.parentElement:n);c=c&&c.closest&&c.closest('p,h1,h2,h3,td,th');
+ if(c&&/^(TD|TH)$/.test(c.tagName))c=c.querySelector(':scope>p,:scope>h1,:scope>h2,:scope>h3');
+ n=c&&c!==ed&&ed.contains(c)?c:topOf(n);
  if(!n||n.nodeType!==1)return'p';return n.tagName==='H1'?'h1':n.tagName==='H2'?'h2':n.tagName==='H3'?'h3':n.classList.contains('wh')?'wh':'p'}
 function tsync(){
  document.querySelectorAll('#tpan [data-c]').forEach(b=>{let on=false;try{on=document.queryCommandState(b.dataset.c)}catch(e){}b.classList.toggle('on',on)});
@@ -1215,9 +1265,15 @@ const AL={j:{n:'เต็มแนว',i:AI('M4 6h16M4 10h16M4 14h16M4 18h16'),c
  r:{n:'ชิดขวา',i:AI('M4 6h16M10 10h10M4 14h16M10 18h10'),cmd:'justifyRight',nx:'c'},
  c:{n:'กลางหน้า',i:AI('M4 6h16M7 10h10M4 14h16M7 18h10'),cmd:'justifyCenter',nx:'j'}};
 function alState(){let n=getSelection().anchorNode;if(n&&n.nodeType===3)n=n.parentNode;
- while(n&&n!==ed&&!/^(P|H1|H2|H3|LI|DIV)$/.test(n.nodeName))n=n.parentNode;
+ while(n&&n!==ed&&!/^(P|H1|H2|H3|LI|DIV|TD|TH)$/.test(n.nodeName))n=n.parentNode;
  if(!n||n===ed||!ed.contains(n))return'j';const a=getComputedStyle(n).textAlign;return a==='center'?'c':(a==='right'||a==='end')?'r':'j'}
 let selKeep=null;
+function alignNext(){const nx=AL[alState()].nx,s=getSelection();if(!s.rangeCount)return;const r=s.getRangeAt(0);
+ let el=s.anchorNode;if(el.nodeType===3)el=el.parentElement;const cur=el.closest('td,th');
+ if(!cur||!ed.contains(cur)){document.execCommand(AL[nx].cmd);return}
+ const v={j:'justify',r:'right',c:'center'}[nx];
+ const cells=r.collapsed?[cur]:[...cur.closest('table').querySelectorAll('td,th')].filter(c=>c===cur||r.intersectsNode(c));
+ cells.forEach(c=>{c.style.textAlign=v;c.querySelectorAll('p,div,h1,h2,h3').forEach(x=>x.style.textAlign=v)})}
 document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&ed.contains(s.anchorNode)){range=s.getRangeAt(0).cloneRange();if(!range.collapsed)selKeep=range.cloneRange();tsync()}});
 function restore(){if(!range)return;ed.focus();const s=getSelection();s.removeAllRanges();s.addRange(range)}
 let pp='';
@@ -1232,13 +1288,12 @@ function listCycle(){
 $('#tpan').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||ed.hidden)return;
  if(b.dataset.c){restore();document.execCommand(b.dataset.c);changed()}
- else if(b.id==='bL'){restore();listCycle();changed();tsync()}
-  else if(b.id==='bAl'){restore();document.execCommand(AL[AL[alState()].nx].cmd);changed();tsync()}
+ else if(b.id==='bL'){restore();listCycle();normBlocks();changed();tsync()}
+  else if(b.id==='bAl'){restore();alignNext();changed();tsync()}
 });
 $('#pA').addEventListener('click',e=>{
  const b=e.target.closest('#bSt');if(!b||ed.hidden)return;restore();
- const k=ST[(ST.indexOf(bkey())+1)%ST.length];document.execCommand('formatBlock',false,k==='wh'?'<p>':'<'+k+'>');
- const s=getSelection();if(s.rangeCount){const r=s.getRangeAt(0);[...ed.children].filter(c=>r.intersectsNode(c)&&/^(P|H1|H2|H3|DIV)$/.test(c.tagName)).forEach(c=>c.classList.toggle('wh',k==='wh'))}
+ setStyle(ST[(ST.indexOf(bkey())+1)%ST.length]);
  popv();changed();tsync();
 });
 ['pointerdown','mousedown'].forEach(t=>ed.addEventListener(t,e=>{const li=e.target;if(li.matches&&li.matches('ul.cl>li')&&e.clientX<li.getBoundingClientRect().left)e.preventDefault()}));
@@ -1310,7 +1365,7 @@ function cleanLists(){
  let n=getSelection().anchorNode;while(n&&n!==ed&&n.nodeName!=='LI')n=n.parentNode;
  if(n&&n.nodeName==='LI'&&n.classList.contains('done')&&!n.textContent.trim()){n.classList.remove('done');n.removeAttribute('data-o')}
 }
-function changed(){bbRuns(ed);fixSize();cleanLists();markDue();wc();dedupBm();bmChip();
+function changed(){normBlocks();bbRuns(ed);fixSize();cleanLists();markDue();wc();dedupBm();bmChip();
  if(ed.firstChild&&ed.firstChild.nodeType===3)document.execCommand('formatBlock',false,'<p>');
  if(!ed.innerHTML.trim()||ed.innerHTML==='<br>')ed.innerHTML='<p><br></p>';uQueue();
  const n=node(S.sel);if(!n)return;clearTimeout(t0);t0=setTimeout(commit,350);pendId=n.id;
@@ -1338,6 +1393,18 @@ function tbar(){S.tb=true;$('#tpan').hidden=false;if(!pp&&innerWidth>=860)pp='a'
 $('#tpan').addEventListener('mousedown',e=>{if(!/^(SELECT|INPUT)$/.test(e.target.tagName))e.preventDefault()});
 tbar();
 ed.addEventListener('input',changed);
+/* Enter บนจุดว่าง หรือ Backspace หน้าจุด (ชั้นนอกสุด) = กลับเป็นย่อหน้าปกติ */
+ed.addEventListener('keydown',e=>{if((e.key!=='Enter'&&e.key!=='Backspace')||e.defaultPrevented||e.isComposing||e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;
+ const s=getSelection();if(!s.rangeCount||!s.isCollapsed)return;let el=s.anchorNode;if(el.nodeType===3)el=el.parentElement;
+ const li=el&&el.closest('li');if(!li||!ed.contains(li))return;const ul=li.parentElement;if(ul.parentElement.closest('li'))return;
+ const empty=!li.textContent.replace(/\u200B/g,'').trim()&&!li.querySelector('ul,ol,img,a');
+ if(e.key==='Enter'){if(!empty)return}else{const r=document.createRange();r.setStart(li,0);r.setEnd(s.anchorNode,s.anchorOffset);if(r.toString().replace(/\u200B/g,''))return}
+ e.preventDefault();const p=document.createElement('p'),subs=[];
+ [...li.childNodes].forEach(c=>{if(/^(UL|OL)$/.test(c.nodeName))subs.push(c);else if(/^(P|DIV)$/.test(c.nodeName)){while(c.firstChild)p.appendChild(c.firstChild)}else p.appendChild(c)});
+ if(!p.textContent&&!p.querySelector('img'))p.innerHTML='<br>';
+ const rest=ul.cloneNode(false);while(li.nextSibling)rest.appendChild(li.nextSibling);
+ li.remove();ul.after(p);let last=p;subs.forEach(x=>{last.after(x);last=x});if(rest.children.length)last.after(rest);if(!ul.children.length)ul.remove();
+ const r=document.createRange();r.setStart(p,0);r.collapse(true);s.removeAllRanges();s.addRange(r);range=r.cloneRange();changed();tsync()});
 ed.addEventListener('paste',e=>{
  e.preventDefault();const t=(e.clipboardData.getData('text/plain')||'').replace(/\r/g,'');
  t.split('\n').forEach((l,i)=>{if(i)document.execCommand('insertParagraph');if(l)document.execCommand('insertText',false,l)});
@@ -2613,7 +2680,8 @@ function tInsert(rows,cols){
  caretIn(t.rows[0].cells[0],false);changed();tqSync()}
 function tAddRow(cell){const t=cell.closest('table'),g=tGrid(t),R=cell._r+(cell.rowSpan||1)-1,W=Math.max(0,...g.map(r=>r.length)),tr=document.createElement('tr'),seen=new Set();
  for(let c=0;c<W;c++){const x=g[R]&&g[R][c];
-  if(x&&x._r+(x.rowSpan||1)-1>R){if(!seen.has(x)){seen.add(x);x.rowSpan=(x.rowSpan||1)+1}}else tr.appendChild(mkCell('td'))}
+  if(x&&x._r+(x.rowSpan||1)-1>R){if(!seen.has(x)){seen.add(x);x.rowSpan=(x.rowSpan||1)+1}}else if(!x)tr.appendChild(mkCell('td'));
+  else if(!seen.has(x)){seen.add(x);const n=mkCell('td');if((x.colSpan||1)>1)n.colSpan=x.colSpan;n.style.textAlign=x.style.textAlign;if(!n.getAttribute('style'))n.removeAttribute('style');tr.appendChild(n)}}
  const ref=t.rows[R];ref.parentNode.insertBefore(tr,ref.nextSibling);return tr.cells[0]||cell}
 function tAddCol(cell){const t=cell.closest('table'),g=tGrid(t),C=cell._c+(cell.colSpan||1)-1,seen=new Set();let first=null;
  g.forEach((row,r)=>{const x=row[C];if(!x||seen.has(x))return;seen.add(x);
@@ -2653,6 +2721,32 @@ function tHead(cell){const t=cell.closest('table'),row=t.rows[0];if(!row)return 
 const tInk=h=>{const c=i=>{const x=parseInt(h.slice(i,i+2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)},l=.2126*c(1)+.7152*c(3)+.0722*c(5);return l>.5?'#1B2530':'#FFFFFF'};
 function tColor(t,h){t.style.setProperty('--tc',h);t.style.setProperty('--tt',tInk(h))}
 
+/* ปรับขนาดด้วยการลาก: ขอบขวาเซลล์=ความกว้างคอลัมน์ ขอบล่าง=ความสูงแถว มุมตาราง=ความกว้างทั้งตาราง */
+const tH={};let tDrag=null;
+[['c','ew-resize','ลากปรับความกว้างคอลัมน์'],['r','ns-resize','ลากปรับความสูงแถว'],['t','nwse-resize','ลากปรับความกว้างตาราง']].forEach(([k,cur,name])=>{
+ const h=document.createElement('div');h.className='trz trz-'+k;h.hidden=true;h.style.cursor=cur;h.title=name;h.setAttribute('aria-label',name);document.body.appendChild(h);tH[k]=h;
+ h.addEventListener('mousedown',e=>e.preventDefault());
+ h.addEventListener('pointerdown',e=>{if(!tCell||!tCell.isConnected)return;e.preventDefault();h.setPointerCapture(e.pointerId);
+  const t=tCell.closest('table');tGrid(t);const d={k,t,x:e.clientX,y:e.clientY,w:t.getBoundingClientRect().width,full:ed.clientWidth-parseFloat(getComputedStyle(ed).paddingLeft)-parseFloat(getComputedStyle(ed).paddingRight)};
+  if(k==='r'){d.tr=t.rows[tCell._r+(tCell.rowSpan||1)-1];d.h=d.tr.getBoundingClientRect().height}
+  if(k==='c'){d.cols=tCols(t);d.i=tCell._c+(tCell.colSpan||1)-1;d.p=d.cols.map(c=>parseFloat(c.style.width))}
+  tDrag=d});
+ h.addEventListener('pointermove',e=>{const d=tDrag;if(!d)return;e.preventDefault();const dx=e.clientX-d.x,dy=e.clientY-d.y;
+  if(d.k==='t')d.t.style.width='calc('+Math.max(30,Math.min(100,(d.w-10+dx)/d.full*100)).toFixed(1)+'% + 10px)';
+  else if(d.k==='r')d.tr.style.height=Math.max(36,Math.round(d.h+dy))+'px';
+  else{const i=d.i,sum=d.p[i]+d.p[i+1],v=Math.max(8,Math.min(sum-8,d.p[i]+dx/d.w*100));d.cols[i].style.width=v.toFixed(2)+'%';d.cols[i+1].style.width=(sum-v).toFixed(2)+'%'}
+  tqSync()});
+ const end=()=>{if(tDrag){tDrag=null;changed();tqSync()}};h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)});
+function tCols(t){const W=Math.max(...tGrid(t).map(r=>r.length));let g=t.querySelector(':scope>colgroup');
+ if(!g||g.children.length!==W){if(g)g.remove();g=document.createElement('colgroup');for(let i=0;i<W;i++){const c=document.createElement('col');c.style.width=(100/W).toFixed(2)+'%';g.appendChild(c)}t.prepend(g)}
+ return[...g.children]}
+function tReset(t){const g=t.querySelector(':scope>colgroup');if(g)g.remove();t.style.removeProperty('width');[...t.rows].forEach(r=>r.removeAttribute('style'))}
+function tHandles(){const off=!tCell||!tCell.isConnected||tq.hidden;for(const k in tH)tH[k].hidden=off;if(off)return;
+ const t=tCell.closest('table'),g=tGrid(t),c=tCell.getBoundingClientRect(),b=t.getBoundingClientRect(),v=document.querySelector('.scroll').getBoundingClientRect();
+ const put=(k,x,y)=>{const h=tH[k];h.style.left=x+'px';h.style.top=y+'px';if(y<v.top||y>v.bottom)h.hidden=true};
+ put('c',c.right,c.top+c.height/2);put('r',c.left+c.width/2,c.bottom);put('t',b.right-4,b.bottom-4);
+ if(tCell._c+(tCell.colSpan||1)>=Math.max(...g.map(r=>r.length)))tH.c.hidden=true}
+
 /* แถบเครื่องมือตาราง */
 const tq=document.createElement('div');tq.id='tq';tq.hidden=true;tq.setAttribute('role','toolbar');tq.setAttribute('aria-label','เครื่องมือตาราง');
 const TI=d=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>',
@@ -2662,7 +2756,7 @@ tq.innerHTML=tb('row','เพิ่มแถว',BR+'<path d="M12 13v8M8 17h8"/>
  +tb('drow','ลบแถว',BR+'<path d="M8 17h8"/>')+tb('dcol','ลบคอลัมน์',BC+'<path d="M13 12h8"/>')+'<i class="tsp"></i>'
  +tb('mr','ผสานไปทางขวา',BX+'<path d="M7 12h10M13.5 8.5L17 12l-3.5 3.5"/>')+tb('md','ผสานลงล่าง',BX+'<path d="M12 8v8M8.5 12.5L12 16l3.5-3.5"/>')
  +tb('ms','ผสานเซลล์ที่เลือก',BX+'<path d="M6.5 12h4M8.5 10l2 2-2 2M17.5 12h-4M15.5 10l-2 2 2 2"/>')+tb('sp','แยกเซลล์',BX+'<path d="M15 8L9 16"/>')
- +'<button data-t="hd">หัวตาราง</button><i class="tsp"></i>'
+ +'<button data-t="hd">หัวตาราง</button><button data-t="rs">คืนขนาด</button><i class="tsp"></i>'
  +'<input id="tqh" class="hexin" placeholder="#RRGGBB" maxlength="7" aria-label="สีตาราง รหัส Hex" title="สีตาราง (กดปุ่มจานสีด้านขวา)" autocomplete="off" spellcheck="false"><i class="tsp"></i>'
  +'<input type="number" id="tqs" min="6" max="100" step="1" aria-label="ขนาดตัวอักษรในตาราง px" title="ขนาดตัวอักษรในตาราง"><small>px</small><i class="tsp"></i><button data-t="del">ลบตาราง</button>';
 document.body.appendChild(tq);
@@ -2674,7 +2768,7 @@ function tqSync(){cancelAnimationFrame(tRaf);tRaf=requestAnimationFrame(()=>{
   if(s.rangeCount&&ed.contains(s.anchorNode)){let n=s.anchorNode;if(n.nodeType===3)n=n.parentElement;cell=n&&n.closest?n.closest('td,th'):null;if(cell&&!ed.contains(cell))cell=null;
    if(cell){const r=s.getRangeAt(0);tSel=r.collapsed?[]:[...cell.closest('table').querySelectorAll('td,th')].filter(c=>r.intersectsNode(c))}}}
  if(cell)tCell=cell;else if(!inTq)tCell=null;
- if(!tCell||!tCell.isConnected||ed.hidden||document.body.classList.contains('focus')){tq.hidden=true;return}
+ if(!tCell||!tCell.isConnected||ed.hidden||document.body.classList.contains('focus')){tq.hidden=true;tHandles();return}
  const t=tCell.closest('table');tq.hidden=false;
  const q=x=>tq.querySelector('[data-t="'+x+'"]');
  q('ms').hidden=tSel.length<2;q('sp').hidden=!((tCell.rowSpan||1)>1||(tCell.colSpan||1)>1);
@@ -2683,17 +2777,18 @@ function tqSync(){cancelAnimationFrame(tRaf);tRaf=requestAnimationFrame(()=>{
  const si=$('#tqs');if(document.activeElement!==si){const v=parseFloat(getComputedStyle(tCell).fontSize);if(v)si.value=String(Math.round(v))}
  const rc=t.getBoundingClientRect(),sc=document.querySelector('.scroll').getBoundingClientRect(),h=tq.offsetHeight;
  let top=rc.top-h-6;if(top<sc.top+4)top=sc.top+4;if(top>sc.bottom-h-4)top=sc.bottom-h-4;
- tq.style.top=top+'px';tq.style.left=Math.max(sc.left+8,Math.min(rc.left,sc.right-tq.offsetWidth-8))+'px'})}
+ tq.style.top=top+'px';tq.style.left=Math.max(sc.left+8,Math.min(rc.left,sc.right-tq.offsetWidth-8))+'px';tHandles()})}
 ['selectionchange'].forEach(k=>document.addEventListener(k,tqSync));
 ed.addEventListener('input',tqSync);ed.addEventListener('focus',tqSync);ed.addEventListener('blur',()=>setTimeout(tqSync,120));
 document.querySelector('.scroll').addEventListener('scroll',tqSync,{passive:true});addEventListener('resize',tqSync);
 if(window.visualViewport)visualViewport.addEventListener('resize',tqSync);
 tq.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!tCell||!tCell.isConnected)return;const k=b.dataset.t,t=tCell.closest('table');let nc=tCell;
+ if(k==='col'||k==='dcol'){const cg=t.querySelector(':scope>colgroup');if(cg)cg.remove()}
  if(k==='row')nc=tAddRow(tCell);else if(k==='col')nc=tAddCol(tCell);
  else if(k==='drow')nc=tDelRow(tCell);else if(k==='dcol')nc=tDelCol(tCell);
  else if(k==='mr')nc=tMergeDir(tCell,'r');else if(k==='md')nc=tMergeDir(tCell,'d');
- else if(k==='ms')nc=tMerge(tSel);else if(k==='sp')nc=tSplit(tCell);else if(k==='hd')nc=tHead(tCell);
- else if(k==='del'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='แตะอีกครั้งเพื่อลบ';clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('arm');b.textContent='ลบตาราง'},2500);return}
+ else if(k==='rs')tReset(t);else if(k==='ms')nc=tMerge(tSel);else if(k==='sp')nc=tSplit(tCell);else if(k==='hd')nc=tHead(tCell);
+ else if(k==='del'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='ยืนยันลบ';clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('arm');b.textContent='ลบตาราง'},2500);return}
   clearTimeout(armT);b.classList.remove('arm');b.textContent='ลบตาราง';nc=tDel(tCell);tCell=null;changed();tqSync();return}
  if(nc===0){tqSync();return}
  if(nc&&nc.isConnected){tCell=nc;caretIn(nc,!emptyCell(nc))}else tCell=null;
@@ -2716,8 +2811,7 @@ function tEnsure(){const f=ed.firstElementChild,l=ed.lastElementChild;if(f&&f.ta
 
 /* ===== 4) เมนูพิมพ์ "/" ===== */
 const slm=document.createElement('div');slm.id='slm';slm.hidden=true;slm.setAttribute('role','listbox');document.body.appendChild(slm);
-const setBlock=k=>{document.execCommand('formatBlock',false,k==='wh'?'<p>':'<'+k+'>');const s=getSelection();
- if(s.rangeCount){const r=s.getRangeAt(0);[...ed.children].filter(c=>r.intersectsNode(c)&&/^(P|H1|H2|H3|DIV)$/.test(c.tagName)).forEach(c=>c.classList.toggle('wh',k==='wh'))}};
+const setBlock=k=>setStyle(k);
 const doList=m=>{if(m==='o')document.execCommand('insertOrderedList');else{document.execCommand('insertUnorderedList');if(m==='c'){const e=listEl();if(e&&e.nodeName==='UL')e.classList.add('cl')}}};
 function doBubble(side){const s=getSelection(),b=s.rangeCount?topBlk(s.anchorNode):null,h=bbHex(S.bbc&&S.bbc[side])||BBD[side],nm=(S.bbn&&S.bbn[side])||'';
  if(b&&b.tagName==='P'&&emptyCell(b)){bbApply(b,side,h,nm);bbCaret(b)}else{const p=newP();bbApply(p,side,h,nm);if(b)b.after(p);else ed.append(p);bbCaret(p)}}
