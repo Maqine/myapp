@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bookshelf</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%238B7BA8' d='M16 1C17.5 10 22 14.500 31 16C22 17.500 17.500 22 16 31C14.500 22 10 17.500 1 16C10 14.500 14.500 10 16 1Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -344,7 +345,7 @@ button.shut{cursor:pointer}
 </head>
 <body>
 <header>
-  <div class="brand"><b>✦</b> Book shelf</div>
+  <div class="brand"><b>✦</b> Bookshelf</div>
   <div class="srch"><input id="q" placeholder="⌕ ค้นหาทุกโปรเจกต์ ( / )" autocomplete="off"></div>
   <select id="themeSel" aria-label="ธีมสี" title="ธีมสี"><option value="lavender">หมอกม่วง</option><option value="sage">เขียวเสจ</option><option value="mist">ฟ้าหมอก</option><option value="sand">ทรายอุ่น</option><option value="rose">กุหลาบหม่น</option><option value="dark">กลางคืนนุ่ม</option></select>
   <button class="btn" data-a="bk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 16v5h16v-5"/></svg> สำรองข้อมูล</button>
@@ -359,7 +360,7 @@ button.shut{cursor:pointer}
 <script>window.bsHad=!!localStorage.getItem('writerHub_data')</script>
 <script>
 /* ==========================================================================
-   Book shelf — single-file writer project hub
+   Bookshelf — single-file writer project hub
    โครงไฟล์:  0 UTIL · 1 CONSTANTS · 2 STATE/STORAGE · 3 SELECTORS · 4 ACTIONS
               5 RENDER · 6 RELATION MAP · 7 SEARCH · 8 EXPORT PDF · 9 BOOT
    แก้ต่อกับ AI: ข้อมูลทั้งหมดอยู่ในตัวแปร S (บันทึกลง localStorage key "writerHub_data")
@@ -702,7 +703,7 @@ function dashHTML(){
   const list=S.projects.filter(p=>(V.dt==='arc'?p.status==='จบแล้ว':p.status!=='จบแล้ว'&&(V.dt==='all'||p.owner===V.dt))&&(!V.sf||p.status===V.sf));
   const cnt=k=>S.projects.filter(p=>k==='arc'?p.status==='จบแล้ว':p.status!=='จบแล้ว'&&(k==='all'||p.owner===k)).length;
   const doing=S.projects.filter(p=>p.status==='กำลังทำ').length,wait=S.projects.filter(p=>p.status==='รอลูกค้า').length,hold=S.projects.filter(p=>p.status==='พักไว้').length;
-  return `<div class="hero"><div><h2>✦ Book shelf</h2><div class="chips"><span class="chip y">${ICON.doing} กำลังทำ ${doing}</span><span class="chip">${ICON.wait} รอลูกค้า ${wait}</span><span class="chip">${ICON.hold} พักไว้ ${hold}</span></div></div><span class="sparkle">✦ ✧ ✦</span></div>
+  return `<div class="hero"><div><h2>✦ Bookshelf</h2><div class="chips"><span class="chip y">${ICON.doing} กำลังทำ ${doing}</span><span class="chip">${ICON.wait} รอลูกค้า ${wait}</span><span class="chip">${ICON.hold} พักไว้ ${hold}</span></div></div><span class="sparkle">✦ ✧ ✦</span></div>
   <div class="dtabs">${[['all','ทั้งหมด'],['me','ของฉัน'],['cl','ของลูกค้า'],['arc',ICON.arc+' คลัง']].map(([k,n])=>`<button class="btn g ${V.dt===k?'on':''}" data-a="dt" data-t="${k}">${n} <small>${cnt(k)}</small></button>`).join('')}
    <select onchange="V.sf=this.value;render()"><option value="">ทุกสถานะ</option>${STATUS.map(s=>`<option ${V.sf===s?'selected':''}>${s}</option>`).join('')}</select><span class="sp"></span>
    <button class="btn y" data-a="np">${V.np?'✕ ยกเลิก':'+ เพิ่มโปรเจกต์'}</button></div>
@@ -967,7 +968,7 @@ function modalHTML(){const m=V.modal;if(!m)return'';const p=P();
   if(m.type==='setpop'&&p)return setPopHTML(p,m.id);
   if(m.type==='plot'&&p)return `<div class="mbox cardpop" style="width:min(720px,100%)"><div class="mhead" style="background:#675976;color:#E8E8E8;border-radius:22px 22px 0 0"><h3 style="margin:0;flex:1;color:#E8E8E8">≡ พล็อต — ${E(p.name)}</h3><button class="btn g s" data-a="closeModal">✕</button></div><div class="mbody"><div class="rt-view" style="padding-top:10px">${bodyV(p.plot)}</div></div><div class="mfoot"><button class="btn g" data-a="frm" data-id="plot">✎ แก้ไขพล็อต</button><span class="sp"></span></div></div>`;
   if(m.type==='export'&&p){const has={info:1,tl:p.modules.tl&&p.timeline.length,set:p.modules.set&&p.settings.length,chr:p.modules.chr&&p.chars.length,rel:p.modules.rel&&p.rel.links.length>0&&p.chars.length>1,plot:p.modules.plot&&(p.plot||p.acts.length),tr:p.modules.tr&&p.episodes.length,fb:p.modules.fb&&p.feedback.length};
-    const it=[['info','หน้าปก (เจ้าของ · สถานะ · จำนวน/ความยาวตอน)'],['set','เซตติ้งโลก'],['plot','พล็อต'],['chr','ตัวละคร'],['tr','ทรีตเม้นรายตอน (พร้อมความยาวรายตอน)'],['rel','ภาคผนวก: ภาพแผนผังความสัมพันธ์'],['tl','ภาคผนวก: ไทม์ไลน์เหตุการณ์'],['fb','ภาคผนวก: ฟีดแบ็ก / โน้ตลับ (ลับ — ไม่ติ๊กไว้ให้)']];
+    const it=[['info','หน้าปก (เจ้าของ · สถานะ · จำนวน/ความยาวตอน)'],['set','เซตติ้งโลก'],['plot','พล็อต และ องก์ (แยกหน้ากัน)'],['chr','ตัวละคร'],['tr','ทรีตเม้นรายตอน (พร้อมความยาวรายตอน)'],['rel','ภาคผนวก: ภาพแผนผังความสัมพันธ์'],['tl','ภาคผนวก: ไทม์ไลน์เหตุการณ์'],['fb','ภาคผนวก: ฟีดแบ็ก / โน้ตลับ (ลับ — ไม่ติ๊กไว้ให้)']];
     return `<div class="mbox" style="width:min(520px,100%)"><div class="mhead"><h3 style="margin:0;flex:1">${ICON.exp} PDF</h3><button class="btn g s" data-a="closeModal">✕</button></div>
     <div class="mbody"><p class="hint">เลือกส่วนที่จะรวมในไฟล์ · ลำดับ: หน้าปก → สารบัญ → เซตติ้ง → พล็อต → ตัวละคร → ทรีตเม้น (ส่วนภาคผนวกจะต่อท้าย)</p>
     ${it.map(([k,n])=>`<p style="margin:6px 0"><button class="chip ${has[k]&&V.ex[k]?'on':'o'}" ${has[k]?'':'disabled style="opacity:.45"'} data-a="exOpt" data-t="${k}">${has[k]&&V.ex[k]?'■':'□'} ${n}</button>${has[k]?'':' <small>(ไม่มีข้อมูล / ปิดหมวดไว้)</small>'}</p>`).join('')}
@@ -1081,19 +1082,27 @@ function thPrevHTML(){const t=thGet(),T=makeTheme(t.p,t.s,t.l);
 function thSet(k,v){const t=thGet();t[k]=v;store.set('mq_th3',JSON.stringify(t));const e=document.getElementById('thPrev');if(e)e.innerHTML=thPrevHTML()}
 function thPreset(i){V.th={...TH_PRE[i][1]};store.set('mq_th3',JSON.stringify(V.th));render()}
 const DX={pg:'282235',lt:'E7E1EF',pl:'DED6EA',cream:'E7E1EF',lav:'E8E1EF',lav2:'DAD1E8',pu:'AE9CC5',deep:'675976',but:'D6CDAE',sage:'DDE5DB',pink:'EEDEE4',ink:'3F384B',mut:'716681'};
+function paraHTML(v){const d=document.createElement('template');d.innerHTML=clean(toHtml(v));let out='',cur='',cls='',al='';
+  const flush=()=>{if(cur.replace(/<[^>]*>|&nbsp;/g,'').trim())out+=`<p class="${cls}"${al?` style="text-align:${al};text-indent:0"`:''}>${cur}</p>`;cur=''};
+  const walk=(n,open,close)=>n.childNodes.forEach(c=>{if(c.nodeType===3){if(c.textContent.trim()||cur)cur+=open+E(c.textContent)+close;return}
+    const t=c.tagName;if(t==='BR')return flush();
+    if(/^(P|DIV|LI|UL|OL|H[123])$/.test(t)){flush();const k=cls,a=al;if(t==='LI')cls='li';else if(t[0]==='H')cls='hd';al=(c.style&&c.style.textAlign)||al;if(al==='left'||al==='justify')al='';walk(c,open,close);flush();cls=k;al=a;return}
+    const g={B:'b',STRONG:'b',I:'i',EM:'i',U:'u'}[t];walk(c,g?open+`<${g}>`:open,g?`</${g}>`+close:close)});
+  walk(d.content,'','');flush();return out}
 function buildPdfHTML(p,x,relURL){
-  const multi=isMulti(p),has=t=>lines(t).length>0,rich=t=>clean(toHtml(t)),toc=[];let n=0,out='';
+  const multi=isMulti(p),has=t=>lines(t).length>0,rich=t=>paraHTML(t),toc=[];let n=0,out='';
   const box=(t,v,c='')=>has(v)?`<div class="pbox ${c} ${plain(v).length<600?'keep':''}">${t?`<h3>${E(t)}</h3>`:''}<div>${rich(v)}</div></div>`:'';
   const sec=(label,title,body,o={})=>{const id='pdf-s'+(++n);toc.push({id,t:label===title?title:label+' · '+title});
     out+=`<table class="psec" id="${id}"><thead><tr><td>${E(label===title?label:label+' · '+title)}</td></tr></thead><tbody><tr><td><div class="phead">${o.photo?`<img src="${E(o.photo)}" alt="">`:''}<div>${o.kicker?`<span>${E(o.kicker)}</span>`:''}<h2>${E(title)}</h2>${o.sub?`<span>${E(o.sub)}</span>`:''}</div></div>${body}</td></tr></tbody></table>`};
   if(x.set)p.settings.forEach(s=>{const walk=L=>L.map(u=>`<div class="pbox soft ${plain(u.body).length<600?'keep':''}"><h3>${E(u.t||'(ไม่มีชื่อ)')}</h3><div>${has(u.body)?rich(u.body):''}</div></div>`+walk(u.subs||[])).join('');
     sec('เซตติ้งโลก',s.title||'(ไม่มีชื่อ)',box('',s.body)+walk(s.subs||[]))});
-  if(x.plot&&(has(p.plot)||p.acts.length))sec('พล็อตของเรื่อง','พล็อตของเรื่อง',box('ภาพรวม',p.plot)+p.acts.map(a=>box(a.title||'องก์',a.body)).join(''));
+  if(x.plot&&has(p.plot))sec('พล็อตของเรื่อง','พล็อตของเรื่อง',box('ภาพรวม',p.plot));
+  if(x.plot&&p.acts.length)sec('องก์ของเรื่อง','องก์ของเรื่อง',p.acts.map(a=>`<div class="pbox ${plain(a.body).length<600?'keep':''}"><h3>${E(a.title||'องก์')}</h3><div>${rich(a.body)}</div></div>`).join(''));
   if(x.chr){const fid=c=>p.factions.some(f=>f.id===c.faction)?c.faction:'';
     [...p.factions,{id:'',name:''}].forEach(g=>p.chars.filter(c=>fid(c)===g.id).sort((a,b)=>!!b.main-!!a.main).forEach(c=>{
       const facts=[['อายุ',c.age],['เพศ',c.sex],['เผ่าพันธุ์',c.race],['ส่วนสูง',c.height&&c.height+' ซม.']].filter(f=>f[1]).map(([l,v])=>`<div><b>${l}</b>${E(v)}</div>`).join('');
-      const join=(a,b)=>[a,b].filter(has).map(rich).join('<br>');
-      const look=[['ผม',join(c.hairC,c.hairD)],['ตา',join(c.eyeC,c.eyeD)]].filter(f=>f[1]).map(([l,v])=>`<div><b>${l}</b> ${v}</div>`).join('');
+      const join=(a,b)=>[a,b].filter(has).map(rich).join('');
+      const look=[['ผม',join(c.hairC,c.hairD)],['ตา',join(c.eyeC,c.eyeD)]].filter(f=>f[1]).map(([l,v])=>`<div><b>${l}</b>${v}</div>`).join('');
       sec('ตัวละคร',(c.name||'?')+(c.nick?' ('+c.nick+')':''),(facts?`<div class="facts">${facts}</div>`:'')+(look?`<div class="pbox keep">${look}</div>`:'')+
         [['ร่างกาย',c.body],['เครื่องแต่งกาย',c.cost],['เป้าหมาย',c.goal],['นิสัย',c.pers],['ประวัติ',c.hist],['หมายเหตุ',c.other]].map(([l,t])=>box(l,t)).join(''),
         {photo:c.photo,sub:[c.role,c.main?'ตัวหลัก':'ตัวละครเสริม',g.name].filter(Boolean).join('  ·  ')})}))}
@@ -1112,7 +1121,7 @@ function pdfCSS(T){const R='#pdfRoot';return `
 @page:first{@bottom-center{content:none}}
 ${R}{position:absolute;left:-10000px;top:0;width:182mm;color:#${T.ink};font:12pt/1.75 Sarabun,"Noto Sans Thai",sans-serif;text-align:left;overflow-wrap:anywhere}
 ${R} h1,${R} h2,${R} h3{font-family:Sarabun,"Noto Sans Thai",sans-serif;color:#${T.head};margin:0;line-height:1.5;break-after:avoid}
-${R} h1{font-size:30pt}${R} h2{font-size:19pt}${R} h3{font-size:12pt}${R} p{margin:0 0 4px}
+${R} h1{font-size:30pt}${R} h2{font-size:19pt}${R} h3{font-size:12pt}${R} p{margin:0 0 4px;text-indent:2em}${R} p.li,${R} p.hd{text-indent:0}${R} p.li{display:list-item;margin-left:1.5em}${R} p.hd{font-weight:700}
 ${R} .pcover{height:255mm;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
 ${R} .ptoc{break-before:page}${R} .ptoc a{display:block;color:#${T.ink};text-decoration:none;border-bottom:1px solid #${T.line};padding:5px 2px}
 ${R} .psec{break-before:page;width:100%;table-layout:fixed;border-collapse:collapse;border:0}
@@ -1355,7 +1364,7 @@ load();try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){
 <script>
 (()=>{
 const h=document.querySelector('header'),br=h.querySelector('.brand');
-br.innerHTML='<span class="bsw"><a href="index.html" aria-label="ไป Note" title="Note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg></a><b aria-current="page" aria-label="Book shelf" title="Book shelf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM8 6h4v14H8zM13.5 6.5l3.8-1 3.5 14-3.8 1zM3 20h18"/></svg></b></span>';
+br.innerHTML='<span class="bsw"><a href="index.html" aria-label="ไป Note" title="Note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg></a><b aria-current="page" aria-label="Bookshelf" title="Bookshelf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM8 6h4v14H8zM13.5 6.5l3.8-1 3.5 14-3.8 1zM3 20h18"/></svg></b></span>';
 addEventListener('pagehide',()=>store.set(KEY,JSON.stringify(S)));
 h.insertAdjacentHTML('beforeend','<button id="bsMore" type="button" aria-label="ค้นหาและเมนู">⋯</button>');
 document.getElementById('bsMore').onclick=()=>h.classList.toggle('open');
