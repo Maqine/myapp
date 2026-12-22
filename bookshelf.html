@@ -1111,141 +1111,69 @@ async function patchProofing(blob){
     return await z.generateAsync({type:'blob',mimeType:blob.type||'application/vnd.openxmlformats-officedocument.wordprocessingml.document',compression:'DEFLATE'});
   }catch(e){return blob}
 }
-function buildDocx(p,x,rel,CR){
-  const{Document,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,BorderStyle,AlignmentType,HeadingLevel,LevelFormat,Header,Footer,PageNumber,ImageRun,HeightRule,TableLayoutType,VerticalAlign,InternalHyperlink,Bookmark,TabStopType,LeaderType,Tab}=docx;
-  const C=DX,FN='Tahoma',font={ascii:FN,hAnsi:FN,cs:FN,eastAsia:FN},W=9506,IW=W-520,R=240,multi=isMulti(p),fmt=n=>Math.round(n).toLocaleString('en-US');
-  const noB={style:BorderStyle.NONE,size:0,color:'E8E8E8'},CB={top:noB,bottom:noB,left:noB,right:noB},TBN={top:noB,bottom:noB,left:noB,right:noB,insideHorizontal:noB,insideVertical:noB};
-  const fl=c=>c?{type:ShadingType.CLEAR,fill:c,color:'auto'}:undefined; // CLEAR เสมอ (SOLID จะดำ)
-  const run=(t,o={})=>new TextRun({text:String(t??'').replace(/\n/g,' '),font,size:o.size||22,bold:o.b,italics:o.i,color:o.c||C.ink,shading:fl(o.sh)}); // ห้ามมี \n ใน TextRun
-  const lt=(t,o={})=>run(t,{...o,c:o.c||C.lt}); // ตัวอักษรบนพื้นเข้ม = สีอ่อน
-  const para=(k,o={})=>new Paragraph({children:[].concat(k),heading:o.h,keepNext:o.kn,pageBreakBefore:o.pb,alignment:o.al,indent:o.ind,border:o.bd,tabStops:o.tabs,spacing:{before:o.bf||0,after:o.af??80,line:o.ln||320}});
-  const sp=(n=40,kn)=>new Paragraph({keepNext:kn,children:[],run:{size:2},spacing:{before:0,after:0,line:Math.max(20,n),lineRule:'exact'}});
-  const M0={top:0,bottom:0,left:0,right:0};
-  const cell=(k,o)=>new TableCell({children:k,width:{size:o.w,type:WidthType.DXA},columnSpan:o.sp,borders:o.b||CB,shading:fl(o.f),margins:o.m||M0,verticalAlign:o.va});
-  const corner=(pos,par,fill,kn)=>cell([new Paragraph({keepNext:kn,run:{size:2},spacing:{before:0,after:0},children:[new ImageRun({type:'png',data:CR[par+'-'+pos],transformation:{width:16,height:16},altText:{name:'corner',title:'corner',description:'rounded corner'}})]})],{w:R,f:fill});
-  /* กล่องขอบมน: แถวบน(มุม) · [แถบหัวข้อ] · เนื้อหา · แถวล่าง(มุม)   par = สีพื้นด้านนอก, fill = สีกล่อง */
-  const box=(kids,o={})=>{const w=o.w||W,par=o.par||C.pg,fill=o.fill||C.cream,hf=o.hd?o.hd.fill:fill,mid=w-2*R;
-    kids=kids.length?kids.slice():[para(run('-'),{af:0})];if(!(kids[kids.length-1] instanceof Paragraph))kids.push(sp(20));
-    const rows=[new TableRow({cantSplit:true,height:{value:R,rule:HeightRule.EXACT},children:[corner('tl',par,hf,1),cell([sp(20,true)],{w:mid,f:hf}),corner('tr',par,hf,1)]})];
-    if(o.hd)rows.push(new TableRow({cantSplit:true,children:[cell(o.hd.kids,{w,sp:3,f:hf,m:{top:0,bottom:120,left:260,right:260}})]}));
-    rows.push(new TableRow({cantSplit:!!o.keep,children:[cell(kids,{w,sp:3,f:fill,m:{top:o.hd?150:40,bottom:60,left:260,right:260}})]}));
-    rows.push(new TableRow({cantSplit:true,height:{value:R,rule:HeightRule.EXACT},children:[corner('bl',par,fill),cell([sp(20)],{w:mid,f:fill}),corner('br',par,fill)]}));
-    return new Table({width:{size:w,type:WidthType.DXA},columnWidths:[R,mid,R],layout:TableLayoutType.FIXED,borders:TBN,rows})};
-  const duo=(a,b)=>{const h=Math.floor(IW/2);return new Table({width:{size:IW,type:WidthType.DXA},columnWidths:[h,IW-h],layout:TableLayoutType.FIXED,borders:TBN,rows:[new TableRow({cantSplit:true,children:[cell([a,sp(20)],{w:h,m:{top:0,bottom:0,left:0,right:60}}),cell([b,sp(20)],{w:IW-h,m:{top:0,bottom:0,left:60,right:0}})]})]})};
-  const bl=(t,lv=0)=>{const a=lines(t);return a.length?a.map(z=>new Paragraph({numbering:{reference:'bul',level:lv},children:[run(z)],spacing:{after:40,line:310}})):[para(run('-'),{af:40})]};
-  const IND=720; /* ร่นบรรทัดแรกของทุกย่อหน้าเนื้อความ (หน่วย twips: 720 = 1.27 ซม.) — ใส่ 0 = ไม่ร่น */
-  const txt=(t,o={})=>{const L=lines(t);return(L.length?L:['-']).map(z=>para(run(z,o),{af:o.af??100,ln:340,ind:L.length?{firstLine:IND}:undefined}))};
+function buildDocx(p,x,rel){
+  const{Document,Paragraph,TextRun,HeadingLevel,AlignmentType,Header,Footer,PageNumber,ImageRun,InternalHyperlink,Bookmark,LevelFormat}=docx;
+  const FN='Angsana New',font={ascii:FN,hAnsi:FN,cs:FN,eastAsia:FN},INK='222222',MUT='777777',C=AlignmentType.CENTER,multi=isMulti(p);
+  const run=(t,o={})=>new TextRun({text:String(t??'').replace(/\n/g,' '),font,size:o.size||32,bold:o.b,italics:o.i,color:o.c||INK,...PF});
+  const para=(k,o={})=>new Paragraph({children:[].concat(k),heading:o.h,alignment:o.al,keepNext:o.kn,pageBreakBefore:o.pb,indent:o.ind,spacing:{before:o.bf||0,after:o.af??60,line:o.ln||264,lineRule:'auto'}});
   const has=t=>lines(t).length>0;
-  const secl=(l,t,o={})=>[para(run(l,{b:1,c:C.lab}),{bf:o.bf??120,af:30,kn:1}),...(o.bul?bl(t):txt(t,{af:60}))];
+  const prose=(t,o={})=>lines(t).map(z=>para(run(z,o),{ind:{firstLine:720}}));
+  const rule=()=>para(run('⁂',{c:MUT}),{al:C,bf:240,af:240});
+  const sub=(t,o={})=>para(run(t,{size:36,b:1}),{h:HeadingLevel.HEADING_2,kn:1,bf:o.bf??360,af:160,al:o.al,pb:o.pb});
+  const label=(l,t)=>has(t)?[para(run(l,{b:1}),{kn:1,bf:200}),...prose(t)]:[];
+  const fact=(l,v)=>para([run(l+'  ',{c:MUT}),run(v)],{af:20});
   const nm=id=>(chById(p,id)||{}).name||'';
-  const toc=[];let hi=0,bk=0;
-  const H1=(t,note)=>{const id='sec'+(++hi);toc.push({id,lvl:1,n:String(hi).padStart(2,'0'),t,note});
-    return[new Paragraph({heading:HeadingLevel.HEADING_1,keepNext:true,pageBreakBefore:true,spacing:{before:0,after:60},border:{bottom:{style:BorderStyle.SINGLE,size:12,color:C.but,space:6}},
-      children:[new Bookmark({id,children:[lt(String(hi).padStart(2,'0')+'   ',{size:42,b:1,c:C.but}),lt(t,{size:42,b:1})]})]}),sp(200)]};
-  const H2=(t,o={})=>new Paragraph({heading:HeadingLevel.HEADING_2,keepNext:true,pageBreakBefore:o.pb,indent:{left:160},border:{left:{style:BorderStyle.SINGLE,size:30,color:o.bar||C.but,space:8}},spacing:{before:o.pb?0:200,after:140},children:[lt(t,{size:28,b:1})]});
-  const gBand={f:'B77492',m:'587EA9',n:'857544',o:'8E75B5'};
-  const glyph=(c,sz,fg)=>{if(c.photo)return[new ImageRun({type:'jpg',data:Uint8Array.from(atob(c.photo.split(',')[1]),x=>x.charCodeAt(0)),transformation:{width:40,height:40},altText:{name:'photo',title:c.name||'photo',description:'รูปประจำตัว'}}),run('  ',{size:sz})];if(c.icon)return[run(c.icon+'  ',{size:sz,c:fg})];const k=sexKind(c.sex);return[run(' '+(chIcon(c))+' ',{size:sz,b:1,c:gBand[k],sh:'E8E8E8'}),run('  ',{size:sz})]};
-  const owner=p.owner==='me'?'Maqine':(p.client||'ลูกค้า'),N=p.episodes.length,totLen=p.episodes.reduce((a,e)=>a+(num(e.len)||1),0),wr=p.episodes.filter(e=>e.written).length,wd=words(p);
-  const B=[];
-  /* ===== ส่วนที่ 3: เซตติ้ง ===== */
-  if(x.set&&p.settings.length){B.push(...H1('เซตติ้งโลก',p.settings.length+' หัวข้อ'));
-    p.settings.forEach(s=>{const kids=[];if(has(s.body))kids.push(...bl(s.body));
-      const walk=(L,lv)=>L.forEach(u=>{kids.push(para([run('◆  ',{c:C.pu,size:20}),run(u.t||'(ไม่มีชื่อ)',{b:1,c:C.lab})],{bf:100,af:30,kn:1,ind:{left:lv*360}}));if(has(u.body))kids.push(...bl(u.body,Math.min(lv+1,3)));walk(u.subs||[],lv+1)});
-      walk(s.subs||[],0);
-      B.push(box(kids,{hd:{fill:C.deep,kids:[para([lt((s.icon?s.icon+'  ':'')+(s.title||'(ไม่มีชื่อ)'),{size:28,b:1,c:C.onP})],{af:0,kn:1,h:HeadingLevel.HEADING_2})]}}),sp(220))})}
-  /* ===== พล็อต ===== */
-  if(x.plot&&(p.plot||p.acts.length)){B.push(...H1('พล็อตของเรื่อง',p.acts.length?p.acts.length+' องก์':'เรื่องย่อ'));
-    if(has(p.plot))B.push(box(txt(p.plot),{hd:{fill:C.deep,kids:[para(lt('✦  พล็อตหลัก',{size:28,b:1,c:C.onP}),{af:0,kn:1,h:HeadingLevel.HEADING_2})]}}),sp(220));
-    p.acts.forEach(a=>B.push(box(txt(a.body),{hd:{fill:C.deep,kids:[para(lt(a.title||'องก์',{size:28,b:1,c:C.onP}),{af:0,kn:1,h:HeadingLevel.HEADING_2})]}}),sp(220)))}
-  /* ===== ตัวละคร ===== */
-  if(x.chr&&p.chars.length){B.push(...H1('ตัวละคร',p.chars.length+' ตัว'));
-    const fid=c=>p.factions.some(f=>f.id===c.faction)?c.faction:'';
-    [...p.factions,{id:'',name:'ไม่สังกัดฝั่ง',color:'#AE9CC5'}].forEach(g=>{
-      const L=p.chars.filter(c=>fid(c)===g.id).sort((a,b)=>!!b.main-!!a.main);if(!L.length)return;B.push(H2('ฝั่ง: '+g.name,{bar:g.color.slice(1)}));
-      L.forEach(c=>{const bf=mixc(g.color,C.cream,.55),fg=onC(bf),
-        meta=['อายุ '+(c.age||'-'),'เพศ '+(c.sex||'-'),c.race,'ส่วนสูง '+(c.height?c.height+' ซม.':'-')].filter(Boolean).join('   ·   '),
-        ap=ordEps(p).map((e,i)=>e.scenes.some(s=>s.chars.includes(c.id))?i+1:0).filter(Boolean);
-        /* คอลัมน์ซ้าย: เป้าหมาย · รูปลักษณ์ (ผม|ตา / ร่างกาย|เครื่องแต่งกาย) · นิสัย   คอลัมน์ขวา: ประวัติ · หมายเหตุ */
-        const LW=4960,GAP=170,IN=LW-GAP,GP=140,bw=Math.floor((IN-GP)/2),bm=bw-2*R,GPW=IN-2*bw,CC=C.cream,LV=C.lav;
-        const kv=(l,v)=>para([run(l+'  ',{size:20,b:1,c:C.mut}),run(has(v)?lines(v).join(' / '):'-',{size:21})],{af:20,ln:300});
-        const bt=t=>(lines(t).length?lines(t):['-']).map(z=>para(run(z,{size:21}),{af:20,ln:300}));
-        const cap=(lab,parts)=>[para(run(lab,{b:1,c:C.lab,size:22}),{af:40,kn:1}),...parts];
-        /* ช่องขอบมน 2 ช่องเคียงกัน ความสูงเท่ากัน: แถวมุมบน · แถวเนื้อหา · แถวมุมล่าง (ใช้ภาพมุมโปร่งใสแบบเดียวกับ box) */
-        const pair=(A,Bk)=>[
-          new TableRow({cantSplit:true,height:{value:R,rule:HeightRule.EXACT},children:[corner('tl',CC,LV,1),cell([sp(20,true)],{w:bm,f:LV}),corner('tr',CC,LV,1),cell([sp(20,true)],{w:GPW}),corner('tl',CC,LV,1),cell([sp(20,true)],{w:bm,f:LV}),corner('tr',CC,LV,1)]}),
-          new TableRow({cantSplit:true,children:[cell(A,{w:bw,sp:3,f:LV,m:{top:20,bottom:40,left:150,right:120}}),cell([sp(20)],{w:GPW}),cell(Bk,{w:bw,sp:3,f:LV,m:{top:20,bottom:40,left:150,right:120}})]}),
-          new TableRow({cantSplit:true,height:{value:R,rule:HeightRule.EXACT},children:[corner('bl',CC,LV),cell([sp(20)],{w:bm,f:LV}),corner('br',CC,LV),cell([sp(20)],{w:GPW}),corner('bl',CC,LV),cell([sp(20)],{w:bm,f:LV}),corner('br',CC,LV)]})];
-        const look=new Table({width:{size:IN,type:WidthType.DXA},columnWidths:[R,bm,R,GPW,R,bm,R],layout:TableLayoutType.FIXED,borders:TBN,rows:[
-          ...pair(cap('ผม',[kv('สี',c.hairC),kv('ลักษณะ',c.hairD)]),cap('ตา',[kv('สี',c.eyeC),kv('ลักษณะ',c.eyeD)])),
-          new TableRow({cantSplit:true,height:{value:120,rule:HeightRule.EXACT},children:[cell([sp(20)],{w:IN,sp:7})]}),
-          ...pair(cap('ร่างกาย',bt(c.body)),cap('เครื่องแต่งกาย',bt(c.cost)))]});
-        const left=[...secl('เป้าหมาย',c.goal,{bf:0}),para(run('รูปลักษณ์',{b:1,c:C.lab}),{bf:140,af:50,kn:1}),look,sp(40),...secl('นิสัย',c.pers,{bf:140})];
-        const right=[...secl('ประวัติ',c.hist,{bf:0}),...secl('หมายเหตุ',c.other,{bf:180})];
-        const two=new Table({width:{size:IW,type:WidthType.DXA},columnWidths:[LW,IW-LW],layout:TableLayoutType.FIXED,borders:TBN,rows:[new TableRow({children:[
-          cell([...left],{w:LW,m:{top:0,bottom:0,left:0,right:GAP}}),
-          cell([...right],{w:IW-LW,b:{...CB,left:{style:BorderStyle.SINGLE,size:8,color:C.lav2}},m:{top:0,bottom:0,left:240,right:0}})]})]});
-        const kids=[two,para(run(ap.length?'ปรากฏในตอน: '+ap.join(', '):'ยังไม่ปรากฏในทรีตเม้น',{size:20,c:C.mut,i:1}),{bf:140,af:0,kn:1})];
-        B.push(box(kids,{keep:true,hd:{fill:bf,kids:[para([run(c.name||'?',{size:30,b:1,c:fg}),run(c.nick?'  ('+c.nick+')':'',{size:24,c:fg}),run('      '+[c.role,c.main?'ตัวหลัก':'ตัวละครเสริม'].filter(Boolean).join('  ·  '),{size:20,b:1,c:fg})],{af:30,kn:1,h:HeadingLevel.HEADING_3}),para(run(meta,{size:20,c:fg}),{af:0,kn:1})]}}),sp(240))})})}
-  /* ===== ทรีตเม้น ===== */
-  if(x.tr&&p.episodes.length){B.push(...H1('ทรีตเม้นรายตอน',N+' ตอน · ความยาวรวม '+totLen+' ตอน'));let first=true;
-    p.volumes.forEach((v,vi)=>{const eps=p.episodes.filter(e=>e.vol===v.id);if(!eps.length)return;
-      if(multi){const vl=eps.reduce((a,e)=>a+(num(e.len)||1),0);B.push(H2((v.name||'เล่ม '+(vi+1))+'  ·  '+eps.length+' ตอน (ความยาว '+vl+' ตอน)',{pb:!first}))}
-      first=false;
-      eps.forEach((e,ei)=>{const i=epNo(p,e.id),id='ep'+(++bk),ln=num(e.len)||1;toc.push({id,lvl:2,t:'ตอนที่ '+i+(e.title?'  '+e.title:''),note:'ยาว '+ln+' ตอน'});
-        /* 1 ตอน = 1 หน้า: ตอนแรกของส่วน/เล่มอยู่ใต้หัวข้อที่ขึ้นหน้าใหม่อยู่แล้ว ตอนถัดไปขึ้นหน้าใหม่เอง */
-        if(ei>0)B.push(new Paragraph({pageBreakBefore:true,children:[],spacing:{before:0,after:0,line:20,lineRule:'exact'}}));
-        const nb=' ',pill=(t,o)=>run(nb+nb+t+nb+nb,{size:21,b:1,...o});
-        /* สถานะ = สถานะการเขียนตอนนั้น (ติ๊กจากหน้าทรีตเม้นในโปรแกรม → นับเข้าความคืบหน้าการเขียน) ไม่เกี่ยวกับสถานะทรีตเม้น */
-        const status=para([run('ความยาว  ',{size:21,c:C.plP}),run(ln+' ตอน',{size:21,b:1,c:C.butP}),run('        สถานะการเขียน  ',{size:21,c:C.plP}),
-          e.written?pill('เขียนแล้ว',{c:C.onL,sh:C.but}):pill('ยังไม่ได้เขียน',{c:C.lab,sh:C.lav}),
-          ...(e.written&&num(e.words)?[run('        '+fmt(num(e.words))+' คำ',{size:21,c:C.plP})]:[])],{af:0,kn:1});
-        const kids=[];
-        if(has(e.summary))kids.push(...lines(e.summary).map(z=>para(run(z,{i:1,c:C.mut}),{af:100,ln:340,ind:{firstLine:IND}})),sp(60));
-        e.scenes.forEach((s,j)=>{const names=s.chars.map(nm).filter(Boolean).join(', ');
-          kids.push(box(txt(s.detail,{size:21,af:60}),{w:IW,par:C.cream,fill:C.lav,hd:{fill:C.lav2,kids:[
-            para([run('ฉาก '+(j+1),{size:23,b:1,c:C.lab})],{af:40,kn:1}),
-            para([run('สถานที่  ',{size:20,b:1,c:C.mut}),run(s.place||'-',{size:21,b:1,c:C.ink})],{af:30,kn:1}),
-            para([run('ตัวละคร  ',{size:20,b:1,c:C.mut}),run(names||'-',{size:21})],{af:0,kn:1})]}}),sp(140))});
-        if(!e.scenes.length)kids.push(para(run('(ยังไม่มีฉาก)',{i:1,c:C.mut}),{af:0}));
-        B.push(box(kids,{hd:{fill:C.deep,kids:[para([new Bookmark({id,children:[lt('ตอนที่ '+i,{size:32,b:1,c:C.butP}),lt('   '+(e.title||''),{size:32,b:1,c:C.onP})]})],{af:80,kn:1,h:multi?HeadingLevel.HEADING_3:HeadingLevel.HEADING_2}),status]}}),sp(260))})})}
-  /* ===== ภาคผนวก (ไม่บังคับ) ===== */
-  if(x.rel&&rel){B.push(...H1('ภาคผนวก · แผนผังความสัมพันธ์'),box([new Paragraph({alignment:AlignmentType.CENTER,spacing:{before:60,after:60},children:[new ImageRun({type:'png',data:rel.data,transformation:{width:540,height:Math.round(540*rel.h/rel.w)},altText:{name:'relationship-map',title:'แผนผังความสัมพันธ์ตัวละคร',description:'แผนผังแสดงความสัมพันธ์ระหว่างตัวละครในเรื่อง '+p.name}})]})]))}
-  if(x.tl&&p.timeline.length){B.push(...H1('ภาคผนวก · ไทม์ไลน์เหตุการณ์',p.timeline.length+' เหตุการณ์'));
-    p.timeline.forEach(e=>B.push(box(txt(e.detail,{size:21,af:60}).concat(e.chars.length?[para([run('◎ ',{size:20}),run(e.chars.map(nm).filter(Boolean).join(', '),{size:20,c:C.mut})],{af:0})]:[]),{hd:{fill:C.deep,kids:[para([lt((e.when||'-')+'   ',{b:1,c:C.butP,size:24}),lt(e.title||'-',{b:1,c:C.onP,size:24}),lt('    '+e.kind,{size:18,c:C.plP})],{af:0,kn:1})]}}),sp(180)))}
-  if(x.fb&&p.feedback.length){B.push(...H1('ภาคผนวก · ฟีดแบ็ก / โน้ตลับ',p.feedback.length+' รายการ'));
-    p.feedback.forEach(f=>B.push(box(txt(f.text,{af:40}),{hd:{fill:f.done?C.dn:C.deep,kids:[para([lt(f.date+'   ',{b:1,c:(f.done?C.onDn:C.onP),size:22}),lt((f.ep?'ตอนที่ '+f.ep:'ทั้งเรื่อง')+'   ·   '+(f.done?'จัดการแล้ว':'รอจัดการ'),{size:20,c:(f.done?C.onDn:C.onP)})],{af:0,kn:1})]}}),sp(160)))}
-  B.push(sp(20));
-  /* ===== หน้าปก ===== */
-  const ctr=AlignmentType.CENTER,gen=genreChips(p.genres).join('  ·  ');
-  const cover=[para(lt('✦    ✧    ✦',{size:30,c:C.but}),{al:ctr,af:200}),para(lt('เอกสารโปรเจกต์',{size:24,c:C.pl}),{al:ctr,af:360}),
-    para(lt(p.name,{size:64,b:1}),{al:ctr,af:200,ln:560}),...(gen?[para(lt(gen,{size:24,c:C.pl}),{al:ctr,af:200})]:[]),
-    new Paragraph({children:[],spacing:{before:80,after:560},indent:{left:3300,right:3300},border:{bottom:{style:BorderStyle.SINGLE,size:12,color:C.but,space:1}}})];
-  if(x.info){const rows=[['เจ้าของ',[run(owner,{size:24,b:1})]],
-      ['สถานะ',[run(' '+p.status+' ',{size:22,b:1,c:C.onL,sh:C.but})]],
-      ['จำนวนตอนทั้งหมด',[run(N+' ตอน',{size:24,b:1}),run(N?'   (เขียนแล้ว '+wr+' ตอน)':'',{size:20,c:C.mut})]],
-      ['ความยาวตอนทั้งหมด',[run(totLen+' ตอน',{size:24,b:1}),run(wd?'   ·   ประมาณ '+fmt(wd)+' คำ':'',{size:20,c:C.mut})]]];
-    if(multi)rows.push(['จำนวนเล่ม',[run(p.volumes.length+' เล่ม',{size:24,b:1})]]);
-    rows.push(['วันที่ส่งออก',[run(new Date().toLocaleDateString('th-TH',{dateStyle:'long'}),{size:22})]]);
-    const lw=2900,ln=ln_=>({top:noB,left:noB,right:noB,bottom:ln_?{style:BorderStyle.SINGLE,size:4,color:C.lav2}:noB});
-    const tb=new Table({width:{size:W-1000-520,type:WidthType.DXA},columnWidths:[lw,W-1000-520-lw],layout:TableLayoutType.FIXED,borders:TBN,rows:rows.map((r,i)=>new TableRow({cantSplit:true,children:[
-      cell([para(run(r[0],{b:1,c:C.lab}),{af:0})],{w:lw,b:ln(i<rows.length-1),m:{top:110,bottom:110,left:0,right:80},va:VerticalAlign.CENTER}),
-      cell([para(r[1],{af:0})],{w:W-1000-520-lw,b:ln(i<rows.length-1),m:{top:110,bottom:110,left:80,right:0},va:VerticalAlign.CENTER})]}))});
-    cover.push(new Table({width:{size:W,type:WidthType.DXA},columnWidths:[500,W-1000,500],layout:TableLayoutType.FIXED,borders:TBN,rows:[new TableRow({children:[cell([],{w:500}),cell([box([tb],{w:W-1000,m:0})],{w:W-1000}),cell([],{w:500})]})]}));cover.push(sp(20))}
-  /* ===== สารบัญ ===== */
-  const rt=[{type:TabStopType.RIGHT,position:IW,leader:LeaderType.DOT}];
-  const tk=toc.map(t=>t.lvl===1?para([new InternalHyperlink({anchor:t.id,children:[run(t.n+'    '+t.t,{size:25,b:1,c:C.lab})]}),new TextRun({children:[new Tab(),t.note||''],font,size:21,color:C.mut})],{bf:140,af:30,tabs:rt,ln:330})
-      :para([new InternalHyperlink({anchor:t.id,children:[run(t.t,{size:21})]}),new TextRun({children:[new Tab(),t.note||''],font,size:20,color:C.mut})],{af:10,tabs:rt,ind:{left:560},ln:300}));
-  const T=[para(lt('สารบัญ',{size:46,b:1}),{af:60,bd:{bottom:{style:BorderStyle.SINGLE,size:12,color:C.but,space:6}}}),sp(200),box(tk.length?tk:[para(run('(ยังไม่มีเนื้อหา)'),{af:0})],{}),sp(20)];
-  const pg={size:{width:11906,height:16838},margin:{top:1300,bottom:1200,left:1200,right:1200}};
-  const hs=(id,name,sz,c)=>({id,name,basedOn:'Normal',next:'Normal',quickFormat:true,run:{font,size:sz,bold:true,color:c,...PF},paragraph:{spacing:{before:0,after:0}}});
-  return new Document({creator:"Book shelf",title:p.name,background:{color:C.pg},
-    styles:{default:{document:{run:{font,size:22,color:C.lt,...PF}}},paragraphStyles:[hs('Heading1','Heading 1',42,C.lt),hs('Heading2','Heading 2',28,C.lt),hs('Heading3','Heading 3',22,C.lt)]},
-    numbering:{config:[{reference:'bul',levels:[0,1,2,3].map(l=>({level:l,format:LevelFormat.BULLET,text:'•',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:360*(l+1),hanging:220}},run:{color:C.pu,font:FN}}}))}]},
-    sections:[{properties:{page:pg,verticalAlign:VerticalAlign.CENTER},children:cover},
-      {properties:{page:{...pg,pageNumbers:{start:1}}},
-       headers:{default:new Header({children:[new Paragraph({children:[new TextRun({text:'✦  '+p.name,font,size:18,color:C.pl})],border:{bottom:{style:BorderStyle.SINGLE,size:8,color:C.but,space:4}}})]})},
-       footers:{default:new Footer({children:[new Paragraph({alignment:ctr,border:{top:{style:BorderStyle.SINGLE,size:6,color:C.pu,space:6}},children:[new TextRun({children:['หน้า ',PageNumber.CURRENT],font,size:18,color:C.pl})]})]})},
-       children:[...T,...B]}]});
+  const toc=[],B=[];let n=0;
+  const chapter=(t,lvl=1,kicker)=>{const id='s'+(++n);toc.push({id,lvl,t:(kicker?kicker+'  ':'')+t});
+    B.push(para(run(kicker||'✦',{c:MUT}),{pb:1,al:C,bf:720,af:80}),
+      new Paragraph({heading:HeadingLevel.HEADING_1,alignment:C,keepNext:true,spacing:{before:0,after:600},children:[new Bookmark({id,children:[run(t,{size:48,b:1})]})]}))};
+
+  if(x.set&&p.settings.length){chapter('เซตติ้งโลก');
+    p.settings.forEach(s=>{B.push(sub(s.title||'(ไม่มีชื่อ)'),...prose(s.body));
+      const walk=L=>L.forEach(u=>{B.push(para(run(u.t||'(ไม่มีชื่อ)',{b:1}),{kn:1,bf:200}),...prose(u.body));walk(u.subs||[])});walk(s.subs||[])})}
+  if(x.plot&&(p.plot||p.acts.length)){chapter('พล็อตของเรื่อง');B.push(...prose(p.plot));
+    p.acts.forEach(a=>B.push(sub(a.title||'องก์'),...prose(a.body)))}
+  if(x.chr&&p.chars.length){chapter('ตัวละคร');
+    const fid=c=>p.factions.some(f=>f.id===c.faction)?c.faction:'';let first=true;
+    [...p.factions,{id:'',name:''}].forEach(g=>p.chars.filter(c=>fid(c)===g.id).sort((a,b)=>!!b.main-!!a.main).forEach(c=>{
+      if(!first)B.push(rule());first=false;
+      if(c.photo)B.push(para(new ImageRun({type:'jpg',data:Uint8Array.from(atob(c.photo.split(',')[1]),z=>z.charCodeAt(0)),transformation:{width:110,height:110},altText:{name:'photo',title:'photo',description:c.name||'photo'}}),{al:C,kn:1}));
+      B.push(sub((c.name||'?')+(c.nick?' ('+c.nick+')':''),{al:C,bf:120}),
+        para(run([c.role,c.main?'ตัวหลัก':'ตัวละครเสริม',g.name].filter(Boolean).join('  ·  '),{c:MUT}),{al:C,kn:1,af:200}));
+      [['อายุ',c.age],['เพศ',c.sex],['เผ่าพันธุ์',c.race],['ส่วนสูง',c.height&&c.height+' ซม.']].forEach(([l,v])=>{if(v)B.push(fact(l,v))});
+      [['ผม',c.hairC,c.hairD],['ตา',c.eyeC,c.eyeD]].forEach(([l,a,d])=>{const v=[...lines(a),...lines(d)].join(' ');if(v)B.push(fact(l,v))});
+      [['ร่างกาย',c.body],['เครื่องแต่งกาย',c.cost],['เป้าหมาย',c.goal],['นิสัย',c.pers],['ประวัติ',c.hist],['หมายเหตุ',c.other]].forEach(([l,t])=>B.push(...label(l,t)));
+    }))}
+  if(x.tr&&p.episodes.length){
+    p.volumes.forEach((v,vi)=>p.episodes.filter(e=>e.vol===v.id).forEach(e=>{
+      chapter(e.title||'(ยังไม่มีชื่อตอน)',2,(multi?(v.name||'เล่ม '+(vi+1))+' · ':'')+'ตอนที่ '+epNo(p,e.id));
+      B.push(...lines(e.summary).map(z=>para(run(z,{i:1,c:MUT}),{al:C,ind:{left:720,right:720}})));
+      e.scenes.forEach((s,j)=>{const meta=[s.place,s.chars.map(nm).filter(Boolean).join(', ')].filter(Boolean).join('  ·  ');
+        if(j||has(e.summary))B.push(rule());
+        if(meta)B.push(para(run(meta,{c:MUT,i:1}),{kn:1,af:160}));
+        B.push(...prose(s.detail))})}))}
+  if(x.rel&&rel){chapter('แผนผังความสัมพันธ์');B.push(para(new ImageRun({type:'png',data:rel.data,transformation:{width:520,height:Math.round(520*rel.h/rel.w)},altText:{name:'map',title:'map',description:'แผนผังความสัมพันธ์ตัวละคร'}}),{al:C}))}
+  if(x.tl&&p.timeline.length){chapter('ไทม์ไลน์เหตุการณ์');
+    p.timeline.forEach(e=>B.push(para([run((e.when||'-')+'   ',{c:MUT}),run(e.title||'-',{b:1})],{bf:280,kn:1}),...prose(e.detail)))}
+  if(x.fb&&p.feedback.length){chapter('ฟีดแบ็ก');
+    p.feedback.forEach(f=>B.push(para(run([f.date,f.ep?'ตอนที่ '+f.ep:'ทั้งเรื่อง',f.done?'จัดการแล้ว':'รอจัดการ'].join('  ·  '),{c:MUT}),{bf:280,kn:1}),...prose(f.text)))}
+
+  const gen=genreChips(p.genres).join('  ·  ');
+  const cover=[para(run('✦',{size:36,c:MUT}),{al:C,bf:3600,af:480}),para(run(p.name,{size:72,b:1}),{al:C,af:240}),
+    ...(gen?[para(run(gen,{c:MUT}),{al:C})]:[])];
+  if(x.info)cover.push(para(run(p.owner==='me'?'Maqine':'จัดทำสำหรับ '+(p.client||'ลูกค้า')),{al:C,bf:3600}),
+    para(run(p.status+'  ·  '+p.episodes.length+' ตอน'+(multi?'  ·  '+p.volumes.length+' เล่ม':''),{c:MUT}),{al:C}),
+    para(run(new Date().toLocaleDateString('th-TH',{dateStyle:'long'}),{c:MUT}),{al:C}));
+  const T=[para(run('สารบัญ',{size:48,b:1}),{al:C,bf:720,af:480}),...toc.map(t=>para(new InternalHyperlink({anchor:t.id,children:[run(t.t,{b:t.lvl===1})]}),{af:80,ind:{left:t.lvl===2?480:0}}))];
+  const page={size:{width:11906,height:16838},margin:{top:1700,bottom:1700,left:1900,right:1900}};
+  const hs=(id,name,size)=>({id,name,basedOn:'Normal',next:'Normal',quickFormat:true,run:{font,size,bold:true,color:INK}});
+  const small=k=>new Paragraph({alignment:C,children:[new TextRun({font,size:24,color:MUT,...k})]});
+  return new Document({creator:'Book shelf',title:p.name,
+    styles:{default:{document:{run:{font,size:32,color:INK,...PF}}},paragraphStyles:[hs('Heading1','Heading 1',48),hs('Heading2','Heading 2',36)]},
+    numbering:{config:[{reference:'bul',levels:[{level:0,format:LevelFormat.BULLET,text:'•',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:720,hanging:260}}}}]}]},
+    sections:[{properties:{page},children:cover},
+      {properties:{page:{...page,pageNumbers:{start:1}}},headers:{default:new Header({children:[small({text:p.name})]})},
+       footers:{default:new Footer({children:[small({children:[PageNumber.CURRENT]})]})},children:[...T,...B]}]});
 }
 function relThemed(o){const c='#'+DX.cream,i='#'+DX.ink;
   return{...o,svg:o.svg.replace(/(fill|stroke)="#E7E1EF"/g,`$1="${c}"`).replace(/(font-size="1[35]"[^>]*?)fill="#3F384B"/g,`$1fill="${i}"`)}}
@@ -1255,8 +1183,8 @@ async function exportDocx(){
   try{if(btn)btn.disabled=true;say('กำลังสร้างไฟล์…');
     const m=p.modules,x={info:V.ex.info,set:V.ex.set&&m.set,chr:V.ex.chr&&m.chr,rel:V.ex.rel&&m.rel,plot:V.ex.plot&&m.plot,tl:V.ex.tl&&m.tl,tr:V.ex.tr&&m.tr,fb:V.ex.fb&&m.fb};
     Object.assign(DX,makeTheme(thGet().p,thGet().s,thGet().l));
-    const rel=(x.rel&&p.rel.links.length&&p.chars.length>1)?await svgToPng(relThemed(relSvgString(p,0))):null,CR=await cornerPngs();
-    const blob=await patchProofing(await docx.Packer.toBlob(buildDocx(p,x,rel,CR))),a=document.createElement('a');
+    const rel=(x.rel&&p.rel.links.length&&p.chars.length>1)?await svgToPng(relThemed(relSvgString(p,0))):null;
+    const blob=await patchProofing(await docx.Packer.toBlob(buildDocx(p,x,rel))),a=document.createElement('a');
     a.href=URL.createObjectURL(blob);a.download=p.name.replace(/[\\/:*?"<>|]/g,'')+'-'+today()+'.docx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
     say('ส่งออกแล้ว ✓')}
   catch(e){say('ส่งออกไม่สำเร็จ: '+e.message)}finally{const b=$('#exgo');if(b)b.disabled=false}
