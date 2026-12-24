@@ -842,6 +842,11 @@ body #tpan #pop #pC .bhr input{flex:none;width:104px;height:34px}
 .trz-r::after{width:20px;height:6px}
 .trz-t::after{width:14px;height:14px;border-radius:50%}
 #tq button[data-t="del"],#tq button[data-t="rs"]{font-size:12px;padding:0 8px}
+/* ---- โฟกัสแฟ้ม ---- */
+#tree .row .fzin{margin-left:auto;flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:8px}
+.fzbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px 2px 8px;margin-bottom:6px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px}
+.fzbar button{border:0;background:transparent;color:inherit;font:inherit;padding:4px 6px;border-radius:6px;cursor:pointer}
+.fzbar b{flex-basis:100%;color:var(--ink);font-size:14px;padding:2px 6px}
 </style>
 <meta name="theme-color" content="#86B4D6">
 <meta name="apple-mobile-web-app-title" content="Note">
@@ -1074,6 +1079,7 @@ function row(n,d,host){host=host||tree;
  b.children[3].textContent=n.name||'ไม่มีชื่อ';if(n.pin){const pe=document.createElement('em');pe.className='pin';b.append(pe)}
  const tg=tagsOf(n).map(t=>'#'+t).join(' ');b.children[4].textContent=tg;b.children[4].hidden=!tg;
  if(n.id===S.sel){const m=document.createElement('span');m.className='rm';m.textContent='⋯';m.setAttribute('role','button');m.setAttribute('aria-label','แก้ไข');m.onclick=e=>{e.stopPropagation();man=true;render()};b.append(m)}
+  if(isF&&!act()){const z=document.createElement('span');z.className='fzin';z.textContent='⤵';z.title='โฟกัสแฟ้มนี้';z.setAttribute('role','button');z.setAttribute('aria-label','โฟกัสแฟ้มนี้');z.onclick=e=>{e.stopPropagation();fzGo(n.id)};b.append(z)}
  b.dataset.id=n.id;
  if(!act()&&(S.sort||'man')==='man'){const g=document.createElement('span');g.className='gr';g.textContent='⠿';g.setAttribute('aria-label','ลากเพื่อเรียง');
   g.onclick=e=>e.stopPropagation();
@@ -1139,10 +1145,23 @@ function mvFill(n){const f=$('#mvf'),skip=sub(n.id);f.textContent='';f.add(new O
  const walk=(p,path)=>S.nodes.filter(x=>x.t==='f'&&!x.del&&(x.p||null)===p&&!skip.has(x.id)).forEach(x=>{const name=path+(x.name||'ไม่มีชื่อ');f.add(new Option(name,x.id));walk(x.id,name+' / ')});
  walk(null,'');f.value=n.p||'';
  f.onchange=()=>{const id=f.value||null;n.p=id;n.ts=Date.now();if(id)S.open[id]=1;S.nodes.splice(S.nodes.indexOf(n),1);S.nodes.push(n);save();render();toast(id?'ย้ายเข้าแฟ้มแล้ว':'ย้ายออกจากแฟ้มแล้ว')}}
+/* โฟกัสแฟ้ม: แสดงเฉพาะของในแฟ้มที่เข้าไป */
+const fzNode=()=>{const z=S.fz&&node(S.fz);return z&&z.t==='f'&&!z.del?z:null};
+function fzGo(id){S.fz=id;store();render();tree.scrollTop=0}
+function fzRows(z){
+  const bar=document.createElement('div');bar.className='fzbar';
+  const path=[];for(let a=node(z.p);a;a=node(a.p))if(a.t==='f')path.unshift(a);
+  const bt=(t,id,label)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(label)b.setAttribute('aria-label',label);b.onclick=()=>fzGo(id);bar.append(b)};
+  bt('←',path.length?path[path.length-1].id:null,'ขึ้นไปหนึ่งชั้น');bt('ทั้งหมด',null);
+  path.forEach(a=>{bar.append('›');bt(a.name||'ไม่มีชื่อ',a.id)});
+  const h=document.createElement('b');h.textContent='📂 '+(z.name||'ไม่มีชื่อ')+' ('+kids(z.id).length+')';bar.append(h);
+  tree.append(bar);
+  const list=ord(z.id);if(list.length)rows(z.id,list,0,tree);else{const e=document.createElement('div');e.className='fe';e.textContent='ยังไม่มีโน้ตในแฟ้มนี้';tree.append(e)}
+}
 function render(){
  meta();tree.textContent='';
- if(view==='trash')trashRows();else if(view==='due')dueRows();else{tabSync();rows('root',ord(null).filter(k=>act()||k.t===(S.tab||'f')),0,tree)}
- $('#tabs').hidden=!!view||!!act();
+ if(view==='trash')trashRows();else if(view==='due')dueRows();else{tabSync();const z=!act()&&fzNode();if(z)fzRows(z);else rows('root',ord(null).filter(k=>act()||k.t===(S.tab||'f')),0,tree)}
+ $('#tabs').hidden=!!view||!!act()||!!fzNode();
  $('#vh').hidden=!view;$('#vt').textContent=view==='trash'?'ถังขยะ · เก็บไว้ 30 วัน':view==='due'?'ครบกำหนด':'';
  $('#ft').classList.toggle('on',!!S.flt||(S.sort||'man')!=='man');{const du=dueItems();$('#mb').hidden=!du.some(x=>x.d<today());$('#du').hidden=!du.length&&view!=='due'}
  const n=node(S.sel);$('#sheet').hidden=!(man&&n);$('#ed2').hidden=!n;
@@ -1161,12 +1180,14 @@ if(!isN)$('#empty').textContent=n?'แฟ้มนี้ยังไม่ได
 function pick(id){
  commit();
  const n=node(id);armed=null;man=false;S.sel=id;
+  if(fzNode()&&!sub(S.fz).has(id))S.fz=null;
  gClosed={};if(n.t==='f'){if(S.open[id])S.open[id]=false;else accOpen(id)}else{document.body.classList.remove('open');for(let a=node(n.p);a;a=node(a.p))accOpen(a.id)}
  save();render();load();if(n.t==='n')document.querySelector('.scroll').scrollTop=0;
 }
 function add(t,sub){
  commit();
  const s=node(S.sel);let p=null;if(s)p=(s.t==='f'||sub)?s.id:s.p;if(t==='n'&&!sub&&S.tab==='n')p=null;
+  if(fzNode()){let inside=false;for(let a=node(p);a;a=node(a.p))if(a.id===S.fz)inside=true;if(!inside)p=S.fz}
  const n={id:uid(),t,name:t==='f'?'แฟ้มใหม่':'โน้ตใหม่',p,html:'',ts:Date.now()};
  S.nodes.push(n);if(p)S.open[p]=1;S.sel=n.id;armed=null;man=false;save();render();load();
  if(t==='n')document.body.classList.remove('open');
