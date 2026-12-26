@@ -1074,7 +1074,7 @@ if(document.fonts)document.fonts.ready.then(()=>fitNames());
 function row(n,d,host){host=host||tree;
  const isF=n.t==='f',nk=kids(n.id).length,b=document.createElement('button');b.className='row '+(isF?'f':'n')+(n.id===S.sel?' on':'')+(n.pin?' pinned':'');
  b.dataset.lv=String(d%6);b.dataset.dp=String(Math.min(d,5));b.innerHTML='<i class="chv"></i><em class="gl"></em><em class="dot"></em><span class="nm"></span><small></small>';
- const hk=isF||nk>0,op=!!(S.open[n.id]||act());b.children[0].className='chv'+(hk?(op?' op':''):' nn');
+ const hk=isF?!!act():nk>0,op=isF?!!act():!!(S.open[n.id]||act());b.children[0].className='chv'+(hk?(op?' op':''):' nn');
  if(hk)b.children[0].onclick=e=>{e.stopPropagation();if(S.open[n.id])S.open[n.id]=false;else accOpen(n.id);save();render()};
  b.children[1].textContent=isF?String(nk):'';
  const c=cOf(n.c);b.children[2].hidden=!c;if(c)b.children[2].style.background=c[2];if(c&&!isF){b.style.setProperty('--pc',c[2]);b.dataset.c=c[0]}
