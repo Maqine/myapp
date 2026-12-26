@@ -939,13 +939,13 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
 </section>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" crossorigin="anonymous"></script>
-<script>
+<script type="text/mq">
 const $=s=>document.querySelector(s),ed=$('#ed'),tree=$('#tree');
 function topOf(n){while(n&&n.parentNode!==ed)n=n.parentNode;return n}
 const newP=()=>{const p=document.createElement('p');p.innerHTML='<br>';return p},hdoc=h=>new DOMParser().parseFromString('<body>'+h,'text/html');
 function noCls(x){if(!x.getAttribute('class'))x.removeAttribute('class')}
 let S={nodes:[],sel:null,open:{},fs:19,num:true},armed=null,man=false,t0,range=null;
-try{const r=localStorage.getItem('nb1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(MQBOOT.S)S=Object.assign(S,MQBOOT.S);
 S.q='';
 
 /* ย้อนกลับ / ทำซ้ำ: เก็บภาพของเนื้อหาแยกตามโน้ต (ครอบคลุมทั้งการพิมพ์ จัดรูปแบบ บับเบิล เส้นคั่น ฯลฯ) */
@@ -987,14 +987,14 @@ ed.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
  const k=e.code==='KeyZ'?'z':e.code==='KeyY'?'y':(e.key||'').toLowerCase();
  if(k==='z'){e.preventDefault();e.shiftKey?uRedo():uUndo()}else if(k==='y'&&!e.metaKey){e.preventDefault();uRedo()}});
 ed.addEventListener('beforeinput',e=>{if(e.inputType==='historyUndo'){e.preventDefault();uUndo()}else if(e.inputType==='historyRedo'){e.preventDefault();uRedo()}});
-const HK='nb1h',hasHL=!!(window.CSS&&CSS.highlights&&typeof Highlight!=='undefined');let HIST={},FR=[],fi=-1,fcl=0;try{HIST=JSON.parse(localStorage.getItem(HK)||'{}')}catch(e){}
+const HK='nb1h',hasHL=!!(window.CSS&&CSS.highlights&&typeof Highlight!=='undefined');let HIST={},FR=[],fi=-1,fcl=0;HIST=MQBOOT.hist;
 if(!S.nodes.length){
  S.nodes=[{id:'a',t:'f',name:'แฟ้มแรกของฉัน',p:null,seed:1},
  {id:'b',t:'n',seed:1,name:'ตอนที่ 1 เริ่มเขียน',p:'a',html:'<h1>ยินดีต้อนรับ</h1><p>ทุกครั้งที่กด Enter จะขึ้นย่อหน้าใหม่ และข้อความจะจัดชิดสองข้างเสมอ</p><h2>วิธีใช้</h2><p>กด ☰ เพื่อเปิดรายการแฟ้ม ใช้ปุ่มลูกศรเพื่อเรียงลำดับตอน หรือย้ายเข้า–ออกระหว่างแฟ้มได้หลายชั้น และใช้ A− A+ เพื่อปรับขนาดตัวอักษรบนหน้าจอ</p>'}];
  S.open={a:1};S.sel='b';
 }
 const SIG=new Map();let ft,lastCfg='',lastOrd='',view='';
-const sg=n=>JSON.stringify(n,(k,v)=>k==='v'||k==='o'?undefined:v);
+const SGC=new WeakMap(),sg=n=>{const{html,v,o,...r}=n,k=JSON.stringify(r),c=SGC.get(n);if(c&&c.h===html&&c.k===k)return c.s;const s=k+'\u0000'+(html||'');SGC.set(n,{h:html,k,s});return s};
 const stat=m=>{$('#sv').textContent={cloud:'☁ บันทึกแล้ว',off:'📴 ออฟไลน์',busy:'⏳ กำลังบันทึก',local:'💾 บันทึก',err:'⚠ ซิงค์ไม่ได้'}[m]};
 function save(){
  S.nodes.forEach(n=>{const g=sg(n);if(SIG.get(n.id)!==g){n.v=Date.now();SIG.set(n.id,sg(n))}});
@@ -1003,7 +1003,7 @@ function save(){
  const c=S.fs+'|'+S.num;if(c!==lastCfg){lastCfg=c;S.cAt=Date.now()}
  store();flush();
 }
-function store(){try{localStorage.setItem('nb1',JSON.stringify(S))}catch(e){toast('พื้นที่ในเครื่องเต็ม')}}
+function store(){if(MQDB.ok){MQDB.save(S);return}try{localStorage.setItem('nb1',JSON.stringify(S))}catch(e){toast('พื้นที่ในเครื่องเต็ม')}}
 function flush(now){clearTimeout(ft);ft=setTimeout(sync,now?0:900)}
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2400)}
 const OK=/^(P|H1|H2|H3|UL|OL|LI|B|I|U|STRONG|EM|SPAN|BR|DIV|FONT|TABLE|TBODY|THEAD|TR|TD|TH|COLGROUP|COL)$/;
@@ -1671,10 +1671,14 @@ $('#bmk').onclick=bmOpen;$('#bkl').onclick=bmOpen;
 $('#bvx').onclick=()=>$('#bv').hidden=true;$('#bv').addEventListener('click',e=>{if(e.target===$('#bv'))$('#bv').hidden=true});
 
 /* ---------- ประวัติเวอร์ชัน (เก็บในเครื่องนี้ ล่าสุด 25 เวอร์ชันต่อโน้ต) ---------- */
-function hstore(){try{localStorage.setItem(HK,JSON.stringify(HIST))}catch(e){for(const k in HIST)HIST[k]=HIST[k].slice(-5);try{localStorage.setItem(HK,JSON.stringify(HIST))}catch(e2){}}}
+const HMAX=30e6;
+function hstore(id){if(!MQDB.ok){try{localStorage.setItem(HK,JSON.stringify(HIST))}catch(e){for(const k in HIST)HIST[k]=HIST[k].slice(-5);try{localStorage.setItem(HK,JSON.stringify(HIST))}catch(e2){}}return}
+ const touched=new Set([id]);let total=0;const old=[];for(const k in HIST)HIST[k].forEach((e,i)=>{total+=e.h.length;if(i<HIST[k].length-1)old.push([e,k])});
+ if(total>HMAX){old.sort((x,y)=>x[0].t-y[0].t);for(const[e,k]of old){if(total<=HMAX)break;HIST[k].splice(HIST[k].indexOf(e),1);total-=e.h.length;touched.add(k)}}
+ touched.forEach(k=>MQDB.hist(k,HIST[k]))}
 function snap(id,html,why,force){html=String(html||'');const a=HIST[id]||(HIST[id]=[]),l=a[a.length-1];
  if(l&&l.h===html)return;if(!force&&l&&Date.now()-l.t<300000)return;
- a.push({t:Date.now(),h:html,w:why||'บันทึกอัตโนมัติ'});while(a.length>25)a.shift();hstore()}
+ a.push({t:Date.now(),h:html,w:why||'บันทึกอัตโนมัติ'});while(a.length>25)a.shift();hstore(id)}
 const fmtT=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const hTxt=h=>{const d=document.createElement('div');d.innerHTML=sani(h);return[...d.children].map(c=>c.textContent).join('\n')};
 let hSel=-1;
@@ -2128,7 +2132,60 @@ function apply(d){
 }
 const fail=e=>{console.error(e);stat(navigator.onLine?'err':'off');
  if(navigator.onLine&&e&&(e.code==='PGRST205'||e.code==='42P01'||e.code==='42501'))toast('ยังตั้งค่าตาราง app_data ใน Supabase ไม่ครบ')};
-async function pass(){
+async function pass(){if(MQDB.ok&&await passNotes())return;await passAll()}
+let noTable=false,SY=MQBOOT.sync||{cur:'',sent:{},meta:'',stamp:null};
+const metaOf=(o,ord)=>({tomb:o.tomb,fs:o.fs,num:o.num,oAt:o.oAt||0,cAt:o.cAt||0,chars:o.chars||[],utpl:o.utpl||[],clips:o.clips||[],nodes:[],ord});
+const localSig=()=>canon(metaOf(S,S.nodes.map(n=>n.id)));
+async function passNotes(){
+ if(noTable)return false;
+ for(let tries=0;tries<4;tries++){
+  const since=SY.cur?new Date(Date.parse(SY.cur)-30000).toISOString():'1970-01-01T00:00:00Z',rows=[];
+  for(let from=0;;from+=200){
+   const r=await sb.from('notes').select('id,v,data,updated_at').eq('user_id',user).gt('updated_at',since).order('updated_at').order('id').range(from,from+199);
+   if(r.error){if(r.error.code==='PGRST205'||r.error.code==='42P01'){noTable=true;return false}throw r.error}
+   rows.push(...r.data);if(r.data.length<200)break}
+  const head=await sb.from('app_data').select('updated_at').eq('user_id',user).maybeSingle();if(head.error)throw head.error;
+  let at=head.data?head.data.updated_at:null;
+  commit();
+  const have=new Map(S.nodes.map(n=>[n.id,n.v||0]));
+  const fresh=rows.filter(r=>have.get(r.id)!==r.v&&!((S.tomb||{})[r.id]>=r.v));
+  rows.forEach(r=>{SY.sent[r.id]=r.v;if(r.updated_at>SY.cur)SY.cur=r.updated_at});
+  const dirty=()=>S.nodes.filter(n=>SY.sent[n.id]!==(n.v||0)),gone=()=>Object.keys(SY.sent).filter(id=>(S.tomb||{})[id]);
+  if(at===SY.stamp&&!fresh.length&&!dirty().length&&!gone().length&&localSig()===SY.meta){MQDB.put('sync',SY);return true}
+  let legacy=false;
+  if(at!==SY.stamp||fresh.length){
+   let raw={};if(at){const r=await sb.from('app_data').select('data,updated_at').eq('user_id',user).single();if(r.error)throw r.error;at=r.data.updated_at;raw=r.data.data||{}}
+   commit();
+   const remote=clean({...raw,nodes:[...(raw.nodes||[]),...fresh.map(r=>r.data)]});
+   legacy=!!(raw.nodes&&raw.nodes.length);
+   const mine=snapshot(),ord=mine.oAt>remote.oAt?mine.nodes.map(n=>n.id):(raw.ord||(raw.nodes||[]).map(n=>n.id));
+   const out=merge(mine,remote),pos=new Map(ord.map((id,i)=>[id,i]));
+   out.nodes.sort((x,y)=>(pos.has(x.id)?pos.get(x.id):1e9)-(pos.has(y.id)?pos.get(y.id):1e9));
+   apply(out);
+   SY.meta=at&&!legacy?canon(metaOf(clean(raw),raw.ord||[])):'';SY.stamp=at;
+  }
+  const todo=dirty();
+  if(todo.length||gone().length)stat('busy');
+  for(let i=0;i<todo.length;){
+   const batch=[];let size=0;
+   while(i<todo.length&&batch.length<50&&size<1e6){const n=todo[i++];size+=(n.html||'').length;batch.push({user_id:user,id:n.id,v:n.v||0,data:{...n}})}
+   const w=await sb.from('notes').upsert(batch,{onConflict:'user_id,id'});if(w.error)throw w.error;
+   batch.forEach(x=>SY.sent[x.id]=x.v);MQDB.put('sync',SY)}
+  const del=gone();
+  for(let i=0;i<del.length;i+=100){const ids=del.slice(i,i+100),w=await sb.from('notes').delete().eq('user_id',user).in('id',ids);if(w.error)throw w.error;ids.forEach(id=>delete SY.sent[id])}
+  const sig=localSig();
+  if(sig!==SY.meta){
+   const row={user_id:user,data:metaOf(snapshot(),S.nodes.map(n=>n.id)),updated_at:new Date().toISOString()};
+   const w=at?await sb.from('app_data').update(row).eq('user_id',user).eq('updated_at',at).select('updated_at')
+             :await sb.from('app_data').insert(row).select('updated_at');
+   if(w.error&&w.error.code!=='23505')throw w.error;
+   if(w.error||!w.data.length){SY.stamp=null;continue}
+   SY.stamp=w.data[0].updated_at;SY.meta=sig}
+  MQDB.put('sync',SY);return true
+ }
+ throw new Error('sync conflict');
+}
+async function passAll(){
  for(let tries=0;tries<4;tries++){
   const head=await sb.from('app_data').select('updated_at').eq('user_id',user).maybeSingle();if(head.error)throw head.error;
   const stamp=head.data?head.data.updated_at:null;
@@ -2159,13 +2216,14 @@ const showLogin=v=>{$('#login').hidden=!v};
 function authUI(){$('#lo').hidden=!user;$('#li').hidden=!!user}
 $('#li').onclick=()=>{$('#mn').hidden=true;showLogin(true)};
 $('#lcx').onclick=()=>showLogin(false);
-function signedIn(id){
+async function signedIn(id){
  const owner=localStorage.getItem('nb1_owner');
  if(owner!==id){
   commit();
   /* โน้ตที่เขียนตอนยังไม่ล็อกอิน พักไว้แยก ไม่ปนเข้าบัญชี */
-  if(!owner&&localStorage.getItem('nb1'))localStorage.setItem('nb1_guest',localStorage.getItem('nb1'));
-  localStorage.removeItem('nb1');localStorage.removeItem(HK);localStorage.setItem('nb1_owner',id);location.reload();return}
+     if(MQDB.ok)await MQDB.reset(owner?null:S);
+   else{if(!owner&&localStorage.getItem('nb1'))localStorage.setItem('nb1_guest',localStorage.getItem('nb1'));localStorage.removeItem('nb1');localStorage.removeItem(HK)}
+   localStorage.setItem('nb1_owner',id);location.reload();return}
  user=id;showLogin(false);authUI();sync();
 }
 $('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
@@ -2178,8 +2236,9 @@ $('#lo').onclick=async()=>{
  commit();
  if(!await sync()&&!confirm('ยังซิงค์ไม่สำเร็จ ถ้าออกตอนนี้ ข้อมูลที่ยังไม่ขึ้นคลาวด์จะหาย ออกจากระบบ?'))return;
  user=null;clearTimeout(ft);await sb?.auth.signOut({scope:'local'});
- localStorage.removeItem('nb1');localStorage.removeItem(HK);localStorage.removeItem('nb1_owner');
- const g=localStorage.getItem('nb1_guest');if(g)localStorage.setItem('nb1',g);
+  localStorage.removeItem('nb1_owner');
+ if(MQDB.ok)await MQDB.logout();
+ else{localStorage.removeItem('nb1');localStorage.removeItem(HK);const g=localStorage.getItem('nb1_guest');if(g)localStorage.setItem('nb1',g)}
  location.reload();
 };
 async function cloud(){
@@ -2266,7 +2325,7 @@ function lkMenu(a){const box=lkBox();const add=(t,f)=>lkEl('button',t,()=>{lkClo
  addEventListener('keydown',e=>{if(e.key==='Escape')lkClose()});
  const b=document.getElementById('bLk');b.onmousedown=e=>e.preventDefault();b.onclick=()=>lkForm()}
 </script>
-<script>
+<script type="text/mq">
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 
 /* ---------- กรอบหลังข้อความ: จัดให้อยู่กึ่งกลางตามฟอนต์จริง + สีตัวอักษรอัตโนมัติ ---------- */
@@ -2578,7 +2637,7 @@ addEventListener('pagehide',()=>ss.cancel());
 })();
 </script>
 
-<script>
+<script type="text/mq">
 /* ---------- แท็บสี: พื้นหลัง / สีอักษร / Hex / ดูดสี / สีล่าสุด ---------- */
 function rcAdd(c){const h=bbHex(c);if(!h)return;S.rc=[h,...(S.rc||[]).filter(x=>x!==h)].slice(0,10);store();qDraw()}
 function rgbHex(c){const m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c||'');return m?'#'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join('').toUpperCase():''}
@@ -2672,7 +2731,7 @@ function buMetrics(){try{const cs=getComputedStyle(ed),c=document.createElement(
 if(document.fonts){Promise.resolve(document.fonts.load('400 100px "Noto Serif Thai"','กอ')).catch(()=>{}).then(buMetrics);document.fonts.ready.then(buMetrics)}
 buMetrics();
 </script>
-<script>
+<script type="text/mq">
 /* ---------- สารบัญโน้ต (ดึงจาก H1/H2 ไม่เก็บข้อมูลเพิ่ม ไม่กระทบการซิงค์) ---------- */
 (()=>{
 const R=$('#tocr'),TK=R.querySelector('.tks'),TP=R.querySelector('.tp'),B=$('#tocb'),sc=document.querySelector('.scroll'),MIN=2;
@@ -2726,7 +2785,7 @@ if(document.fonts)document.fonts.ready.then(()=>{place();track(true)});
 build();
 })();
 </script>
-<script>
+<script type="text/mq">
 /* ---------- ช่องใส่ขนาดตัวอักษร px · ซ่อมกรอบมน · ตาราง · เมนู / · พับหัวข้อ ---------- */
 (()=>{
 const curBlk=n=>{let e=n&&(n.nodeType===3?n.parentElement:n);e=e&&e.closest&&e.closest('p,h1,h2,h3,li,td,th');return e&&e!==ed&&ed.contains(e)?e:null};
@@ -2997,14 +3056,14 @@ new MutationObserver(()=>{tEnsure();foldGen();tbHeal();tqSync()}).observe(ed,{ch
 document.addEventListener('selectionchange',()=>{if(folded.size)foldGen()});
 })();
 </script>
-<script>
+<script type="text/mq">
 (()=>{const u=$('#udo'),sc=document.querySelector('.scroll');
  const place=()=>{u.style.top=(sc.offsetTop+6)+'px'};place();
  if(window.ResizeObserver)new ResizeObserver(place).observe(sc);
  addEventListener('resize',place);
  u.addEventListener('mousedown',e=>e.preventDefault());})();
 </script>
-<script>
+<script type="text/mq">
 /* ---------- เยื้องรายการ: ปุ่มลอย (มือถือ) + Tab / Shift+Tab ---------- */
 (()=>{const box=$('#ind'),bi=$('#indI'),bo=$('#indO'),sc=document.querySelector('.scroll');
  function liOf(){const s=getSelection();if(ed.hidden||!s.rangeCount||!ed.contains(s.anchorNode))return null;let n=s.anchorNode;if(n.nodeType===3)n=n.parentElement;const li=n&&n.closest&&n.closest('li');return li&&ed.contains(li)?li:null}
@@ -3030,6 +3089,63 @@ document.addEventListener('selectionchange',()=>{if(folded.size)foldGen()});
  ed.addEventListener('keydown',e=>{if(e.key!=='Tab'||e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
   const li=liOf();if(!li)return;e.preventDefault();act(e.shiftKey?-1:1)});
 })();
+</script>
+<script>
+/* ที่เก็บข้อมูลหลัก: IndexedDB (จุได้มากกว่า localStorage หลายเท่า) */
+const MQDB=(()=>{let db=null,frozen=false,timer=0,pending=null;const cache=new Map();
+ const api={ok:false};
+ const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('maqine',1);r.onupgradeneeded=()=>['kv','nodes','hist'].forEach(n=>r.result.createObjectStore(n));r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('blocked'))});
+ const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+ const done=t=>new Promise((ok,no)=>{t.oncomplete=ok;t.onabort=t.onerror=()=>no(t.error)});
+ const full=()=>{const t=document.querySelector('#toast');if(t){t.textContent='บันทึกลงเครื่องไม่สำเร็จ กรุณาสำรองข้อมูลทันที';t.hidden=false}};
+ const same=(a,b)=>{if(!a)return false;const k=Object.keys(b);return k.length===Object.keys(a).length&&k.every(x=>a[x]===b[x])};
+ function write(S){
+  const t=db.transaction(['kv','nodes'],'readwrite'),ns=t.objectStore('nodes'),ids=new Set(),changed=[];
+  S.nodes.forEach(n=>{ids.add(n.id);if(!same(cache.get(n.id),n)){ns.put(n,n.id);changed.push([n.id,{...n}])}});
+  const dead=[...cache.keys()].filter(id=>!ids.has(id));dead.forEach(id=>ns.delete(id));
+  t.objectStore('kv').put({S:{...S,nodes:[]},ids:[...ids]},'meta');
+  changed.forEach(([id,n])=>cache.set(id,n));dead.forEach(id=>cache.delete(id));
+  return done(t).catch(e=>{console.error(e);cache.clear();full();throw e})}
+ api.flush=()=>{clearTimeout(timer);const S=pending;pending=null;return S&&!frozen?write(S):Promise.resolve()};
+ api.save=S=>{if(frozen)return;pending=S;clearTimeout(timer);timer=setTimeout(()=>api.flush().catch(()=>{}),250)};
+ api.put=(k,v)=>{if(!frozen)db.transaction('kv','readwrite').objectStore('kv').put(v,k)};
+ api.hist=(id,a)=>{if(frozen)return;const t=db.transaction('hist','readwrite');t.objectStore('hist').put(a,id);done(t).catch(full)};
+ async function read(){
+  const t=db.transaction(['kv','nodes','hist']),kv=t.objectStore('kv'),H=t.objectStore('hist');
+  const [meta,nodes,hk,hv,sync]=await Promise.all([req(kv.get('meta')),req(t.objectStore('nodes').getAll()),req(H.getAllKeys()),req(H.getAll()),req(kv.get('sync'))]);
+  if(!meta)return null;
+  const m=new Map(nodes.map(n=>[n.id,n])),list=meta.ids.map(id=>m.get(id)).filter(Boolean);
+  list.forEach(n=>cache.set(n.id,{...n}));
+  return{S:{...meta.S,nodes:list},hist:Object.fromEntries(hk.map((k,i)=>[k,hv[i]])),sync}}
+ const legacy=()=>{const o={S:null,hist:{}};try{o.S=JSON.parse(localStorage.getItem('nb1')||'null')}catch(e){}try{o.hist=JSON.parse(localStorage.getItem('nb1h')||'{}')}catch(e){}return o};
+ api.load=async()=>{
+  let moved=false;try{moved=localStorage.getItem('mq_idb')==='1'}catch(e){}
+  try{db=await open();db.onversionchange=()=>db.close();
+   let d=await read();
+   if(!d){const old=legacy();
+    if(old.S&&old.S.nodes){
+     await write(old.S);
+     const t=db.transaction('hist','readwrite');for(const k in old.hist)t.objectStore('hist').put(old.hist[k],k);await done(t);
+     d=await read();
+     /* ตรวจว่าคัดลอกครบก่อนลบของเดิม */
+     if(!d||JSON.stringify(d.S.nodes)!==JSON.stringify(old.S.nodes)||Object.keys(d.hist).length!==Object.keys(old.hist).length)throw new Error('migrate');
+    }else d={S:null,hist:{}}}
+   api.ok=true;localStorage.setItem('mq_idb','1');localStorage.removeItem('nb1');localStorage.removeItem('nb1h');
+   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+   return d}
+  catch(e){console.error(e);if(moved)throw e;cache.clear();return legacy()}};
+ const clear=async()=>{const t=db.transaction(['nodes','hist','kv'],'readwrite');t.objectStore('nodes').clear();t.objectStore('hist').clear();const kv=t.objectStore('kv');kv.delete('meta');kv.delete('sync');await done(t);cache.clear()};
+ api.reset=async guest=>{await api.flush();frozen=true;if(guest)await req(db.transaction('kv','readwrite').objectStore('kv').put(JSON.parse(JSON.stringify(guest)),'guest'));await clear()};
+ api.logout=async()=>{await api.flush();frozen=true;await clear();
+  const g=await req(db.transaction('kv').objectStore('kv').get('guest'));
+  if(g){await write(g)}else{const o=localStorage.getItem('nb1_guest');if(o)localStorage.setItem('nb1',o)}};
+ addEventListener('pagehide',()=>api.ok&&api.flush());document.addEventListener('visibilitychange',()=>{if(api.ok&&document.visibilityState==='hidden')api.flush()});
+ return api})();
+let MQBOOT;
+MQDB.load().then(d=>{MQBOOT=d;document.querySelectorAll('script[type="text/mq"]').forEach(o=>{const n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n)});
+ /* ลงทะเบียนซ้ำ เพื่อให้บันทึกทำงานหลังตัวแอปเก็บข้อความล่าสุดแล้ว */
+ addEventListener('pagehide',()=>MQDB.ok&&MQDB.flush());document.addEventListener('visibilitychange',()=>{if(MQDB.ok&&document.visibilityState==='hidden')MQDB.flush()})})
+.catch(e=>{console.error(e);document.body.textContent='เปิดที่เก็บข้อมูลไม่ได้ ข้อมูลยังไม่ถูกลบ กรุณาปิดแท็บอื่นของแอปแล้วเปิดใหม่'});
 </script>
 </body>
 </html>
