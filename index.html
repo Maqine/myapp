@@ -1681,7 +1681,7 @@ function bmOpen(){$('#bvt').textContent='บุ๊คมาร์ค';$('#bvl').
 $('#bmk').onclick=bmOpen;$('#bkl').onclick=bmOpen;
 $('#bvx').onclick=()=>$('#bv').hidden=true;$('#bv').addEventListener('click',e=>{if(e.target===$('#bv'))$('#bv').hidden=true});
 
-/* ---------- ประวัติเวอร์ชัน (เก็บในเครื่องนี้ ล่าสุด 25 เวอร์ชันต่อโน้ต) ---------- */
+/* ---------- ประวัติเวอร์ชัน (เก็บในเครื่องนี้ ล่าสุด 4 เวอร์ชันต่อโน้ต) ---------- */
 const HMAX=30e6;
 function hstore(id){if(!MQDB.ok){try{localStorage.setItem(HK,JSON.stringify(HIST))}catch(e){for(const k in HIST)HIST[k]=HIST[k].slice(-5);try{localStorage.setItem(HK,JSON.stringify(HIST))}catch(e2){}}return}
  const touched=new Set([id]);let total=0;const old=[];for(const k in HIST)HIST[k].forEach((e,i)=>{total+=e.h.length;if(i<HIST[k].length-1)old.push([e,k])});
@@ -1689,7 +1689,9 @@ function hstore(id){if(!MQDB.ok){try{localStorage.setItem(HK,JSON.stringify(HIST
  touched.forEach(k=>MQDB.hist(k,HIST[k]))}
 function snap(id,html,why,force){html=String(html||'');const a=HIST[id]||(HIST[id]=[]),l=a[a.length-1];
  if(l&&l.h===html)return;if(!force&&l&&Date.now()-l.t<300000)return;
- a.push({t:Date.now(),h:html,w:why||'บันทึกอัตโนมัติ'});while(a.length>25)a.shift();hstore(id)}
+ a.push({t:Date.now(),h:html,w:why||'บันทึกอัตโนมัติ'});while(a.length>4)a.shift();hstore(id)}
+/* ตัดประวัติเดิมที่เกิน 4 ฉบับต่อโน้ต */
+for(const k in HIST)if(HIST[k].length>4){HIST[k]=HIST[k].slice(-4);hstore(k)}
 const fmtT=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const hTxt=h=>{const d=document.createElement('div');d.innerHTML=sani(h);return[...d.children].map(c=>c.textContent).join('\n')};
 let hSel=-1;
