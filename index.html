@@ -926,7 +926,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
   <div id="chv" hidden></div><div id="cpv" hidden><button type="button" class="chx" id="cpX" aria-label="ปิด">✕</button><button type="button" id="cpB" title="ใส่พื้นหลังข้อความ (กดซ้ำเพื่อเอาออก)" aria-label="ใส่พื้นหลังข้อความ กดซ้ำเพื่อเอาออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/></svg></button><button type="button" id="cpA" title="เปลี่ยนสีตัวอักษร (กดซ้ำเพื่อเอาสีออก)" aria-label="เปลี่ยนสีตัวอักษร กดซ้ำเพื่อเอาสีออก"><span class="fa">A</span></button><input id="tbh" class="hexin" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><span id="cpR"></span></div>
  </div>
  <div class="scroll"><div class="page">
-  <div id="nvT" class="nv" hidden></div><div id="dt" hidden></div><div id="wc" hidden></div>
+  <div id="nvT" class="nv" hidden></div><div id="dt" contenteditable="true" role="textbox" aria-label="ชื่อตอน แตะเพื่อแก้ไข" spellcheck="false" enterkeyhint="done" hidden></div><div id="wc" hidden></div>
   <div id="empty">เลือกโน้ตจากรายการ หรือกด “+ โน้ต” เพื่อเริ่มเขียน</div>
   <button id="bmgo" hidden>🔖 อ่านต่อจากที่คั่นหนังสือ</button>
   <div id="ed" contenteditable="true" spellcheck="false" hidden></div>
@@ -1052,6 +1052,14 @@ function startRename(n,b){
  inp.onblur=()=>end(true);inp.onclick=e=>e.stopPropagation();inp.ondblclick=e=>e.stopPropagation();
  ['touchstart','touchmove','pointerdown','mousedown','contextmenu'].forEach(t=>inp.addEventListener(t,e=>e.stopPropagation(),{passive:true}));inp.onkeyup=e=>{e.preventDefault();e.stopPropagation()};
 }
+/* แก้ชื่อตอนที่หัวหน้าโน้ตได้เลย */
+{const dt=$('#dt');let id=null,old='',tm=0;
+ const put=()=>{const n=node(id),v=dt.textContent.replace(/\s+/g,' ').trim();if(n&&v&&v!==n.name){n.name=v;n.ts=Date.now();save();render()}};
+ dt.addEventListener('focus',()=>{id=S.sel;old=(node(id)||{}).name||''});
+ dt.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(put,500)});
+ dt.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();dt.blur()}else if(e.key==='Escape'){dt.textContent=old;dt.blur()}});
+ dt.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/\s+/g,' '))});
+ dt.addEventListener('blur',()=>{clearTimeout(tm);put();const n=node(id);if(n)dt.textContent=(node(S.sel)||n).name||'ไม่มีชื่อ';id=null})}
 function nav(){
  const n=node(S.sel),T=$('#nvT'),B=$('#nvB');
  if(!n||n.t!=='n'){T.hidden=B.hidden=true;return}
@@ -1059,7 +1067,9 @@ function nav(){
  const bt=(x,t,c)=>{const b=document.createElement('button');b.className=c||'';b.textContent=t;b.onclick=()=>pick(x.id);return b};
  const lab=t=>{const e=document.createElement('span');e.className='nl';e.textContent=t;return e};
  T.textContent='';
- if(par)T.append(par.t==='n'?bt(par,'↑ '+(par.name||'ไม่มีชื่อ'),'up'):lab('แฟ้ม · '+(par.name||'')));
+ /* ที่อยู่ของโน้ต: แฟ้มชั้นนอกสุด › ... › แฟ้มที่โน้ตอยู่ */
+ const path=[];for(let a=par;a&&!path.includes(a);a=node(a.p))path.unshift(a);
+ path.forEach((a,k)=>{if(k)T.append(lab('›'));const b=bt(a,a.name||'ไม่มีชื่อ','up');if(a.t==='f')b.onclick=()=>{commit();view='';fzGo(a.id);document.body.classList.add('open')};T.append(b)});
  if(ch.length){T.append(lab('ตอนย่อย'));ch.forEach(c=>T.append(bt(c,c.name||'ไม่มีชื่อ','chip')))}
  T.hidden=!T.children.length;
  B.textContent='';const pn=document.createElement('div');pn.className='pn';
@@ -1175,7 +1185,7 @@ function render(){
  const n=node(S.sel);$('#sheet').hidden=!(man&&n);$('#ed2').hidden=!n;
  if(n){if($('#nm').value!==n.name)$('#nm').value=n.name;}
  if(n&&man)mvFill(n);
- $('#ttl').textContent=n?n.name||'ไม่มีชื่อ':'สมุดโน้ต';$('#dt').textContent=n?n.name||'ไม่มีชื่อ':'';
+ $('#ttl').textContent=n?n.name||'ไม่มีชื่อ':'สมุดโน้ต';if(document.activeElement!==$('#dt'))$('#dt').textContent=n?n.name||'ไม่มีชื่อ':'';
  const del=$('#del');del.textContent=armed===S.sel?'แตะอีกครั้งเพื่อลบ':'ลบ';del.classList.toggle('arm',armed===S.sel);nav();
 }
 function load(){
