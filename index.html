@@ -369,7 +369,7 @@ button.go2:active{transform:scale(.97)}
 .tvm{display:grid;gap:8px}
 .tvm button{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--page)}
 .tvm button:hover{border-color:var(--acc);background:var(--accbg)}
-#pS{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#pS:not([hidden]){display:flex;flex-direction:column;gap:6px}#pS .clbar{display:flex;gap:8px;align-items:center}#pS .clbar .clr{margin-left:auto}#pS .clb.on{background:var(--acc);color:var(--onacc)}#pS .cllist{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-height:30vh;overflow:auto;border-top:1px solid var(--line);padding-top:6px}
 #pS .clb{height:40px;min-width:44px;padding:0 10px;border:1px solid var(--acc);border-radius:8px;background:var(--accbg);color:var(--acc);display:inline-flex;align-items:center;justify-content:center}
 #pS .clw{display:inline-flex;align-items:center}
 #pS .clp{height:38px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 12px;border:1px solid var(--line);border-radius:19px 0 0 19px;background:var(--page);font-size:14px}
@@ -1609,20 +1609,31 @@ function tvDraw(){const B=$('#tvb'),F=$('#tvf');B.textContent='';F.textContent='
 /* ---------- คลิปบอร์ดของฉัน ---------- */
 S.clips=S.clips||[];
 const clAll=()=>S.clips.filter(c=>!c.del);
+let clShow=false;
+const IC_CL='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.5h6V5M9 11h6M9 15h4"/></svg>',
+ IC_CP='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>',
+ IC_PS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H6v16h12V5h-3M9 3h6v4H9zM12 10v7M9 14l3 3 3-3"/></svg>';
 function clDraw(){const box=$('#pS');box.textContent='';
- const a=document.createElement('button');a.className='clb';a.innerHTML=IC_SAVE;a.title='เก็บข้อความที่เลือกไว้';a.setAttribute('aria-label','เก็บข้อความที่เลือกไว้ในคลิปบอร์ด');a.onclick=clSave;box.append(a);
+ const bar=document.createElement('div');bar.className='clbar';
+ const mk=(icon,label,fn,cls)=>{const b=document.createElement('button');b.type='button';b.className='clb'+(cls?' '+cls:'');b.innerHTML=icon;b.title=label;b.setAttribute('aria-label',label);b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=fn;bar.append(b);return b};
+ mk(IC_SAVE,'เก็บข้อความที่เลือกไว้ในคลิปบอร์ด',clSave);
+ mk(IC_CL,'รายการคลิปบอร์ด',()=>{clShow=!clShow;clDraw()},clShow?'on':'').setAttribute('aria-expanded',clShow);
+ mk(IC_CP,'คัดลอกทั้งหน้า',pgCopy,'clr');mk(IC_PS,'วาง',pgPaste);
+ box.append(bar);
+ if(!clShow)return;
+ const list=document.createElement('div');list.className='cllist';box.append(list);
  clAll().forEach(c=>{const w=document.createElement('span'),b=document.createElement('button'),e=document.createElement('button'),x=document.createElement('button');w.className='clw';
   b.className='clp';b.textContent=c.name;b.title='วางที่เคอร์เซอร์';b.onclick=()=>clPaste(c);
   e.className=x.className='clx';e.textContent='✎';x.textContent='✕';e.setAttribute('aria-label','เปลี่ยนชื่อ '+c.name);x.setAttribute('aria-label','ลบ '+c.name);
   e.onclick=()=>{const nm=(prompt('ชื่อคลิป',c.name)||'').trim();if(nm){c.name=nm.slice(0,30);c.v=Date.now();store();flush();clDraw()}};
   x.onclick=()=>askOk('ลบคลิป','ลบคลิป “'+c.name+'” ใช่ไหม?','ลบ',()=>{c.del=true;c.v=Date.now();store();flush();clDraw()});
-  w.append(b,e,x);box.append(w)});
- if(!clAll().length){const h=document.createElement('span');h.className='clh';h.textContent='เลือกข้อความในโน้ต แล้วกดปุ่มเซฟ จะเก็บไว้พร้อมรูปแบบ';box.append(h)}}
+  w.append(b,e,x);list.append(w)});
+ if(!clAll().length){const h=document.createElement('span');h.className='clh';h.textContent='เลือกข้อความในโน้ต แล้วกดปุ่มเซฟ จะเก็บไว้พร้อมรูปแบบ';list.append(h)}}
 function clSave(){if(ed.hidden){toast('เปิดโน้ตก่อน');return}
  const r=range;if(!r||r.collapsed||!ed.contains(r.commonAncestorContainer)){toast('เลือกข้อความในโน้ตก่อน');return}
  const d=document.createElement('div');d.append(r.cloneContents());const tx=d.textContent.replace(/\s+/g,' ').trim();if(!tx){toast('ไม่มีข้อความที่เลือก');return}
  const nm=(prompt('ตั้งชื่อคลิป',tx.slice(0,14))||'').trim();if(!nm)return;
- S.clips.push({id:uid(),name:nm.slice(0,30),html:sani(d.innerHTML),v:Date.now()});store();flush();clDraw();toast('เก็บลงคลิปบอร์ดแล้ว')}
+ S.clips.push({id:uid(),name:nm.slice(0,30),html:sani(d.innerHTML),v:Date.now()});clShow=true;store();flush();clDraw();toast('เก็บลงคลิปบอร์ดแล้ว')}
 function clPaste(c){if(ed.hidden||!range){toast('แตะตำแหน่งที่จะวางในโน้ตก่อน');return}
  restore();document.execCommand('insertHTML',false,sani(c.html));changed();sfx('new')}
 $('#saveT').onclick=()=>{tvFrom='';tvOpen('tpl')};
@@ -1692,6 +1703,24 @@ const hClose=()=>{$('#hv').hidden=true};
 $('#bV').onclick=hOpen;$('#hx').onclick=hClose;$('#hv').addEventListener('click',e=>{if(e.target===$('#hv'))hClose()});
 $('#hres').onclick=()=>{const n=node(S.sel),e=(HIST[n.id]||[])[hSel];if(!e)return;if(!confirm('กู้คืนฉบับนี้? เนื้อหาปัจจุบันจะถูกเก็บไว้ในประวัติให้ย้อนกลับได้'))return;
  commit();snap(n.id,n.html,'ก่อนกู้คืน',true);n.html=sani(e.h);n.ts=Date.now();save();load();hClose();toast('กู้คืนแล้ว')};
+
+/* ---------- คัดลอกทั้งหน้า / วางด่วน ---------- */
+async function pgCopy(){if(ed.hidden){toast('เลือกโน้ตก่อน');return}commit();const html=sani(ed.innerHTML),text=hTxt(html);
+ try{if(window.ClipboardItem&&navigator.clipboard.write)await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);
+  else await navigator.clipboard.writeText(text);toast('คัดลอกทั้งหน้าแล้ว')}catch(e){toast('คัดลอกไม่ได้ กรุณาอนุญาตคลิปบอร์ด')}}
+async function pgPaste(){if(ed.hidden){toast('เลือกโน้ตก่อน');return}
+ const note=S.sel;let html='',text='';
+ try{if(navigator.clipboard.read){for(const it of await navigator.clipboard.read()){
+    if(it.types.includes('text/html'))html+=await(await it.getType('text/html')).text();
+    else if(it.types.includes('text/plain'))text+=await(await it.getType('text/plain')).text()}}
+  else text=await navigator.clipboard.readText()}catch(e){toast('วางไม่ได้ กรุณาอนุญาตคลิปบอร์ด');return}
+ if(!html&&!text){toast('คลิปบอร์ดว่าง');return}
+ if(S.sel!==note||ed.hidden)return;
+ if(!html)html=text.replace(/\r/g,'').split('\n').map(l=>{const p=document.createElement('p');p.textContent=l;if(!l)p.innerHTML='<br>';return p.outerHTML}).join('');
+ /* วางตรงเคอร์เซอร์ ถ้ายังไม่ได้แตะในหน้า ให้ต่อท้าย */
+ if(range&&ed.contains(range.commonAncestorContainer))restore();
+ else{ed.focus();const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);const g=getSelection();g.removeAllRanges();g.addRange(r)}
+ document.execCommand('insertHTML',false,sani(html));changed();toast('วางแล้ว')}
 
 /* ---------- ค้นหาและแทนที่ (เฉพาะโน้ตที่เปิดอยู่) ---------- */
 function fscan(){const q=$('#fq').value;FR=[];if(!q||ed.hidden)return;const ql=q.toLowerCase(),g=new Map(),w=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT);let t;
