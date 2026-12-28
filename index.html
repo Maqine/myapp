@@ -871,6 +871,14 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  q.addEventListener&&q.addEventListener('change',()=>t.apply());t.apply();return t})();
 </script>
 <style>.bsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none;margin-right:auto}.bsw a,.bsw b{display:grid;place-items:center;width:40px;height:30px;padding:0;border-radius:999px;color:var(--mute,var(--muted));text-decoration:none}.bsw b{background:var(--acc);color:var(--onacc)}</style>
+<style>
+#dt{padding:8px 10px;margin-left:-10px;margin-right:-10px;border-radius:8px 8px 0 0}
+#dt:focus,#dt:focus-visible{outline:none;background:var(--accbg)}
+#nvT .crumb{padding:0;border:0;background:none;font-size:13px;line-height:1.5;color:var(--mute);cursor:pointer}
+#nvT .crumb~.nl{font-size:13px}
+#toTop{position:fixed;right:14px;bottom:90px;z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--side);color:var(--ink);font-size:20px;line-height:1;box-shadow:0 2px 8px #0003;cursor:pointer}
+#toTop[hidden],body.focus #toTop,body.open #toTop{display:none}
+</style>
 </head>
 <body>
 <div id="splash" role="status" aria-label="กำลังโหลด"><img alt="" src="splash.webp" width="320" height="320" fetchpriority="high"><strong>Note</strong><span class="dots"><i></i><i></i><i></i></span></div>
@@ -1060,6 +1068,11 @@ function startRename(n,b){
  dt.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();dt.blur()}else if(e.key==='Escape'){dt.textContent=old;dt.blur()}});
  dt.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/\s+/g,' '))});
  dt.addEventListener('blur',()=>{clearTimeout(tm);put();const n=node(id);if(n)dt.textContent=(node(S.sel)||n).name||'ไม่มีชื่อ';id=null})}
+/* ปุ่มกลับขึ้นบนสุด */
+{const sc=document.querySelector('.scroll'),b=document.createElement('button');b.id='toTop';b.type='button';b.textContent='↑';b.title='กลับขึ้นบนสุด';b.setAttribute('aria-label',b.title);b.hidden=true;document.body.append(b);
+ const place=()=>{b.hidden=sc.scrollTop<300;if(!b.hidden){const r=sc.getBoundingClientRect(),t=$('#tpan').getBoundingClientRect();b.style.bottom=(innerHeight-(t.height&&t.top>innerHeight/2?t.top:r.bottom)+12)+'px'}};
+ sc.addEventListener('scroll',place,{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe($('#tpan'));
+ b.addEventListener('pointerdown',e=>e.preventDefault());b.onclick=()=>sc.scrollTo({top:0,behavior:'smooth'})}
 function nav(){
  const n=node(S.sel),T=$('#nvT'),B=$('#nvB');
  if(!n||n.t!=='n'){T.hidden=B.hidden=true;return}
@@ -1069,7 +1082,7 @@ function nav(){
  T.textContent='';
  /* ที่อยู่ของโน้ต: แฟ้มชั้นนอกสุด › ... › แฟ้มที่โน้ตอยู่ */
  const path=[];for(let a=par;a&&!path.includes(a);a=node(a.p))path.unshift(a);
- path.forEach((a,k)=>{if(k)T.append(lab('›'));const b=bt(a,a.name||'ไม่มีชื่อ','up');if(a.t==='f')b.onclick=()=>{commit();view='';fzGo(a.id);document.body.classList.add('open')};T.append(b)});
+ path.forEach((a,k)=>{if(k)T.append(lab('›'));const b=bt(a,a.name||'ไม่มีชื่อ','crumb');if(a.t==='f')b.onclick=()=>{commit();view='';fzGo(a.id);document.body.classList.add('open')};T.append(b)});
  if(ch.length){T.append(lab('ตอนย่อย'));ch.forEach(c=>T.append(bt(c,c.name||'ไม่มีชื่อ','chip')))}
  T.hidden=!T.children.length;
  B.textContent='';const pn=document.createElement('div');pn.className='pn';
@@ -1445,8 +1458,12 @@ ed.addEventListener('keydown',e=>{if((e.key!=='Enter'&&e.key!=='Backspace')||e.d
  const rest=ul.cloneNode(false);while(li.nextSibling)rest.appendChild(li.nextSibling);
  li.remove();ul.after(p);let last=p;subs.forEach(x=>{last.after(x);last=x});if(rest.children.length)last.after(rest);if(!ul.children.length)ul.remove();
  const r=document.createRange();r.setStart(p,0);r.collapse(true);s.removeAllRanges();s.addRange(r);range=r.cloneRange();changed();tsync()});
+const noBlankText=t=>t.replace(/\r/g,'').split('\n').filter(l=>l.replace(/[\s\u00a0\u200b]/g,'')).join('\n');
+function noBlankHtml(h){const d=document.createElement('div');d.innerHTML=h;
+ d.querySelectorAll('p,div').forEach(x=>{if(!x.textContent.replace(/[\s\u00a0\u200b]/g,'')&&!x.querySelector('img,hr,table,input,.hr,.dd,.bm'))x.remove()});
+ d.querySelectorAll('br+br').forEach(x=>x.remove());return d.innerHTML}
 ed.addEventListener('paste',e=>{
- e.preventDefault();const t=(e.clipboardData.getData('text/plain')||'').replace(/\r/g,'');
+ e.preventDefault();const t=noBlankText(e.clipboardData.getData('text/plain')||'');
  if(mdPaste(t)){changed();tsync();return}
  t.split('\n').forEach((l,i)=>{if(i)document.execCommand('insertParagraph');if(l)document.execCommand('insertText',false,l)});
  changed();
@@ -1732,7 +1749,7 @@ async function pgPaste(){if(ed.hidden){toast('เลือกโน้ตก่�
  /* วางตรงเคอร์เซอร์ ถ้ายังไม่ได้แตะในหน้า ให้ต่อท้าย */
  if(range&&ed.contains(range.commonAncestorContainer))restore();
  else{ed.focus();const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);const g=getSelection();g.removeAllRanges();g.addRange(r)}
- document.execCommand('insertHTML',false,sani(html));changed();toast('วางแล้ว')}
+ document.execCommand('insertHTML',false,noBlankHtml(sani(html)));changed();toast('วางแล้ว')}
 
 /* ---------- ค้นหาและแทนที่ (เฉพาะโน้ตที่เปิดอยู่) ---------- */
 function fscan(){const q=$('#fq').value;FR=[];if(!q||ed.hidden)return;const ql=q.toLowerCase(),g=new Map(),w=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT);let t;
