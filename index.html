@@ -1072,7 +1072,10 @@ function startRename(n,b){
 {const sc=document.querySelector('.scroll'),b=document.createElement('button');b.id='toTop';b.type='button';b.textContent='↑';b.title='กลับขึ้นบนสุด';b.setAttribute('aria-label',b.title);b.hidden=true;document.body.append(b);
  const place=()=>{b.hidden=sc.scrollTop<300;if(!b.hidden){const r=sc.getBoundingClientRect(),t=$('#tpan').getBoundingClientRect();b.style.bottom=(innerHeight-(t.height&&t.top>innerHeight/2?t.top:r.bottom)+12)+'px'}};
  sc.addEventListener('scroll',place,{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe($('#tpan'));
- b.addEventListener('pointerdown',e=>e.preventDefault());b.onclick=()=>sc.scrollTo({top:0,behavior:'smooth'})}
+ b.addEventListener('pointerdown',e=>e.preventDefault());let t=0;const cancel=()=>clearTimeout(t);['touchstart','wheel','pointerdown','keydown'].forEach(k=>sc.addEventListener(k,cancel,{passive:true}));
+ b.onclick=()=>{cancel();if(document.activeElement===ed)ed.blur();
+  sc.style.overflow='hidden';void sc.offsetHeight;sc.style.overflow='';
+  sc.scrollTo({top:0,behavior:'smooth'});t=setTimeout(()=>{if(sc.scrollTop>0)sc.scrollTop=0},900)}}
 function nav(){
  const n=node(S.sel),T=$('#nvT'),B=$('#nvB');
  if(!n||n.t!=='n'){T.hidden=B.hidden=true;return}
