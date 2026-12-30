@@ -849,6 +849,22 @@ body #tpan #pop #pC .bhr input{flex:none;width:104px;height:34px}
 .fzbar b{flex:1 1 0;min-width:0;overflow-wrap:anywhere;color:var(--ink);font-size:14px;padding:2px 6px}
 .fzbar i{flex-basis:100%}
 .fzbar .fzed{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;color:var(--ink)}
+.sh2{display:flex;gap:5px}
+#msb{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:1px solid var(--line);align-items:center}
+#msb b{flex-basis:100%;font-size:13px}
+#msb button{flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--page);font-size:14px}
+#msb .del{color:var(--danger)}
+body.msel .row .gr,body.msel .row .rm{display:none}
+.row .ck{flex:none;width:20px;height:20px;border:2px solid #5B5470;border-radius:6px;background:#fff;color:#2B2433;font:700 13px/16px system-ui;text-align:center}
+.row .cn{font-size:11px;font-weight:700;margin-right:6px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.65);color:#2B2433}
+#dtn{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:2px}
+#dtni{width:5em;padding:2px 6px;border:1px solid transparent;border-radius:6px;background:none;font-weight:700}
+#dtni:hover,#dtni:focus{border-color:var(--line)}
+#dt:empty::before{content:"ชื่อตอน";color:var(--faint)}
+#nxw{order:2;position:relative;height:0;z-index:8}
+#nxb{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;padding:7px 18px;border:1px solid var(--line);border-radius:999px;background:var(--page);color:var(--acc);font-weight:700;box-shadow:0 2px 10px rgba(20,35,50,.25);opacity:.92}
+body.focus #nxb{bottom:70px}
+body.kbo #nxw{display:none}
 </style>
 <meta name="theme-color" content="#86B4D6">
 <meta name="apple-mobile-web-app-title" content="Note">
@@ -892,7 +908,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
 <aside class="side" id="side">
  <div class="brand"><span class="bsw"><b aria-current="page" aria-label="Note" title="Note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg></b><a href="bookshelf.html" aria-label="ไป Book shelf" title="Book shelf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM8 6h4v14H8zM13.5 6.5l3.8-1 3.5 14-3.8 1zM3 20h18"/></svg></a></span><button class="ib" id="mm" aria-label="เมนู">⋯<i id="mb" hidden></i></button></div>
  <div class="sh"><button id="addF">+ แฟ้ม</button><button id="addN">+ โน้ต</button></div>
- <div class="sh2"><button id="bkl" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg> บุ๊คมาร์ค</button></div>
+ <div class="sh2"><button id="bkl" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg> บุ๊คมาร์ค</button><button id="msel" type="button">☑ เลือกหลายรายการ</button></div>
  <div class="mn" id="mn" hidden><b>โน้ต</b><button id="saveT">แม่แบบ</button><button id="du" hidden>🔔 ครบกำหนด</button><button id="tr">🗑 ถังขยะ</button><b>แอปและข้อมูล</b><div class="mnr"><button id="fm" aria-label="ลดขนาดตัวอักษร" title="ลดขนาดตัวอักษร">A−</button><button id="fp" aria-label="เพิ่มขนาดตัวอักษร" title="เพิ่มขนาดตัวอักษร">A+</button><button id="snd"></button><span id="fsv" hidden>19</span></div><div class="mns" id="thr"><button type="button" data-sk="fox" title="Main" aria-label="ธีม Main" style="--a:#5F656E;--b:#E9E9E8"></button><button type="button" data-sk="sakura" title="Indigo" aria-label="ธีม Indigo" style="--a:#6C6B92;--b:#E9E8F0"></button><button type="button" data-sk="forest" title="Sage" aria-label="ธีม Sage" style="--a:#5F7562;--b:#E8EDE6"></button><button type="button" data-sk="cocoa" title="Butter" aria-label="ธีม Butter" style="--a:#836D3A;--b:#F0EDE2"></button><button type="button" data-sk="classic" title="Mist Blue" aria-label="ธีม Mist Blue" style="--a:#557387;--b:#E7ECF0"></button></div><div class="mnr"><button id="imp" title="นำเข้า Word (.docx)" aria-label="นำเข้าไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 15v4h14v-4"/></svg></button><button id="bX" title="ส่งออกโน้ตนี้เป็น Word" aria-label="ส่งออกโน้ตนี้เป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4"/></svg></button><button id="xm" title="ส่งออกหลายโน้ตเป็น Word" aria-label="ส่งออกหลายโน้ตเป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13V3M8 7l4-4 4 4M5 12v4h14v-4M7 21h10"/></svg></button></div><button id="bk">⬇ สำรองข้อมูล</button><button id="li" hidden>เข้าสู่ระบบ</button><button id="lo" hidden>ออกจากระบบ</button></div>
   <input type="file" id="impf" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
  <div class="flt"><input id="q" placeholder="ค้นหา ชื่อ / แท็ก" aria-label="ค้นหา"><button class="ib" id="ft" aria-label="เรียงและกรอง" title="เรียงและกรอง"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button></div>
@@ -900,6 +916,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  <div id="vh" hidden><span id="vt"></span><button id="vx" aria-label="ปิด">✕</button></div>
  <div id="tabs" role="tablist"><button data-tab="f" role="tab" title="แฟ้ม" aria-label="แฟ้ม"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button data-tab="n" role="tab" title="โน้ตไม่มีแฟ้ม" aria-label="โน้ตไม่มีแฟ้ม"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg></button></div>
  <div id="tree"></div>
+ <div id="msb" hidden></div>
 </aside>
 <div id="sheet" hidden><div class="card">
  <div class="ch"><strong>แก้ไข</strong><button id="sx" aria-label="ปิด">✕</button></div>
@@ -934,12 +951,13 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
   <div id="chv" hidden></div><div id="cpv" hidden><button type="button" class="chx" id="cpX" aria-label="ปิด">✕</button><button type="button" id="cpB" title="ใส่พื้นหลังข้อความ (กดซ้ำเพื่อเอาออก)" aria-label="ใส่พื้นหลังข้อความ กดซ้ำเพื่อเอาออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="6"/></svg></button><button type="button" id="cpA" title="เปลี่ยนสีตัวอักษร (กดซ้ำเพื่อเอาสีออก)" aria-label="เปลี่ยนสีตัวอักษร กดซ้ำเพื่อเอาสีออก"><span class="fa">A</span></button><input id="tbh" class="hexin" placeholder="#RRGGBB" maxlength="7" aria-label="รหัสสี Hex" autocomplete="off" spellcheck="false"><span id="cpR"></span></div>
  </div>
  <div class="scroll"><div class="page">
-  <div id="nvT" class="nv" hidden></div><div id="dt" contenteditable="true" role="textbox" aria-label="ชื่อตอน แตะเพื่อแก้ไข" spellcheck="false" enterkeyhint="done" hidden></div><div id="wc" hidden></div>
+  <div id="nvT" class="nv" hidden></div><label id="dtn" hidden>ตอนที่ <input id="dtni" inputmode="decimal" maxlength="8" placeholder="—" aria-label="เลขตอน"></label><div id="dt" contenteditable="true" role="textbox" aria-label="ชื่อตอน แตะเพื่อแก้ไข" spellcheck="false" enterkeyhint="done" hidden></div><div id="wc" hidden></div>
   <div id="empty">เลือกโน้ตจากรายการ หรือกด “+ โน้ต” เพื่อเริ่มเขียน</div>
   <button id="bmgo" hidden>🔖 อ่านต่อจากที่คั่นหนังสือ</button>
   <div id="ed" contenteditable="true" spellcheck="false" hidden></div>
   <div id="nvB" class="nv" hidden></div>
  </div></div>
+ <div id="nxw"><button id="nxb" type="button" hidden>ตอนถัดไป ›</button></div>
  <button id="tocb" type="button" title="สารบัญ: หัวข้อในหน้านี้" aria-label="สารบัญ หัวข้อในหน้านี้" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.01M8 6h12M8 12h.01M12 12h8M8 18h.01M12 18h8"/></svg></button>
  <div id="ind" hidden><button id="indO" type="button" title="เยื้องออก" aria-label="เยื้องออก"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 12h9M11 18h9M7 9l-3 3 3 3"/></svg></button><button id="indI" type="button" title="เยื้องเข้า" aria-label="เยื้องเข้า"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 12h9M11 18h9M4 9l3 3-3 3"/></svg></button></div>
  <div id="udo"><button id="uU" type="button" title="ย้อนกลับ (Ctrl+Z)" aria-label="ย้อนกลับ" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button id="uR" type="button" title="ทำซ้ำ (Ctrl+Shift+Z)" aria-label="ทำซ้ำ" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></div>
@@ -955,6 +973,35 @@ function noCls(x){if(!x.getAttribute('class'))x.removeAttribute('class')}
 let S={nodes:[],sel:null,open:{},fs:19,num:true},armed=null,man=false,t0,range=null;
 if(MQBOOT.S)S=Object.assign(S,MQBOOT.S);
 S.q='';
+
+/* เลขตอน / ชื่อตอน: เก็บรวมใน name เดิม แยกเฉพาะตอนแสดงและแก้ไข ข้อมูลเก่าใช้ได้ทันที */
+const CHRE=/^\s*ตอนที่\s*([0-9๐-๙]+(?:\.[0-9๐-๙]+)?)(?![0-9๐-๙])\s*[:：\-–—|.]?\s*(.*)$/;
+const chSplit=v=>{const m=CHRE.exec(v||'');return m?{num:m[1],title:m[2]}:{num:'',title:v||''}};
+const chJoin=(num,t)=>num?'ตอนที่ '+num+(t?' '+t:''):t;
+function dtShow(n,force){const c=chSplit(n?n.name:''),d=$('#dt'),i=$('#dtni');
+ if(force||document.activeElement!==d)d.textContent=n?(c.num?c.title:n.name||'ไม่มีชื่อ'):'';
+ if(document.activeElement!==i)i.value=c.num}
+function chLabel(el,n,isF){const c=chSplit(n.name);if(isF||!c.num){el.textContent=n.name||'ไม่มีชื่อ';return}
+ const b=document.createElement('b');b.className='cn';b.textContent='ตอนที่ '+c.num;el.textContent='';el.append(b,c.title)}
+$('#dtni').onchange=e=>{const n=node(S.sel);if(!n)return;const c=chSplit(n.name),num=e.target.value.trim();
+ if(num&&!/^[0-9๐-๙]+(\.[0-9๐-๙]+)?$/.test(num)){toast('เลขตอนใส่ได้เฉพาะตัวเลข');e.target.value=c.num;return}
+ n.name=chJoin(num,c.title)||'โน้ตใหม่';n.ts=Date.now();save();render();dtShow(n,1)};
+
+/* เลือกหลายรายการเพื่อลบ */
+let MS=null;
+const msIds=()=>[...MS].filter(id=>node(id)&&!node(id).del);
+function msToggle(id){MS.has(id)?MS.delete(id):MS.add(id);render()}
+function msRow(n,b,isF){const k=document.createElement('span'),on=MS.has(n.id);k.className='ck';k.textContent=on?'✓':'';k.setAttribute('role','checkbox');k.setAttribute('aria-checked',on);
+ k.onclick=e=>{e.stopPropagation();msToggle(n.id)};b.prepend(k);if(!isF)b.onclick=()=>msToggle(n.id)}
+function msBar(){const bar=$('#msb');document.body.classList.toggle('msel',!!MS);bar.hidden=!MS||!!view;bar.textContent='';if(bar.hidden)return;
+ const ids=msIds(),h=document.createElement('b');h.textContent='เลือกแล้ว '+ids.length+' รายการ';bar.append(h);
+ const mk=(t,f,c)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.className=c||'';x.onclick=f;bar.append(x);return x};
+ mk('เลือกทั้งหมด',()=>{const z=fzNode();(z?kids(z.id):ord(null).filter(k=>act()||k.t===(S.tab||'f'))).forEach(k=>MS.add(k.id));render()});
+ mk('ยกเลิก',()=>{MS=null;render()});
+ mk('ลบที่เลือก',()=>{const g=new Set();ids.forEach(id=>sub(id).forEach(x=>{if(!node(x).del)g.add(x)}));
+  askOk('ลบหลายรายการ','ย้าย '+g.size+' รายการ (รวมของในแฟ้ม) ไปถังขยะ? กู้คืนได้ภายใน 30 วัน','ลบ',()=>{commit();const t=Date.now();g.forEach(x=>{const m=node(x);if(m)m.del=t});
+   if(g.has(S.sel))S.sel=null;if(g.has(S.fz))S.fz=null;MS=null;armed=null;man=false;save();render();load();toast('ย้ายไปถังขยะแล้ว')})},'del').disabled=!ids.length}
+$('#msel').onclick=()=>{MS=MS?null:new Set();view='';render()};
 
 /* ย้อนกลับ / ทำซ้ำ: เก็บภาพของเนื้อหาแยกตามโน้ต (ครอบคลุมทั้งการพิมพ์ จัดรูปแบบ บับเบิล เส้นคั่น ฯลฯ) */
 var UD={},ut=0,uId=null,uBusy=false;
@@ -1053,6 +1100,7 @@ function moveTo(id,tid,pos){
  save();render();
 }
 function startRename(n,b){
+ if(MS)return;
  const sp=b.children[3],inp=document.createElement('input');inp.className='rn';inp.value=n.name||'';
  sp.replaceWith(inp);inp.focus();inp.select();let done=false;
  const end=ok=>{if(done)return;done=true;if(ok&&inp.value.trim()){n.name=inp.value.trim();n.ts=Date.now();save()}render()};
@@ -1062,12 +1110,12 @@ function startRename(n,b){
 }
 /* แก้ชื่อตอนที่หัวหน้าโน้ตได้เลย */
 {const dt=$('#dt');let id=null,old='',tm=0;
- const put=()=>{const n=node(id),v=dt.textContent.replace(/\s+/g,' ').trim();if(n&&v&&v!==n.name){n.name=v;n.ts=Date.now();save();render()}};
- dt.addEventListener('focus',()=>{id=S.sel;old=(node(id)||{}).name||''});
+ const put=()=>{const n=node(id),v=dt.textContent.replace(/\s+/g,' ').trim();if(!n)return;const nm=chJoin(chSplit(n.name).num,v);if(nm&&nm!==n.name){n.name=nm;n.ts=Date.now();save();render()}};
+ dt.addEventListener('focus',()=>{id=S.sel;old=chSplit((node(id)||{}).name).title});
  dt.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(put,500)});
  dt.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();dt.blur()}else if(e.key==='Escape'){dt.textContent=old;dt.blur()}});
  dt.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/\s+/g,' '))});
- dt.addEventListener('blur',()=>{clearTimeout(tm);put();const n=node(id);if(n)dt.textContent=(node(S.sel)||n).name||'ไม่มีชื่อ';id=null})}
+ dt.addEventListener('blur',()=>{clearTimeout(tm);put();const n=node(id);if(n)dtShow(node(S.sel)||n,1);id=null})}
 /* ปุ่มกลับขึ้นบนสุด */
 {const sc=document.querySelector('.scroll'),b=document.createElement('button');b.id='toTop';b.type='button';b.textContent='↑';b.title='กลับขึ้นบนสุด';b.setAttribute('aria-label',b.title);b.hidden=true;document.body.append(b);
  const place=()=>{b.hidden=sc.scrollTop<300;if(!b.hidden){const r=sc.getBoundingClientRect(),t=$('#tpan').getBoundingClientRect();b.style.bottom=(innerHeight-(t.height&&t.top>innerHeight/2?t.top:r.bottom)+12)+'px'}};
@@ -1078,6 +1126,7 @@ function startRename(n,b){
   sc.scrollTo({top:0,behavior:'smooth'});t=setTimeout(()=>{if(sc.scrollTop>0)sc.scrollTop=0},900)}}
 function nav(){
  const n=node(S.sel),T=$('#nvT'),B=$('#nvB');
+ $('#nxb').hidden=true;
  if(!n||n.t!=='n'){T.hidden=B.hidden=true;return}
  const sb=kids(n.p).filter(c=>c.t==='n'),o=[...sb.filter(c=>c.pin),...sb.filter(c=>!c.pin)],i=o.indexOf(n),pv=o[i-1],nx=o[i+1],ch=kids(n.id).filter(c=>c.t==='n'),par=node(n.p);
  const bt=(x,t,c)=>{const b=document.createElement('button');b.className=c||'';b.textContent=t;b.onclick=()=>pick(x.id);return b};
@@ -1091,6 +1140,7 @@ function nav(){
  B.textContent='';const pn=document.createElement('div');pn.className='pn';
  const side=(x,t,c)=>{if(!x)return Object.assign(document.createElement('span'),o.length>1&&c==='r'?{className:'pnb end r',textContent:'จบตอน'}:{className:'pnb ph'});const b=bt(x,'','pnb '+c),a=document.createElement('span'),m=document.createElement('span');a.className='pl';a.textContent=t;m.className='pt';m.textContent=x.name||'ไม่มีชื่อ';b.append(a,m);return b};
  pn.append(side(pv,'← ก่อนหน้า','l'),side(nx,'ถัดไป →','r'));B.append(pn);
+ $('#nxb').hidden=!nx;if(nx)$('#nxb').onclick=()=>pick(nx.id);
  if(ch.length){const h=lab('เลือกตอนย่อย');h.className='nl blk';B.append(h);ch.forEach(c=>B.append(bt(c,c.name||'ไม่มีชื่อ','sub')))}
  B.hidden=false;fitNames();
 }
@@ -1104,7 +1154,7 @@ function row(n,d,host){host=host||tree;
  if(hk)b.children[0].onclick=e=>{e.stopPropagation();if(S.open[n.id])S.open[n.id]=false;else accOpen(n.id);save();render()};
  b.children[1].textContent=isF?String(nk):'';
  const c=cOf(n.c);b.children[2].hidden=!c;if(c)b.children[2].style.background=c[2];if(c&&!isF){b.style.setProperty('--pc',c[2]);b.dataset.c=c[0]}
- b.children[3].textContent=n.name||'ไม่มีชื่อ';if(n.pin){const pe=document.createElement('em');pe.className='pin';b.append(pe)}
+ chLabel(b.children[3],n,isF);if(n.pin){const pe=document.createElement('em');pe.className='pin';b.append(pe)}
  const tg=tagsOf(n).map(t=>'#'+t).join(' ');b.children[4].textContent=tg;b.children[4].hidden=!tg;
  if(n.id===S.sel){const m=document.createElement('span');m.className='rm';m.textContent='⋯';m.setAttribute('role','button');m.setAttribute('aria-label','แก้ไข');m.onclick=e=>{e.stopPropagation();man=true;render()};b.append(m)}
  b.dataset.id=n.id;
@@ -1125,6 +1175,7 @@ function row(n,d,host){host=host||tree;
  b.addEventListener('touchmove',e=>{const t=e.touches[0];if(Math.abs(t.clientX-sx)>8||Math.abs(t.clientY-sy)>8)clearTimeout(tm)},{passive:true});
  ['touchend','touchcancel'].forEach(k=>b.addEventListener(k,()=>clearTimeout(tm)));
  b.onclick=()=>{if(lp)return;if(isF&&!act()&&!view)fzGo(n.id);else pick(n.id)};
+ if(MS)msRow(n,b,isF);
  if(isF){const w=document.createElement('div');w.className='fold'+(op?' open':'')+(nk?' stk':'');const c0=cOf(n.c);if(c0){w.style.setProperty('--fc',c0[2]);w.classList.add('fcol')}w.append(b);host.append(w);
   if(op){const bd=document.createElement('div');bd.className='fbody';const ch=ord(n.id);if(ch.length){w.append(bd);rows(n.id,ch,d+1,bd)}else if(!act()){const e=document.createElement('div');e.className='fe';e.textContent='ยังไม่มีโน้ตในแฟ้มนี้';bd.append(e);w.append(bd)}}}
  else{host.append(b);if(op&&nk){const sb=document.createElement('div');sb.className='sbody';host.append(sb);rows(n.id,ord(n.id),d+1,sb)}}
@@ -1201,12 +1252,12 @@ function render(){
  const n=node(S.sel);$('#sheet').hidden=!(man&&n);$('#ed2').hidden=!n;
  if(n){if($('#nm').value!==n.name)$('#nm').value=n.name;}
  if(n&&man)mvFill(n);
- $('#ttl').textContent=n?n.name||'ไม่มีชื่อ':'สมุดโน้ต';if(document.activeElement!==$('#dt'))$('#dt').textContent=n?n.name||'ไม่มีชื่อ':'';
- const del=$('#del');del.textContent=armed===S.sel?'แตะอีกครั้งเพื่อลบ':'ลบ';del.classList.toggle('arm',armed===S.sel);nav();
+ $('#ttl').textContent=n?n.name||'ไม่มีชื่อ':'สมุดโน้ต';dtShow(n);
+ const del=$('#del');del.textContent=armed===S.sel?'แตะอีกครั้งเพื่อลบ':'ลบ';del.classList.toggle('arm',armed===S.sel);nav();msBar();
 }
 function load(){
  const n=node(S.sel),isN=n&&n.t==='n';
- ed.hidden=!isN;$('#dt').hidden=!isN;$('#empty').hidden=isN;
+ ed.hidden=!isN;$('#dt').hidden=!isN;$('#dtn').hidden=!isN;$('#empty').hidden=isN;
  if(isN){ed.innerHTML=sani(n.html||'')||'<p><br></p>';ed.querySelectorAll('.dd,.hr,.lk').forEach(x=>x.contentEditable='false');bbRuns(ed);tbFix();lkRefresh();markDue();wc();bmChip();uInit()}else uSync();lkBackUI();chPick=false;chEd=null;chvClose();chDraw();
  $('#wc').hidden=!isN;if(!isN)bmChip();
 if(!isN)$('#empty').textContent=n?'แฟ้มนี้ยังไม่ได้เลือกโน้ต กด “+ โน้ต” เพื่อเพิ่มโน้ตในแฟ้ม':'เลือกโน้ตจากรายการ หรือกด “+ โน้ต” เพื่อเริ่มเขียน';
@@ -1921,15 +1972,28 @@ async function dxParse(buf,fileBase){
 
 $('#imp').onclick=()=>$('#impf').click();
 $('#impf').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
- const nm=fs.slice(0,3).map(f=>f.name).join(', ')+(fs.length>3?' …':'');
- askOk('นำเข้าไฟล์ Word','นำเข้า '+fs.length+' ไฟล์ ('+nm+') เป็นโน้ตใหม่ ใช่ไหม?','นำเข้า',()=>impRun(fs))};
-async function impRun(fs){commit();
+ const box=lkBox(),h=document.createElement('b');h.textContent='นำเข้า '+fs.length+' ไฟล์ แบบไหน?';box.append(h);
+ lkEl('button','แยกตอน (ตอนละ 1 โน้ต)',()=>{lkClose();impRun(fs,false)},box);
+ lkEl('button','รวมทั้งหมดเป็นโน้ตเดียว',()=>{lkClose();impRun(fs,true)},box);
+ lkEl('button','ยกเลิก',lkClose,box)};
+/* แยกต่อที่บรรทัดสั้น ๆ ที่ขึ้นต้นด้วย "ตอนที่ xx" */
+function impSplit(nt){const out=[];let cur={name:nt.name,els:[]},found=false;
+ [...hdoc(nt.html).body.children].forEach(el=>{const t=el.textContent.replace(/\s+/g,' ').trim();
+  if(/^(P|H1|H2|H3)$/.test(el.tagName)&&!el.matches('.bb,.nr')&&t.length<=80&&CHRE.test(t)){
+   if(found||cur.els.some(x=>x.textContent.trim()))out.push(cur);cur={name:t,els:[]};found=true}
+  else cur.els.push(el)});
+ out.push(cur);return found?out.map(c=>({name:c.name,html:c.els.map(x=>x.outerHTML).join('')})):[nt]}
+async function impRun(fs,one){commit();
+ const all=[];
  const s0=node(S.sel);let p=null;if(s0)p=s0.t==='f'?s0.id:(s0.p||null);
  let c=0,bad=0,last=null;
  for(const f of fs){try{if(f.size>30e6)throw new Error('big');
   const ns=await dxParse(await f.arrayBuffer(),f.name.replace(/\.docx$/i,''));
-  ns.forEach(nt=>{const n={id:uid(),t:'n',name:String(nt.name||'โน้ตใหม่').slice(0,120),p,html:sani(nt.html)||'<p><br></p>',ts:Date.now()};S.nodes.push(n);last=n;c++})}
+  all.push(...(one?ns:ns.flatMap(impSplit)))}
   catch(err){console.error(err);bad++}}
+ let list=all;
+ if(one&&all.length>1)list=[{name:fs[0].name.replace(/\.docx$/i,''),html:all.map(x=>'<h1>'+dxe(x.name)+'</h1>'+x.html).join('<div class="hr pb"></div>')}];
+ list.forEach(nt=>{const n={id:uid(),t:'n',name:String(nt.name||'โน้ตใหม่').slice(0,120),p,html:sani(nt.html)||'<p><br></p>',ts:Date.now()};S.nodes.push(n);last=n;c++});
  if(last){if(p)S.open[p]=1;S.sel=last.id;armed=null;man=false;save();render();load();document.body.classList.remove('open')}
  toast(c?'นำเข้า '+c+' โน้ตแล้ว'+(bad?' (ไม่ได้ '+bad+' ไฟล์)':''):'นำเข้าไม่ได้ ใช้ได้เฉพาะไฟล์ .docx ที่ไม่ใช่ .doc รุ่นเก่า')};
 
