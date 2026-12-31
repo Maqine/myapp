@@ -868,6 +868,21 @@ body.kbo #nxw{display:none}
 .sh2 #msel{width:44px;flex:none;display:grid;place-items:center}
 body.msel .sh2 #msel{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 #toast{width:max-content;max-width:92vw;padding:6px 12px;font-size:12px;line-height:1.5;text-align:center;border-radius:14px}
+.mn .mnr:has(#bX){grid-template-columns:1fr 1fr}
+body.msel #tree .row{min-height:42px;gap:8px}
+body.msel #tree .row:not(.sel){opacity:.7}
+body.msel #tree .row.sel{opacity:1;outline:3px solid var(--acc);outline-offset:-2px}
+.row .ck{width:24px;height:24px;border-radius:50%;font-size:15px;line-height:20px;order:0}
+.row.sel .ck{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.row .go3{order:8;flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.7);font-size:20px}
+#msb b{text-align:center}
+#msb button{display:grid;justify-items:center;gap:2px;padding:6px 2px}
+#msb small{font-size:11px}
+#xl{gap:6px;max-height:48vh}
+#xl label{min-height:44px;flex:none;border:2px solid var(--line);border-radius:12px;padding-right:10px}
+#xl label.f{background:var(--side)}
+#xl label:has(:checked){border-color:var(--acc);background:var(--accbg)}
+#xl input{width:22px;height:22px;accent-color:var(--acc)}
 </style>
 <meta name="theme-color" content="#86B4D6">
 <meta name="apple-mobile-web-app-title" content="Note">
@@ -912,7 +927,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
  <div class="brand"><span class="bsw"><b aria-current="page" aria-label="Note" title="Note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg></b><a href="bookshelf.html" aria-label="ไป Book shelf" title="Book shelf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM8 6h4v14H8zM13.5 6.5l3.8-1 3.5 14-3.8 1zM3 20h18"/></svg></a></span><button class="ib" id="mm" aria-label="เมนู">⋯<i id="mb" hidden></i></button></div>
  <div class="sh"><button id="addF">+ แฟ้ม</button><button id="addN">+ โน้ต</button></div>
  <div class="sh2"><button id="bkl" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg> บุ๊คมาร์ค</button><button id="msel" type="button" title="เลือกหลายรายการ" aria-label="เลือกหลายรายการ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.5l3 3 5-6"/></svg></button></div>
- <div class="mn" id="mn" hidden><b>โน้ต</b><button id="saveT">แม่แบบ</button><button id="du" hidden>🔔 ครบกำหนด</button><button id="tr">🗑 ถังขยะ</button><b>แอปและข้อมูล</b><div class="mnr"><button id="fm" aria-label="ลดขนาดตัวอักษร" title="ลดขนาดตัวอักษร">A−</button><button id="fp" aria-label="เพิ่มขนาดตัวอักษร" title="เพิ่มขนาดตัวอักษร">A+</button><button id="snd"></button><span id="fsv" hidden>19</span></div><div class="mns" id="thr"><button type="button" data-sk="fox" title="Main" aria-label="ธีม Main" style="--a:#5F656E;--b:#E9E9E8"></button><button type="button" data-sk="sakura" title="Indigo" aria-label="ธีม Indigo" style="--a:#6C6B92;--b:#E9E8F0"></button><button type="button" data-sk="forest" title="Sage" aria-label="ธีม Sage" style="--a:#5F7562;--b:#E8EDE6"></button><button type="button" data-sk="cocoa" title="Butter" aria-label="ธีม Butter" style="--a:#836D3A;--b:#F0EDE2"></button><button type="button" data-sk="classic" title="Mist Blue" aria-label="ธีม Mist Blue" style="--a:#557387;--b:#E7ECF0"></button></div><div class="mnr"><button id="imp" title="นำเข้า Word (.docx)" aria-label="นำเข้าไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 15v4h14v-4"/></svg></button><button id="bX" title="ส่งออกโน้ตนี้เป็น Word" aria-label="ส่งออกโน้ตนี้เป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4"/></svg></button><button id="xm" title="ส่งออกหลายโน้ตเป็น Word" aria-label="ส่งออกหลายโน้ตเป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13V3M8 7l4-4 4 4M5 12v4h14v-4M7 21h10"/></svg></button></div><button id="bk">⬇ สำรองข้อมูล</button><button id="li" hidden>เข้าสู่ระบบ</button><button id="lo" hidden>ออกจากระบบ</button></div>
+ <div class="mn" id="mn" hidden><b>โน้ต</b><button id="saveT">แม่แบบ</button><button id="du" hidden>🔔 ครบกำหนด</button><button id="tr">🗑 ถังขยะ</button><b>แอปและข้อมูล</b><div class="mnr"><button id="fm" aria-label="ลดขนาดตัวอักษร" title="ลดขนาดตัวอักษร">A−</button><button id="fp" aria-label="เพิ่มขนาดตัวอักษร" title="เพิ่มขนาดตัวอักษร">A+</button><button id="snd"></button><span id="fsv" hidden>19</span></div><div class="mns" id="thr"><button type="button" data-sk="fox" title="Main" aria-label="ธีม Main" style="--a:#5F656E;--b:#E9E9E8"></button><button type="button" data-sk="sakura" title="Indigo" aria-label="ธีม Indigo" style="--a:#6C6B92;--b:#E9E8F0"></button><button type="button" data-sk="forest" title="Sage" aria-label="ธีม Sage" style="--a:#5F7562;--b:#E8EDE6"></button><button type="button" data-sk="cocoa" title="Butter" aria-label="ธีม Butter" style="--a:#836D3A;--b:#F0EDE2"></button><button type="button" data-sk="classic" title="Mist Blue" aria-label="ธีม Mist Blue" style="--a:#557387;--b:#E7ECF0"></button></div><div class="mnr"><button id="bX" title="ส่งออกโน้ตนี้เป็น Word" aria-label="ส่งออกโน้ตนี้เป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4"/></svg></button><button id="xm" title="ส่งออกหลายโน้ตเป็น Word" aria-label="ส่งออกหลายโน้ตเป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13V3M8 7l4-4 4 4M5 12v4h14v-4M7 21h10"/></svg></button></div><button id="bk">⬇ สำรองข้อมูล</button><button id="li" hidden>เข้าสู่ระบบ</button><button id="lo" hidden>ออกจากระบบ</button></div>
   <input type="file" id="impf" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
  <div class="flt"><input id="q" placeholder="ค้นหา ชื่อ / แท็ก" aria-label="ค้นหา"><button class="ib" id="ft" aria-label="เรียงและกรอง" title="เรียงและกรอง"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button></div>
  <div class="flt2" id="flt2" hidden><select id="srt" aria-label="เรียงลำดับ"><option value="man">เรียงเอง</option><option value="name">ชื่อ ก–ฮ</option><option value="new">แก้ไขล่าสุด</option><option value="color">ตามสี</option><option value="tag">ตามแท็ก</option></select><select id="fl" aria-label="กรอง"></select></div>
@@ -994,16 +1009,22 @@ $('#dtni').onchange=e=>{const n=node(S.sel);if(!n)return;const c=chSplit(n.name)
 let MS=null;
 const msIds=()=>[...MS].filter(id=>node(id)&&!node(id).del);
 function msToggle(id){MS.has(id)?MS.delete(id):MS.add(id);render()}
-function msRow(n,b,isF){const k=document.createElement('span'),on=MS.has(n.id);k.className='ck';k.textContent=on?'✓':'';k.setAttribute('role','checkbox');k.setAttribute('aria-checked',on);
- k.onclick=e=>{e.stopPropagation();msToggle(n.id)};b.prepend(k);if(!isF)b.onclick=()=>msToggle(n.id)}
+function msRow(n,b,isF){let inh=false;for(let a=node(n.p);a;a=node(a.p))if(MS.has(a.id))inh=true;
+ const on=inh||MS.has(n.id),k=document.createElement('span');k.className='ck';k.textContent=on?'✓':'';b.prepend(k);
+ b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);
+ b.onclick=()=>{if(inh)toast('เลือกทั้งแฟ้มอยู่');else msToggle(n.id)};
+ if(isF&&!act()&&!view){const go=document.createElement('span');go.className='go3';go.textContent='›';go.setAttribute('role','button');go.setAttribute('aria-label','เปิดแฟ้ม');go.onclick=e=>{e.stopPropagation();fzGo(n.id)};b.append(go)}}
+const MSI={all:'<path d="M3 12l4 4 8-9M11 15l1 1 9-9"/>',out:'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 function msBar(){const bar=$('#msb');document.body.classList.toggle('msel',!!MS);bar.hidden=!MS||!!view;bar.textContent='';if(bar.hidden)return;
- const ids=msIds(),h=document.createElement('b');h.textContent='เลือกแล้ว '+ids.length+' รายการ';bar.append(h);
- const mk=(t,f,c)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.className=c||'';x.onclick=f;bar.append(x);return x};
- mk('เลือกทั้งหมด',()=>{const z=fzNode();(z?kids(z.id):ord(null).filter(k=>act()||k.t===(S.tab||'f'))).forEach(k=>MS.add(k.id));render()});
- mk('ยกเลิก',()=>{MS=null;render()});
- mk('ลบที่เลือก',()=>{const g=new Set();ids.forEach(id=>sub(id).forEach(x=>{if(!node(x).del)g.add(x)}));
-  askOk('ลบหลายรายการ','ย้าย '+g.size+' รายการ (รวมของในแฟ้ม) ไปถังขยะ? กู้คืนได้ภายใน 30 วัน','ลบ',()=>{commit();const t=Date.now();g.forEach(x=>{const m=node(x);if(m)m.del=t});
-   if(g.has(S.sel))S.sel=null;if(g.has(S.fz))S.fz=null;MS=null;armed=null;man=false;save();render();load();toast('ย้ายไปถังขยะแล้ว')})},'del').disabled=!ids.length}
+ const g=new Set();msIds().forEach(id=>sub(id).forEach(x=>{if(!node(x).del)g.add(x)}));
+ const notes=xRows().map(r=>r.c).filter(c=>g.has(c.id)&&c.t==='n');
+ const h=document.createElement('b');h.textContent=g.size?'เลือก '+notes.length+' ตอน':'แตะรายการเพื่อเลือก';bar.append(h);
+ const mk=(ic,t,f,c,off)=>{const x=document.createElement('button');x.type='button';x.className=c||'';x.disabled=!!off;x.title=t;x.setAttribute('aria-label',t);x.innerHTML='<svg class="ic" viewBox="0 0 24 24">'+MSI[ic]+'</svg><small>'+t+'</small>';x.onclick=f;bar.append(x)};
+ mk('all','ทั้งหมด',()=>{const z=fzNode();(z?kids(z.id):ord(null).filter(k=>act()||k.t===(S.tab||'f'))).forEach(k=>MS.add(k.id));render()});
+ mk('out','ส่งออก',()=>askOk('ส่งออกเป็น Word','ส่งออก '+notes.length+' ตอน เป็นไฟล์เดียว?','ส่งออก',async()=>{if(await xDocx(notes.map(n=>n.id),'รวมโน้ต')){MS=null;render()}}),'',!notes.length);
+ mk('del','ลบ',()=>askOk('ลบหลายรายการ','ย้าย '+g.size+' รายการไปถังขยะ?','ลบ',()=>{commit();const t=Date.now();g.forEach(x=>{const m=node(x);if(m)m.del=t});
+   if(g.has(S.sel))S.sel=null;if(g.has(S.fz))S.fz=null;MS=null;armed=null;man=false;save();render();load();toast('ย้ายไปถังขยะแล้ว')}),'del',!g.size);
+ mk('x','ปิด',()=>{MS=null;render()})}
 $('#msel').onclick=()=>{MS=MS?null:new Set();view='';render()};
 
 /* ย้อนกลับ / ทำซ้ำ: เก็บภาพของเนื้อหาแยกตามโน้ต (ครอบคลุมทั้งการพิมพ์ จัดรูปแบบ บับเบิล เส้นคั่น ฯลฯ) */
@@ -1659,6 +1680,10 @@ function tvBack(){if((tvStep==='add'||tvStep==='edit')&&tvFrom==='tpl'){tvStep='
 function tvDraw(){const B=$('#tvb'),F=$('#tvf');B.textContent='';F.textContent='';$('#tvback').hidden=tvStep==='choose';
  if(tvStep==='choose'){$('#tvh').textContent='เพิ่มโน้ต';const g=document.createElement('div');g.className='tvc';
   g.innerHTML='<button id="tvN">'+SVG('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M12 11v6M9 14h6"/>')+'<b>โน้ตใหม่</b><small>เริ่มจากหน้าว่าง</small></button><button id="tvT">'+SVG('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')+'<b>จากแม่แบบ</b><small>'+tplAll().length+' แม่แบบ</small></button>';
+  const DOC='<path d="M3 7h7v10H3z"/>';
+  [['แยกตอน','ได้ตอนละโน้ต',DOC+'<path d="M11 12h3M14 12V6h2M14 12v6h2M17 3h4v6h-4zM17 15h4v6h-4z"/>',false],
+   ['รวมตอน','ได้โน้ตเดียว','<path d="M3 3h4v6H3zM3 15h4v6H3zM8 6h2v12H8M10 12h3"/><path d="M14 7h7v10h-7zM16 10h3M16 13h3"/>',true]].forEach(([t,d,ic,one])=>{
+   const b=document.createElement('button');b.type='button';b.innerHTML=SVG(ic)+'<b>'+t+'</b><small>Word · '+d+'</small>';b.onclick=()=>{impOne=one;tvClose();$('#impf').click()};g.append(b)});
   B.append(g);$('#tvN').onclick=()=>{tvClose();sfx('folder',false,1);add('n')};$('#tvT').onclick=()=>{sfx('folder',false,1);tvMan=false;tvStep='tpl';tvFrom='choose';tvDraw()}}
  else if(tvStep==='tpl'){$('#tvh').textContent=tvMan?'จัดการแม่แบบ':'เลือกแม่แบบ';
   const hint=document.createElement('p');hint.className='tvhint'+(tvMan?' man':'');hint.textContent=tvMan?'แตะ ✎ เพื่อแก้ไข หรือ ✕ เพื่อลบ':'แตะชื่อแม่แบบเพื่อสร้างโน้ตใหม่';B.append(hint);
@@ -1973,12 +1998,8 @@ async function dxParse(buf,fileBase){
  notes.forEach((n,i)=>{if(!n.name)n.name=i?fileBase+' ('+(i+1)+')':fileBase;n.html=n.parts.join('')||'<p><br></p>'});
  return notes.filter((n,i)=>i===0||n.parts.length||true)}
 
-$('#imp').onclick=()=>$('#impf').click();
-$('#impf').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
- const box=lkBox(),h=document.createElement('b');h.textContent='นำเข้า '+fs.length+' ไฟล์ แบบไหน?';box.append(h);
- lkEl('button','แยกตอน (ตอนละ 1 โน้ต)',()=>{lkClose();impRun(fs,false)},box);
- lkEl('button','รวมทั้งหมดเป็นโน้ตเดียว',()=>{lkClose();impRun(fs,true)},box);
- lkEl('button','ยกเลิก',lkClose,box)};
+let impOne=false;
+$('#impf').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)impRun(fs,impOne)};
 /* แยกต่อที่บรรทัดสั้น ๆ ที่ขึ้นต้นด้วย "ตอนที่ xx" */
 function impSplit(nt){const out=[];let cur={name:nt.name,els:[]},found=false;
  [...hdoc(nt.html).body.children].forEach(el=>{const t=el.textContent.replace(/\s+/g,' ').trim();
@@ -2009,7 +2030,7 @@ function xOpen(){commit();const rows=xRows(),box=$('#xl'),s0=node(S.sel);box.tex
   sp.textContent=(c.t==='f'?'📁 ':'')+(c.name||'ไม่มีชื่อ');l.style.paddingLeft=(4+d*18)+'px';if(c.t==='f')l.className='f';else if(inSel(c)){i.checked=true;cnt++}
   l.append(i,sp);box.append(l)});
  $('#xn').textContent=rows.some(r=>r.c.t==='n')?'ติ๊กโน้ตที่ต้องการ เรียงตามลำดับในรายการ แต่ละโน้ตขึ้นหน้าใหม่':'ยังไม่มีโน้ตให้ส่งออก';
- $('#xf').value=s0?(s0.t==='f'?s0.name:'รวมโน้ต'):'รวมโน้ต';$('#xv').hidden=false}
+ $('#xf').value=s0?(s0.t==='f'?s0.name:'รวมโน้ต'):'รวมโน้ต';$('#xv').hidden=false;xCount()}
 $('#xm').onclick=xOpen;$('#xx').onclick=()=>$('#xv').hidden=true;$('#xv').addEventListener('click',e=>{if(e.target===$('#xv'))$('#xv').hidden=true});
 $('#xa').onclick=()=>$('#xl').querySelectorAll('input').forEach(i=>i.checked=true);
 $('#xc').onclick=()=>$('#xl').querySelectorAll('input').forEach(i=>i.checked=false);
@@ -2019,9 +2040,12 @@ $('#xl').addEventListener('change',e=>{const i=e.target;if(i.dataset.t!=='f')ret
 $('#xgo').onclick=()=>{const ids=[...$('#xl').querySelectorAll('input')].filter(i=>i.checked&&i.dataset.t==='n').map(i=>i.dataset.id);
  if(!ids.length){toast('ติ๊กเลือกโน้ตก่อน');return}
  const nm=($('#xf').value.trim()||'รวมโน้ต');
- askOk('ส่งออกเป็นไฟล์ Word','ส่งออก '+ids.length+' โน้ต เป็นไฟล์ “'+nm+'.docx” ใช่ไหม?','ส่งออก',async()=>{commit();
+ askOk('ส่งออกเป็น Word','ส่งออก '+ids.length+' ตอน เป็น “'+nm+'.docx”?','ส่งออก',async()=>{if(await xDocx(ids,nm))$('#xv').hidden=true})};
+async function xDocx(ids,nm){commit();
  const items=ids.map(id=>{const n=node(id),d=document.createElement('div');d.innerHTML=sani(n.html||'');d.querySelectorAll('a.lk').forEach(x=>x.remove());return{root:d,name:n.name||'ไม่มีชื่อ'}});
- try{await loadDocx();dl(nm+'.docx',docxBlob(items,nm));$('#xv').hidden=true}catch(e){console.error(e);toast('ส่งออกไม่สำเร็จ')}})};
+ try{await loadDocx();dl(nm+'.docx',docxBlob(items,nm));return true}catch(e){console.error(e);toast('ส่งออกไม่สำเร็จ');return false}}
+function xCount(){const c=$('#xl').querySelectorAll('input[data-t="n"]:checked').length;$('#xgo').textContent='⬇ ส่งออก '+c+' ตอน';$('#xgo').disabled=!c}
+$('#xv').addEventListener('change',xCount);$('#xv').addEventListener('click',xCount);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#xv').hidden)$('#xv').hidden=true});
 
 /* ---------- ดับเบิลคลิก / แตะสองที = วางหรือเอาที่คั่นออก ---------- */
