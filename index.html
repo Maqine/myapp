@@ -883,6 +883,8 @@ body.msel #tree .row.sel{opacity:1;outline:3px solid var(--acc);outline-offset:-
 #xl label.f{background:var(--side)}
 #xl label:has(:checked){border-color:var(--acc);background:var(--accbg)}
 #xl input{width:22px;height:22px;accent-color:var(--acc)}
+#tree .row .gr{order:0;width:22px;opacity:.4}
+#tree .row.drg{opacity:.5;outline:3px dashed var(--acc)}
 </style>
 <meta name="theme-color" content="#86B4D6">
 <meta name="apple-mobile-web-app-title" content="Note">
@@ -1184,13 +1186,16 @@ function row(n,d,host){host=host||tree;
  b.dataset.id=n.id;
  if(!act()&&(S.sort||'man')==='man'){const g=document.createElement('span');g.className='gr';g.textContent='⠿';g.setAttribute('aria-label','ลากเพื่อเรียง');
   g.onclick=e=>e.stopPropagation();
-  g.onpointerdown=e=>{e.preventDefault();e.stopPropagation();g.setPointerCapture(e.pointerId);drag={id:n.id};b.classList.add('drg')};
-  g.onpointermove=e=>{if(!drag)return;const el=document.elementFromPoint(e.clientX,e.clientY),r=el&&el.closest&&el.closest('.row[data-id]');
+  let ht,hx,hy;
+  g.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+  g.onpointerdown=e=>{e.preventDefault();e.stopPropagation();g.setPointerCapture(e.pointerId);hx=e.clientX;hy=e.clientY;clearTimeout(ht);
+   ht=setTimeout(()=>{drag={id:n.id};b.classList.add('drg');if(navigator.vibrate)navigator.vibrate(20)},450)};
+  g.onpointermove=e=>{if(!drag){if(Math.hypot(e.clientX-hx,e.clientY-hy)>8)clearTimeout(ht);return}const el=document.elementFromPoint(e.clientX,e.clientY),r=el&&el.closest&&el.closest('.row[data-id]');
    document.querySelectorAll('.d-before,.d-after,.d-in').forEach(x=>x.classList.remove('d-before','d-after','d-in'));drag.t=null;
    if(!r||sub(drag.id).has(r.dataset.id))return;const bb=r.getBoundingClientRect(),y=(e.clientY-bb.top)/bb.height;
    drag.t=r.dataset.id;drag.pos=y<.3?'before':y>.7?'after':'in';r.classList.add('d-'+drag.pos)};
-  g.onpointerup=()=>{const d=drag;drag=null;clearDrop();if(d&&d.t)moveTo(d.id,d.t,d.pos)};
-  g.onpointercancel=()=>{drag=null;clearDrop()};
+  g.onpointerup=()=>{clearTimeout(ht);const d=drag;drag=null;clearDrop();if(d&&d.t)moveTo(d.id,d.t,d.pos)};
+  g.onpointercancel=()=>{clearTimeout(ht);drag=null;clearDrop()};
   b.append(g)}
  b.oncontextmenu=e=>e.preventDefault();
  b.ondblclick=()=>startRename(n,b);
