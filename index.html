@@ -865,6 +865,9 @@ body.msel .row .gr,body.msel .row .rm{display:none}
 #nxb{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;padding:7px 18px;border:1px solid var(--line);border-radius:999px;background:var(--page);color:var(--acc);font-weight:700;box-shadow:0 2px 10px rgba(20,35,50,.25);opacity:.92}
 body.focus #nxb{bottom:70px}
 body.kbo #nxw{display:none}
+.sh2 #msel{width:44px;flex:none;display:grid;place-items:center}
+body.msel .sh2 #msel{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+#toast{width:max-content;max-width:92vw;padding:6px 12px;font-size:12px;line-height:1.5;text-align:center;border-radius:14px}
 </style>
 <meta name="theme-color" content="#86B4D6">
 <meta name="apple-mobile-web-app-title" content="Note">
@@ -908,7 +911,7 @@ window.mqTh=(()=>{const q=matchMedia('(prefers-color-scheme: dark)'),r=document.
 <aside class="side" id="side">
  <div class="brand"><span class="bsw"><b aria-current="page" aria-label="Note" title="Note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg></b><a href="bookshelf.html" aria-label="ไป Book shelf" title="Book shelf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM8 6h4v14H8zM13.5 6.5l3.8-1 3.5 14-3.8 1zM3 20h18"/></svg></a></span><button class="ib" id="mm" aria-label="เมนู">⋯<i id="mb" hidden></i></button></div>
  <div class="sh"><button id="addF">+ แฟ้ม</button><button id="addN">+ โน้ต</button></div>
- <div class="sh2"><button id="bkl" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg> บุ๊คมาร์ค</button><button id="msel" type="button">☑ เลือกหลายรายการ</button></div>
+ <div class="sh2"><button id="bkl" aria-label="ดูบุ๊คมาร์ค"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg> บุ๊คมาร์ค</button><button id="msel" type="button" title="เลือกหลายรายการ" aria-label="เลือกหลายรายการ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.5l3 3 5-6"/></svg></button></div>
  <div class="mn" id="mn" hidden><b>โน้ต</b><button id="saveT">แม่แบบ</button><button id="du" hidden>🔔 ครบกำหนด</button><button id="tr">🗑 ถังขยะ</button><b>แอปและข้อมูล</b><div class="mnr"><button id="fm" aria-label="ลดขนาดตัวอักษร" title="ลดขนาดตัวอักษร">A−</button><button id="fp" aria-label="เพิ่มขนาดตัวอักษร" title="เพิ่มขนาดตัวอักษร">A+</button><button id="snd"></button><span id="fsv" hidden>19</span></div><div class="mns" id="thr"><button type="button" data-sk="fox" title="Main" aria-label="ธีม Main" style="--a:#5F656E;--b:#E9E9E8"></button><button type="button" data-sk="sakura" title="Indigo" aria-label="ธีม Indigo" style="--a:#6C6B92;--b:#E9E8F0"></button><button type="button" data-sk="forest" title="Sage" aria-label="ธีม Sage" style="--a:#5F7562;--b:#E8EDE6"></button><button type="button" data-sk="cocoa" title="Butter" aria-label="ธีม Butter" style="--a:#836D3A;--b:#F0EDE2"></button><button type="button" data-sk="classic" title="Mist Blue" aria-label="ธีม Mist Blue" style="--a:#557387;--b:#E7ECF0"></button></div><div class="mnr"><button id="imp" title="นำเข้า Word (.docx)" aria-label="นำเข้าไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 15v4h14v-4"/></svg></button><button id="bX" title="ส่งออกโน้ตนี้เป็น Word" aria-label="ส่งออกโน้ตนี้เป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v4h14v-4"/></svg></button><button id="xm" title="ส่งออกหลายโน้ตเป็น Word" aria-label="ส่งออกหลายโน้ตเป็นไฟล์ Word"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13V3M8 7l4-4 4 4M5 12v4h14v-4M7 21h10"/></svg></button></div><button id="bk">⬇ สำรองข้อมูล</button><button id="li" hidden>เข้าสู่ระบบ</button><button id="lo" hidden>ออกจากระบบ</button></div>
   <input type="file" id="impf" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
  <div class="flt"><input id="q" placeholder="ค้นหา ชื่อ / แท็ก" aria-label="ค้นหา"><button class="ib" id="ft" aria-label="เรียงและกรอง" title="เรียงและกรอง"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button></div>
@@ -1300,7 +1303,7 @@ function sub(id){const g=new Set([id]);let c=1;while(c){c=0;S.nodes.forEach(n=>{
 $('#del').onclick=()=>{
  if(armed!==S.sel){armed=S.sel;render();return}
  const g=sub(S.sel),n=node(S.sel),t=Date.now();S.nodes.forEach(x=>{if(g.has(x.id))x.del=t});
- S.sel=n.p;armed=null;man=false;save();render();load();toast('ย้ายไปถังขยะแล้ว (เก็บ 30 วัน)');
+ S.sel=n.p;armed=null;man=false;save();render();load();toast('ย้ายไปถังขยะแล้ว');
 };
 $('#menu').onclick=()=>document.body.classList.add('open');
 $('#scrim').onclick=()=>document.body.classList.remove('open');
@@ -1343,7 +1346,7 @@ function setStyle(k){
  const el=a.nodeType===1?a:a.parentElement,cell=el.closest('td,th');let list;
  if(cell&&ed.contains(cell)){list=[...cell.children].filter(c=>/^(P|H1|H2|H3|DIV)$/.test(c.tagName));
   if(!list.length){const w=document.createElement('p');while(cell.firstChild)w.appendChild(cell.firstChild);cell.appendChild(w);list=[w]}}
- else{if(el.closest('li')){toast('เอารายการจุดออกก่อน แล้วค่อยเปลี่ยนสไตล์');return}
+ else{if(el.closest('li')){toast('เอารายการจุดออกก่อน');return}
   list=[...ed.children].filter(c=>/^(P|H1|H2|H3)$/.test(c.tagName)&&!c.matches('.bb,.nr')&&(r.intersectsNode(c)||c===a))}
  if(!list.length){toast('บล็อกนี้เปลี่ยนสไตล์ไม่ได้');return}
  const map=new Map();
@@ -1439,7 +1442,7 @@ function tbApply(){
  if(ed.hidden){toast('เลือกโน้ตก่อน');return}
  const h=bbHex($('#tbh').value);if(!h){$('#tbh').classList.add('bad');toast('ใส่รหัสสีให้ถูกต้อง เช่น #FFE08A');return}
  restore();const sel=getSelection();
- if(!sel.rangeCount||sel.isCollapsed||!ed.contains(sel.anchorNode)){toast('ลากเลือกข้อความที่ต้องการใส่กรอบก่อน');return}
+ if(!sel.rangeCount||sel.isCollapsed||!ed.contains(sel.anchorNode)){toast('เลือกข้อความก่อน');return}
  $('#tbh').value=h;tbShow(h);S.tbc=h;rcAdd(h);store();
  document.execCommand('hiliteColor',false,'#010203');
  const mk=[...ed.querySelectorAll('[style]')].filter(x=>x.style.backgroundColor===TBS);
@@ -1459,10 +1462,10 @@ function tbApply(){
  changed()}
 function tbClear(){
  if(ed.hidden){toast('เลือกโน้ตก่อน');return}restore();const sel=getSelection();
- if(!sel.rangeCount||!ed.contains(sel.anchorNode)){toast('เลือกข้อความที่มีกรอบ หรือแตะในกรอบก่อน');return}
+ if(!sel.rangeCount||!ed.contains(sel.anchorNode)){toast('แตะในกรอบก่อน');return}
  const r=sel.getRangeAt(0);let fr=[...ed.querySelectorAll('.tbx')].filter(x=>r.intersectsNode(x));
  if(!fr.length){let n=r.startContainer;while(n&&n!==ed){if(n.nodeType===1&&n.classList.contains('tbx')){fr=[n];break}n=n.parentNode}}
- if(!fr.length){toast('เลือกข้อความที่มีกรอบ หรือแตะในกรอบก่อน');return}
+ if(!fr.length){toast('แตะในกรอบก่อน');return}
  fr.forEach(tbUnwrap);changed()}
 $('#tbh').value=bbHex(S.tbc)||'#FFE08A';tbShow($('#tbh').value);
 $('#tbh').oninput=()=>tbShow($('#tbh').value);
@@ -1484,7 +1487,7 @@ function fixSize(){ed.querySelectorAll('span').forEach(x=>{if(x.style.fontSize==
 function szStep(f){
  if(ed.hidden)return;restore();const s=getSelection();
  if((!s.rangeCount||s.isCollapsed)&&selKeep&&ed.contains(selKeep.commonAncestorContainer)){ed.focus();s.removeAllRanges();s.addRange(selKeep)}
- if(!s.rangeCount||s.isCollapsed||!ed.contains(s.anchorNode)){toast('ลากเลือกข้อความที่ต้องการปรับขนาดก่อน');return}
+ if(!s.rangeCount||s.isCollapsed||!ed.contains(s.anchorNode)){toast('เลือกข้อความก่อน');return}
  let el=s.anchorNode;if(el.nodeType===3)el=el.parentElement;
  const base=parseFloat(getComputedStyle(ed).fontSize),cur=parseFloat(getComputedStyle(el).fontSize)/base,r=typeof f==='function'?f(cur):Math.max(.6,Math.min(3,cur*f));
  document.execCommand('styleWithCSS',false,true);
@@ -1723,7 +1726,7 @@ $('#tvx').onclick=tvClose;$('#tv').addEventListener('click',e=>{if(e.target===$(
 $('#tvback').onclick=()=>{sfx('folder',false,-1);tvBack()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tv').hidden)tvClose()});
 const IC='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">',IC_PPL=IC+'<circle cx="12" cy="8" r="3.6"/><path d="M5 20.5v-.5c0-3.4 3.1-5.5 7-5.5s7 2.1 7 5.5v.5z"/></svg>',IC_CHK=IC+'<path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',IC_SAVE=IC+'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="8"/></svg>';
-$('#sv').onclick=()=>{commit();save();flush(1);toast(navigator.onLine?'กำลังซิงค์ขึ้นคลาวด์':'บันทึกในเครื่องแล้ว จะซิงค์เมื่อมีเน็ต')};
+$('#sv').onclick=()=>{commit();save();flush(1);toast(navigator.onLine?'กำลังซิงค์':'บันทึกในเครื่องแล้ว')};
 
 /* ---------- ส่งออก Word (ใช้แทมเพลต ต้นฉบับ.docx) ---------- */
 /* ---------- กล่องยืนยัน (ส่งออก/นำเข้า) ---------- */
@@ -1791,13 +1794,13 @@ $('#hres').onclick=()=>{const n=node(S.sel),e=(HIST[n.id]||[])[hSel];if(!e)retur
 /* ---------- คัดลอกทั้งหน้า / วางด่วน ---------- */
 async function pgCopy(){if(ed.hidden){toast('เลือกโน้ตก่อน');return}commit();const html=sani(ed.innerHTML),text=hTxt(html);
  try{if(window.ClipboardItem&&navigator.clipboard.write)await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);
-  else await navigator.clipboard.writeText(text);toast('คัดลอกทั้งหน้าแล้ว')}catch(e){toast('คัดลอกไม่ได้ กรุณาอนุญาตคลิปบอร์ด')}}
+  else await navigator.clipboard.writeText(text);toast('คัดลอกทั้งหน้าแล้ว')}catch(e){toast('ยังไม่อนุญาตคลิปบอร์ด')}}
 async function pgPaste(){if(ed.hidden){toast('เลือกโน้ตก่อน');return}
  const note=S.sel;let html='',text='';
  try{if(navigator.clipboard.read){for(const it of await navigator.clipboard.read()){
     if(it.types.includes('text/html'))html+=await(await it.getType('text/html')).text();
     else if(it.types.includes('text/plain'))text+=await(await it.getType('text/plain')).text()}}
-  else text=await navigator.clipboard.readText()}catch(e){toast('วางไม่ได้ กรุณาอนุญาตคลิปบอร์ด');return}
+  else text=await navigator.clipboard.readText()}catch(e){toast('ยังไม่อนุญาตคลิปบอร์ด');return}
  if(!html&&!text){toast('คลิปบอร์ดว่าง');return}
  if(S.sel!==note||ed.hidden)return;
  if(!html)html=text.replace(/\r/g,'').split('\n').map(l=>{const p=document.createElement('p');p.textContent=l;if(!l)p.innerHTML='<br>';return p.outerHTML}).join('');
@@ -1832,7 +1835,7 @@ $('#fO').onclick=()=>{if(ed.hidden)return;fscan();if(!$('#fq').value||!FR.length
  fi=FR.length?Math.max(0,FR.findIndex(m=>af.compareBoundaryPoints(Range.START_TO_START,m)<=0)):-1;if(fi<0&&FR.length)fi=0;fshow(1)};
 $('#fA').onclick=()=>{if(ed.hidden)return;fscan();if(!$('#fq').value||!FR.length){toast('ไม่พบข้อความ');return}
  fpre();const v=$('#fr').value,n=FR.length;FR.slice().reverse().forEach(r=>{r.deleteContents();r.insertNode(document.createTextNode(v))});
- ed.normalize();changed();fi=-1;fscan();fshow(0);toast('แทนที่ '+n+' แห่ง (กู้คืนได้จากปุ่ม 🕘)')};
+ ed.normalize();changed();fi=-1;fscan();fshow(0);toast('แทนที่ '+n+' แห่ง')};
 ed.addEventListener('input',()=>{if(pp==='f'&&$('#fq').value){fscan();if(fi>=FR.length)fi=FR.length-1;fshow(0)}});
 /* ---------- เลื่อนไปยังคำที่เจอ โดยเลี่ยงพื้นที่ที่แถบค้นหากับคีย์บอร์ดบัง ---------- */
 function fscroll(r){const sc=document.querySelector('.scroll');let rc=r.getBoundingClientRect();
@@ -1995,7 +1998,7 @@ async function impRun(fs,one){commit();
  if(one&&all.length>1)list=[{name:fs[0].name.replace(/\.docx$/i,''),html:all.map(x=>'<h1>'+dxe(x.name)+'</h1>'+x.html).join('<div class="hr pb"></div>')}];
  list.forEach(nt=>{const n={id:uid(),t:'n',name:String(nt.name||'โน้ตใหม่').slice(0,120),p,html:sani(nt.html)||'<p><br></p>',ts:Date.now()};S.nodes.push(n);last=n;c++});
  if(last){if(p)S.open[p]=1;S.sel=last.id;armed=null;man=false;save();render();load();document.body.classList.remove('open')}
- toast(c?'นำเข้า '+c+' โน้ตแล้ว'+(bad?' (ไม่ได้ '+bad+' ไฟล์)':''):'นำเข้าไม่ได้ ใช้ได้เฉพาะไฟล์ .docx ที่ไม่ใช่ .doc รุ่นเก่า')};
+ toast(c?'นำเข้า '+c+' โน้ตแล้ว'+(bad?' (ไม่ได้ '+bad+' ไฟล์)':''):'นำเข้าได้เฉพาะ .docx')};
 
 /* ---------- ส่งออกหลายโน้ตเป็นไฟล์เดียว ---------- */
 function xRows(){const r=[];(function w(p,d){kids(p).forEach(c=>{r.push({c,d});w(c.id,d+1)})})(null,0);return r}
@@ -2257,7 +2260,7 @@ function apply(d){
  store();render();if((n?n.html+'\u0000'+n.name+'\u0000'+!!n.del:'')!==before)load();
 }
 const fail=e=>{console.error(e);stat(navigator.onLine?'err':'off');
- if(navigator.onLine&&e&&(e.code==='PGRST205'||e.code==='42P01'||e.code==='42501'))toast('ยังตั้งค่าตาราง app_data ใน Supabase ไม่ครบ')};
+ if(navigator.onLine&&e&&(e.code==='PGRST205'||e.code==='42P01'||e.code==='42501'))toast('ตั้งค่าตาราง Supabase ไม่ครบ')};
 async function pass(){if(MQDB.ok&&await passNotes())return;await passAll()}
 let noTable=false,SY=MQBOOT.sync||{cur:'',sent:{},meta:'',stamp:null};
 const metaOf=(o,ord)=>({tomb:o.tomb,fs:o.fs,num:o.num,oAt:o.oAt||0,cAt:o.cAt||0,chars:o.chars||[],utpl:o.utpl||[],clips:o.clips||[],nodes:[],ord});
