@@ -999,13 +999,13 @@ const CHRE=/^\s*ตอนที่\s*([0-9๐-๙]+(?:\.[0-9๐-๙]+)?)(?![0-9�
 const chSplit=v=>{const m=CHRE.exec(v||'');return m?{num:m[1],title:m[2]}:{num:'',title:v||''}};
 const chJoin=(num,t)=>num?'ตอนที่ '+num+(t?' '+t:''):t;
 function dtShow(n,force){const c=chSplit(n?n.name:''),d=$('#dt'),i=$('#dtni');
- if(force||document.activeElement!==d)d.textContent=n?(c.num?c.title:n.name||'ไม่มีชื่อ'):'';
+ if(force||document.activeElement!==d)d.textContent=n&&c.title!=='โน้ตใหม่'?(c.num?c.title:n.name||'ไม่มีชื่อ'):'';
  if(document.activeElement!==i)i.value=c.num}
 function chLabel(el,n,isF){const c=chSplit(n.name);if(isF||!c.num){el.textContent=n.name||'ไม่มีชื่อ';return}
  const b=document.createElement('b');b.className='cn';b.textContent='ตอนที่ '+c.num;el.textContent='';el.append(b,c.title)}
 $('#dtni').onchange=e=>{const n=node(S.sel);if(!n)return;const c=chSplit(n.name),num=e.target.value.trim();
  if(num&&!/^[0-9๐-๙]+(\.[0-9๐-๙]+)?$/.test(num)){toast('เลขตอนใส่ได้เฉพาะตัวเลข');e.target.value=c.num;return}
- n.name=chJoin(num,c.title)||'โน้ตใหม่';n.ts=Date.now();save();render();dtShow(n,1)};
+ n.name=chJoin(num,c.title==='โน้ตใหม่'?'':c.title)||'โน้ตใหม่';n.ts=Date.now();save();render();dtShow(n,1)};
 
 /* เลือกหลายรายการเพื่อลบ */
 let MS=null;
@@ -1311,6 +1311,7 @@ $('#sx').onclick=()=>{man=false;armed=null;render()};$('#sheet').onclick=e=>{if(
 addEventListener('keydown',e=>{if(e.key==='Escape'&&man){man=false;armed=null;render()}});
 $('#mm').onclick=()=>{$('#mn').hidden=!$('#mn').hidden};$('#mn').onclick=e=>{if(e.target.closest('button')&&!e.target.closest('.mnr,.mns'))$('#mn').hidden=true};
 $('#ft').onclick=()=>{$('#flt2').hidden=!$('#flt2').hidden};$('#vx').onclick=()=>{view='';render()};
+$('#nm').onfocus=e=>{const i=e.target;if(i.value==='โน้ตใหม่'||i.value==='แฟ้มใหม่')setTimeout(()=>i.select(),0)};
 $('#nm').oninput=e=>{const n=node(S.sel);if(n){n.name=e.target.value;n.ts=Date.now();save();render()}};
 function mv(d){
  const n=node(S.sel);if(!n)return;const sib=kids(n.p),o=sib[sib.indexOf(n)+d];if(!o)return;
@@ -1552,6 +1553,11 @@ ed.addEventListener('paste',e=>{
  changed();
 });
 
+ed.addEventListener('beforeinput',e=>{if(!/^insert(Text|ReplacementText)$/.test(e.inputType)||!e.cancelable)return;
+ const t=e.data||(e.dataTransfer&&e.dataTransfer.getData('text/plain'))||'';
+ if(!t.trim().includes('\n')||!MD_BLOCK.test(mdNorm(t)))return;
+ if(mdPaste(noBlankText(t))){e.preventDefault();changed();tsync()}});
+
 /* วางข้อความ Markdown (เช่นคัดลอกจาก AI) แล้วจัดรูปแบบให้อัตโนมัติ */
 const MD_BLOCK=/^[ \t]*(#{1,6}[ \t]+\S|[-*+][ \t]+\S|\d+[.)][ \t]+\S|>|\|.*\|[ \t]*$|([-*_])([ \t]*\2){2,}[ \t]*$)/m,
  MD_INLINE=/\*\*(?=\S)[^\n]*?\S\*\*|__(?=\S)[^\n]*?\S__|~~(?=\S)[^\n]*?\S~~|(^|[^*\w])\*(?=[^\s*])[^*\n]*?[^\s*]\*(?![*\w])|`[^`\n]+`/m;
@@ -1587,13 +1593,17 @@ function mdHtml(t){
   if(m=l.match(/^\s*>\s?(.*)$/)){out.push('<p style="margin-left:1.4em"><i>'+(mdInline(m[1])||'<br>')+'</i></p>');continue}
   out.push('<p>'+mdInline(l)+'</p>')}
  close();return out.join('')}
+const mdNorm=t=>t.replace(/\r/g,'').replace(/\u00a0/g,' ').replace(/[\u200b\ufeff]/g,'')
+ .replace(/^([ \t]*)[•◦▪‣●○][ \t]*/gm,'$1- ').replace(/^([ \t]*#{2,6})(?=[^#\s])/gm,'$1 ');
 function mdPaste(t){
+ t=mdNorm(t);
  const block=MD_BLOCK.test(t);if(!block&&!MD_INLINE.test(t))return false;
  const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))return false;
  uFlush();
  if(!s.isCollapsed)document.execCommand('delete');
  /* บรรทัดเดียวที่ไม่ใช่หัวข้อ/รายการ: แทรกในบรรทัดเดิม */
  if(!block&&!t.trim().includes('\n')){document.execCommand('insertHTML',false,mdInline(t));return true}
+ if(s.anchorNode===ed){const p=newP(),ref=ed.childNodes[s.anchorOffset]||null;ed.insertBefore(p,ref);const q=document.createRange();q.setStart(p,0);q.collapse(true);s.removeAllRanges();s.addRange(q)}
  const el=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement,
   blk=el.closest('p,h1,h2,h3'),html=mdHtml(t.replace(/^\n+|\n+$/g,''));
  /* ในรายการ ตาราง หรือบับเบิล: คงกรอบเดิม ใส่เฉพาะตัวหนา/เอียง */
@@ -1829,10 +1839,13 @@ async function pgPaste(){if(ed.hidden){toast('เลือกโน้ตก่�
  const note=S.sel;let html='',text='';
  try{if(navigator.clipboard.read){for(const it of await navigator.clipboard.read()){
     if(it.types.includes('text/html'))html+=await(await it.getType('text/html')).text();
-    else if(it.types.includes('text/plain'))text+=await(await it.getType('text/plain')).text()}}
+    if(it.types.includes('text/plain'))text+=await(await it.getType('text/plain')).text()}}
   else text=await navigator.clipboard.readText()}catch(e){toast('ยังไม่อนุญาตคลิปบอร์ด');return}
  if(!html&&!text){toast('คลิปบอร์ดว่าง');return}
  if(S.sel!==note||ed.hidden)return;
+ const md=MD_BLOCK.test(mdNorm(text));
+ if(md){if(range&&ed.contains(range.commonAncestorContainer))restore();else{ed.focus();const r=document.createRange();r.selectNodeContents(ed.lastElementChild||ed);r.collapse(false);const g=getSelection();g.removeAllRanges();g.addRange(r)}
+  if(mdPaste(noBlankText(text))){changed();toast('วางแล้ว');return}}
  if(!html)html=text.replace(/\r/g,'').split('\n').map(l=>{const p=document.createElement('p');p.textContent=l;if(!l)p.innerHTML='<br>';return p.outerHTML}).join('');
  /* วางตรงเคอร์เซอร์ ถ้ายังไม่ได้แตะในหน้า ให้ต่อท้าย */
  if(range&&ed.contains(range.commonAncestorContainer))restore();
